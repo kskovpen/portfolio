@@ -9,4 +9,4 @@ weight = 4
 
 Étant sensible à la météo, j’ai toujours voulu voir ce qui se passe avec le temps : non pas les prévisions de demain, mais les changements. Alors j’ai créé WeatherShift.
 
-Chaque jour devient un cercle coloré, du gris (stable) au rouge (changement majeur), comparé aux deux jours précédents : pression, température, humidité et vent. Un anneau annonce un fort changement le lendemain. Sur Mac, elle se loge dans la barre des menus ; sur iPhone, elle a des widgets. Gratuite, sans publicité, sans compte.
+Chaque jour reçoit une couleur, du gris (stable) au rouge (changement majeur), selon la pression, la température, l’humidité et le vent. Un anneau annonce un fort changement le lendemain. Gratuite, sans publicité, sans compte.
