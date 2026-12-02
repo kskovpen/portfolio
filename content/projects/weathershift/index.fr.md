@@ -2,7 +2,7 @@
 title = 'WeatherShift'
 category = 'apps'
 year = 2026
-summary = 'Une petite application qui montre à quel point le temps change d’un jour à l’autre, avec un cercle coloré par jour.'
+summary = 'Une petite application qui montre à quel point le temps change d’un jour à l’autre.'
 links = [{ name = 'Confidentialité', url = '/privacy/weathershift/' }]
 weight = 4
 +++

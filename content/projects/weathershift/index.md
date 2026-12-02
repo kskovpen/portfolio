@@ -2,7 +2,7 @@
 title = 'WeatherShift'
 category = 'apps'
 year = 2026
-summary = 'A small app that shows how much the weather changes from day to day, as one colored circle per day.'
+summary = 'A small app that shows how much the weather changes from day to day.'
 links = [{ name = 'Privacy', url = '/privacy/weathershift/' }]
 weight = 4
 +++
