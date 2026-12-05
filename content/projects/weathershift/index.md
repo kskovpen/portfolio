@@ -3,7 +3,7 @@ title = 'WeatherShift'
 category = 'apps'
 year = 2026
 summary = 'A small app that shows how much the weather changes from day to day.'
-links = [{ name = 'Privacy', url = '/privacy/weathershift/' }]
+links = [{ name = 'Privacy', url = '/privacy/weathershift/' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
 weight = 4
 gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screenshot-4.jpg']
 +++
@@ -14,4 +14,4 @@ Each day gets a color, from grey (stable) to red (major change). WeatherShift co
 
 {{< postimage "how-it-works.png" "How it works" >}}
 
-Days further ahead are paler, because their forecast can still change. A ring warns of a strong change the next day. Coming soon for iPhone, iPad, Mac, Android, Windows and Linux. Free, no ads, no account.
+Days further ahead are paler, because their forecast can still change. A ring warns of a strong change the next day. Version 1.0 · iPhone, iPad and Mac (App Store, in review) · Android (Google Play, in testing) · Windows (Microsoft Store, in review) · Linux (download below: .deb for Debian/Ubuntu, .rpm for Fedora/openSUSE, 64-bit). Free, no ads, no account.

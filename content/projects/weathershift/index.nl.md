@@ -3,7 +3,7 @@ title = 'WeatherShift'
 category = 'apps'
 year = 2026
 summary = 'Een kleine app die laat zien hoeveel het weer van dag tot dag verandert.'
-links = [{ name = 'Privacy', url = '/privacy/weathershift/' }]
+links = [{ name = 'Privacy', url = '/privacy/weathershift/' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
 weight = 4
 gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screenshot-4.jpg']
 +++
@@ -14,4 +14,4 @@ Elke dag krijgt een kleur, van grijs (stabiel) tot rood (grote verandering). Wea
 
 {{< postimage "how-it-works-nl.png" "Hoe het werkt" >}}
 
-Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Een ring waarschuwt voor een sterke verandering de volgende dag. Binnenkort voor iPhone, iPad, Mac, Android, Windows en Linux. Gratis, zonder advertenties en zonder account.
+Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Een ring waarschuwt voor een sterke verandering de volgende dag. Versie 1.0 · iPhone, iPad en Mac (App Store, in beoordeling) · Android (Google Play, in test) · Windows (Microsoft Store, in beoordeling) · Linux (download hieronder: .deb voor Debian/Ubuntu, .rpm voor Fedora/openSUSE, 64-bit). Gratis, zonder advertenties en zonder account.

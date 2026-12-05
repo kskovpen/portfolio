@@ -3,7 +3,7 @@ title = 'WeatherShift'
 category = 'apps'
 year = 2026
 summary = 'Une petite application qui montre à quel point le temps change d’un jour à l’autre.'
-links = [{ name = 'Confidentialité', url = '/privacy/weathershift/' }]
+links = [{ name = 'Confidentialité', url = '/privacy/weathershift/' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
 weight = 4
 gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screenshot-4.jpg']
 +++
@@ -14,4 +14,4 @@ Chaque jour reçoit une couleur, du gris (stable) au rouge (changement majeur). 
 
 {{< postimage "how-it-works-fr.png" "Comment ça marche" >}}
 
-Les jours plus lointains sont plus pâles, car leur prévision peut encore changer. Un anneau annonce un fort changement le lendemain. Bientôt sur iPhone, iPad, Mac, Android, Windows et Linux. Gratuite, sans publicité, sans compte.
+Les jours plus lointains sont plus pâles, car leur prévision peut encore changer. Un anneau annonce un fort changement le lendemain. Version 1.0 · iPhone, iPad et Mac (App Store, en cours de vérification) · Android (Google Play, en test) · Windows (Microsoft Store, en cours de vérification) · Linux (téléchargement ci-dessous : .deb pour Debian/Ubuntu, .rpm pour Fedora/openSUSE, 64 bits). Gratuite, sans publicité, sans compte.
