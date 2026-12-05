@@ -19,4 +19,4 @@ snd:
   licence: "CC BY-SA 4.0"
   licence_url: "https://creativecommons.org/licenses/by-sa/4.0/"
   source: "https://commons.wikimedia.org/wiki/File:VEPP-2000_electron-positron_collider.jpg"
-  caption: {en: "The VEPP-2000 collider in Novosibirsk, where SND records electron–positron collisions.", fr: "Le collisionneur VEPP-2000 à Novossibirsk, où SND enregistre les collisions électron-positon.", nl: "De VEPP-2000-versneller in Novosibirsk, waar SND elektron-positronbotsingen vastlegt.", ru: "Коллайдер ВЭПП-2000 в Новосибирске, где СНД регистрирует электрон-позитронные столкновения."}
+  caption: {en: "The VEPP-2000 collider in Novosibirsk, where SND records collisions of electrons with their antiparticles, positrons.", fr: "Le collisionneur VEPP-2000 à Novossibirsk, où SND enregistre les collisions d'électrons avec leurs antiparticules, les positons.", nl: "De VEPP-2000-versneller in Novosibirsk, waar SND botsingen vastlegt van elektronen met hun antideeltjes, positronen.", ru: "Коллайдер ВЭПП-2000 в Новосибирске, где СНД регистрирует столкновения электронов с их античастицами — позитронами."}

@@ -7,4 +7,4 @@ links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/matterbricks
 weight = 2
 +++
 
-De blokjes in MatterBricks zijn elementaire deeltjes, de bouwstenen van materie. Ontdek hoe ze op elkaar inwerken en combineer ze tot de andere fundamentele deeltjes die in de natuur bestaan.
+De blokjes in MatterBricks zijn elementaire deeltjes, de kleinste bouwstenen van materie. Ontdek hoe ze op elkaar inwerken en combineer ze tot de andere fundamentele deeltjes die in de natuur bestaan.

@@ -11,9 +11,9 @@ cms:
     link: /science/cms/top-quark/
     label: {en: "Rare top quark processes", fr: "Processus rares du quark top", nl: "Zeldzame top-quarkprocessen", ru: "Редкие процессы с топ-кварком"}
   - f: 'N → ℓW'
-    label: {en: "Heavy neutral leptons", fr: "Leptons neutres lourds", nl: "Zware neutrale leptonen", ru: "Тяжёлые нейтральные лептоны"}
+    label: {en: "Hypothetical heavy neutrinos", fr: "D'hypothétiques neutrinos lourds", nl: "Hypothetische zware neutrino's", ru: "Гипотетические тяжёлые нейтрино"}
   - f: 'b-tag'
-    label: {en: "Identifying bottom quarks", fr: "Identifier les quarks bottom", nl: "Bottom-quarks identificeren", ru: "Идентификация b-кварков"}
+    label: {en: "Spotting bottom quarks in collisions", fr: "Repérer les quarks bottom dans les collisions", nl: "Bottom-quarks herkennen in botsingen", ru: "Распознавание b-кварков в столкновениях"}
 atlas:
   - f: 'LAr'
     label: {en: "Calorimeter ready for the first collisions", fr: "Calorimètre prêt pour les premières collisions", nl: "Calorimeter klaar voor de eerste botsingen", ru: "Калориметр к первым столкновениям"}
@@ -21,13 +21,13 @@ atlas:
     label: {en: "Bottom quarks at high energy", fr: "Quarks bottom à haute énergie", nl: "Bottom-quarks bij hoge energie", ru: "b-кварки при высоких энергиях"}
 ship:
   - f: 'ν + N → ℓ + X'
-    label: {en: "Neutrino interactions", fr: "Interactions de neutrinos", nl: "Neutrino-interacties", ru: "Взаимодействия нейтрино"}
+    label: {en: "Neutrinos hitting matter", fr: "Des neutrinos qui heurtent la matière", nl: "Neutrino's die op materie botsen", ru: "Столкновения нейтрино с веществом"}
   - f: 'E, θ'
     label: {en: "A calorimeter that measures angles", fr: "Un calorimètre qui mesure les angles", nl: "Een calorimeter die hoeken meet", ru: "Калориметр, измеряющий углы"}
   - f: 'veto'
-    label: {en: "Tagging background before it enters", fr: "Repérer le bruit de fond à l'entrée", nl: "Achtergrond markeren bij de ingang", ru: "Отсев фона на входе"}
+    label: {en: "Spotting unwanted particles at the entrance", fr: "Repérer les particules parasites à l'entrée", nl: "Ongewenste deeltjes herkennen bij de ingang", ru: "Отсев посторонних частиц на входе"}
 snd:
   - f: 'G<sub>E</sub>, G<sub>M</sub>'
     label: {en: "Charge and magnetism inside the neutron", fr: "Charge et magnétisme dans le neutron", nl: "Lading en magnetisme in het neutron", ru: "Заряд и магнетизм внутри нейтрона"}
   - f: 'Δt'
-    label: {en: "Timing particles in the crystals", fr: "Chronométrer les particules dans les cristaux", nl: "Deeltjes timen in de kristallen", ru: "Время сигнала в кристаллах"}
+    label: {en: "Timing particles in the crystals", fr: "Chronométrer les particules dans les cristaux", nl: "Deeltjes timen in de kristallen", ru: "Хронометраж частиц в кристаллах"}

@@ -6,4 +6,4 @@ Alles om ons heen, van sterren tot ons eigen lichaam, bestaat uit een handvol pi
 
 Om de kleinste deeltjes te bestuderen, laten fysici ze met zeer hoge energie op elkaar botsen. Bij elke botsing wordt energie omgezet in nieuwe deeltjes, vaak zware die maar een fractie van een seconde bestaan. Enorme detectoren, gebouwd als camera's rond het botsingspunt, leggen vast wat ze achterlaten.
 
-Ik heb aan vier zulke experimenten gewerkt: **CMS** en **SHiP** bij CERN vandaag, en daarvoor **ATLAS** bij CERN en **SND** in Novosibirsk. Elke pagina hieronder toont hoe het experiment werkt, met een vereenvoudigde tekening, en wat ik er doe.
+Ik heb aan vier zulke experimenten gewerkt: vandaag **CMS** en **SHiP** bij CERN, het Europese laboratorium voor deeltjesfysica bij Genève, en daarvoor **ATLAS**, ook bij CERN, en **SND** in Novosibirsk. Elke pagina hieronder toont hoe het experiment werkt, met een vereenvoudigde tekening, en wat ik er doe.

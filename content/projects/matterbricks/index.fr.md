@@ -7,4 +7,4 @@ links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/matterbricks
 weight = 2
 +++
 
-Dans MatterBricks, les briques sont des particules élémentaires, les éléments de base de la matière. Découvrez comment elles interagissent et combinez-les pour former les autres particules fondamentales qui existent dans la nature.
+Dans MatterBricks, les briques sont des particules élémentaires, les plus petites briques de la matière. Découvrez comment elles interagissent et combinez-les pour former les autres particules fondamentales qui existent dans la nature.

@@ -7,6 +7,6 @@ links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/higgsy/id162
 weight = 1
 +++
 
-Higgsy a été créé pour célébrer le 10e anniversaire de la découverte du boson de Higgs au Grand collisionneur de hadrons. Vous incarnez un physicien qui cherche des désintégrations du boson de Higgs dans une expérience de collisionneur à haute énergie.
+Higgsy a été créé pour célébrer le 10e anniversaire de la découverte du boson de Higgs au Grand collisionneur de hadrons. Le boson de Higgs est la particule liée à l'origine de la masse des particules élémentaires. Vous incarnez un physicien dans une expérience de collisionneur à haute énergie, à la recherche des particules que laisse un boson de Higgs en se désintégrant.
 
 Une nouvelle version multiplateforme de Higgsy est en préparation.
