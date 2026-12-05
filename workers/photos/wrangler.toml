@@ -1,0 +1,11 @@
+# Worker in front of the photo bucket: serves photos, sends / to the website, shows a friendly 404.
+name = "photos"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# runs on the photo address, in front of the bucket's own custom domain
+routes = [{ pattern = "photos.kirillskovpen.com/*", zone_name = "kirillskovpen.com" }]
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "kirillskovpen-photos"
