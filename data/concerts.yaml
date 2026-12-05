@@ -8,7 +8,6 @@
 - {date: 2018-04-06, artist: "Noel Gallagher's High Flying Birds", venue: "Forest National", city: "Brussels", country: "Belgium"}
 - {date: 2018-03-07, artist: "Liam Gallagher", with: "The Sherlocks", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
 - {date: 2017-02-28, artist: "Alpines", with: "Tusks", venue: "Le Botanique", city: "Brussels", country: "Belgium"}
-- {date: 2017-02-17, artist: "Stellar Swamp", fest: true, with: "The Underground Youth, Fenster, The Lucid Dream, Rats On Rafts", venue: "", city: "Biarritz", country: "France"}
 - {date: 2017-02-11, artist: "Tegan and Sara", with: "Ria Mae", venue: "Élysée Montmartre", city: "Paris", country: "France"}
 - {date: 2017-02-02, artist: "Green Day", with: "The Interrupters", venue: "Forest National", city: "Brussels", country: "Belgium"}
 - {date: 2016-11-13, artist: "Panic! At the Disco", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
