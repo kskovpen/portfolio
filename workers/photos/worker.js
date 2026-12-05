@@ -54,6 +54,11 @@ export default {
     headers.set("cache-control", "public, max-age=31536000, immutable");
     headers.set("access-control-allow-origin", "*");
     if (!("body" in object)) return new Response(null, { status: 304, headers });   // not modified
-    return new Response(request.method === "HEAD" ? null : object.body, { status: object.range ? 206 : 200, headers });
+    const partial = request.headers.has("range") && object.range;
+    if (partial) {
+      const { offset = 0, length = object.size - offset } = object.range;
+      headers.set("content-range", `bytes ${offset}-${offset + length - 1}/${object.size}`);
+    }
+    return new Response(request.method === "HEAD" ? null : object.body, { status: partial ? 206 : 200, headers });
   },
 };
