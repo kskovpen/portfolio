@@ -10,7 +10,10 @@
   <ul class="gig-tiles">
     {{- range $i, $g := $all }}
     {{- $city := $g.city }}{{ with index site.Data.city_names $g.city }}{{ with index . $l }}{{ $city = . }}{{ end }}{{ end }}
+    {{- $pic := "" }}{{ with $g.photo }}{{ with resources.Get . }}{{ $pic = (.Fill "400x260 Center webp q75").RelPermalink }}{{ end }}{{ end }}
+    {{- if not $pic }}{{ $who := $g.artist }}{{ if $g.fest }}{{ $who = index (split $g.with ",") 0 }}{{ end }}{{ with index site.Data.concert_artists $who }}{{ $pic = .picture }}{{ end }}{{ end }}
     <li class="gig{{ if $g.fest }} gig-fest{{ end }}">
+      {{- if $pic }}<img class="gig-pic" src="{{ $pic }}" alt="" loading="lazy" referrerpolicy="no-referrer">{{ else }}<span class="gig-pic" aria-hidden="true"></span>{{ end }}
       <span class="gig-year">{{ time.Format "2006" $g.date }}</span>
       <b class="gig-band">{{ $g.artist }}</b>
       {{- with $g.with }}<span class="gig-with">{{ if $g.fest }}{{ . }}{{ else }}{{ T "gig_with" . }}{{ end }}</span>{{ end }}
@@ -19,6 +22,7 @@
     </li>
     {{- end }}
   </ul>
-  <p class="meta listen-credit">{{ T "concerts_credit" }} <a href="https://www.songkick.com">Songkick</a></p>
+  <p class="meta listen-credit">{{ T "concerts_credit" }} <a href="https://www.songkick.com">Songkick</a> · {{ T "artist_photos" }} <a href="https://www.deezer.com">Deezer</a>
+    {{- range where $all "photo_by" "!=" nil }} · <a href="{{ .photo_source }}">{{ .artist }}</a>: {{ .photo_by }}, {{ .photo_licence }}{{ end }}</p>
 </section>
 {{- end }}

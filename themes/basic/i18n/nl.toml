@@ -173,6 +173,7 @@ concerts_counts = "{{ .n }} concerten in {{ .c }} steden en {{ .k }} landen, {{ 
 gig_with = "met {{ . }}"
 festival = "Festival"
 concerts_credit = "Lijst bijgehouden op"
+artist_photos = "Foto's: artiesten via"
 
 [runs]
 one = "{{ .Count }} loop"

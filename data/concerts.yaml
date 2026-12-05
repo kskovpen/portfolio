@@ -1,6 +1,8 @@
 # Concerts I have been to, from my Songkick gigography,
 # copied once in December 2026. Newest first. Add new ones at the top by hand.
 # artist = headliner (or festival name), with = support acts / festival line-up I saw, fest = festival.
+# Pictures: artists from Deezer (data/concert_artists.json, scripts/concert_pictures.py); festivals: an openly
+# licensed photo in assets/images/festivals/ (photo_by/photo_licence/photo_source are shown as credits).
 - {date: 2023-12-15, artist: "Christophe Maé", venue: "Accor Arena", city: "Paris", country: "France"}
 - {date: 2018-04-08, artist: "Evanescence", venue: "Palais 12", city: "Brussels", country: "Belgium"}
 - {date: 2018-04-06, artist: "Noel Gallagher's High Flying Birds", venue: "Forest National", city: "Brussels", country: "Belgium"}
@@ -25,13 +27,13 @@
 - {date: 2015-10-29, artist: "Deluxe", with: "Jay-Jay Johanson", venue: "La Laiterie", city: "Strasbourg", country: "France"}
 - {date: 2015-10-28, artist: "Imagine Dragons", with: "Sunset Sons", venue: "Zénith", city: "Strasbourg", country: "France"}
 - {date: 2015-10-14, artist: "Jeanne Added", venue: "La Laiterie", city: "Strasbourg", country: "France"}
-- {date: 2015-07-03, artist: "Les Eurockéennes", fest: true, with: "James Blake, Royal Blood, Die Antwoord, The Dø", venue: "", city: "Belfort", country: "France"}
+- {date: 2015-07-03, artist: "Les Eurockéennes", fest: true, with: "James Blake, Royal Blood, Die Antwoord, The Dø", venue: "", city: "Belfort", country: "France", photo: "images/festivals/eurockeennes.jpg", photo_by: "Thomas Bresson", photo_licence: "CC BY 3.0", photo_source: "https://commons.wikimedia.org/wiki/File:2014-07-06_22-23-26_eurockeennes.jpg"}
 - {date: 2015-06-30, artist: "Of Monsters and Men", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
 - {date: 2015-06-16, artist: "Limp Bizkit", venue: "La Laiterie", city: "Strasbourg", country: "France"}
 - {date: 2015-06-03, artist: "Camp Claude", venue: "La Laiterie", city: "Strasbourg", country: "France"}
 - {date: 2015-05-20, artist: "Snow Ghosts", with: "Cali", venue: "La Laiterie", city: "Strasbourg", country: "France"}
 - {date: 2015-04-19, artist: "Selah Sue", with: "Marianne Faithfull, Izia, Emiliana Torrini, Cats On Trees", venue: "Zénith", city: "Strasbourg", country: "France"}
-- {date: 2015-04-17, artist: "Festival des Artefacts", fest: true, with: "Rival Sons, The Subways, Shaka Ponk", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2015-04-17, artist: "Festival des Artefacts", fest: true, with: "Rival Sons, The Subways, Shaka Ponk", venue: "Zénith", city: "Strasbourg", country: "France", photo: "images/festivals/artefacts.jpg", photo_by: "Spaz Tacular", photo_licence: "CC BY 2.0", photo_source: "https://commons.wikimedia.org/wiki/File:Festival_des_Artefacts_-_crowd.jpg"}
 - {date: 2015-04-01, artist: "Robbie Williams", venue: "Zénith", city: "Paris", country: "France"}
 - {date: 2015-03-12, artist: "Noel Gallagher's High Flying Birds", venue: "Zénith", city: "Paris", country: "France"}
 - {date: 2015-02-20, artist: "The Preatures", venue: "La Maroquinerie", city: "Paris", country: "France"}
@@ -42,11 +44,11 @@
 - {date: 2014-11-05, artist: "Zola Jesus", venue: "La Laiterie", city: "Strasbourg", country: "France"}
 - {date: 2014-10-14, artist: "London Grammar", venue: "Zénith", city: "Strasbourg", country: "France"}
 - {date: 2014-08-08, artist: "Neil Young & Crazy Horse", with: "The Magic Numbers", venue: "Théâtre de plein air", city: "Colmar", country: "France"}
-- {date: 2014-07-11, artist: "Décibulles", fest: true, with: "Morcheeba, Rodrigo y Gabriela, Vitalic, Chinese Man", venue: "", city: "Neuve-Église", country: "France"}
+- {date: 2014-07-11, artist: "Décibulles", fest: true, with: "Morcheeba, Rodrigo y Gabriela, Vitalic, Chinese Man", venue: "", city: "Neuve-Église", country: "France", photo: "images/festivals/decibulles.jpg", photo_by: "Julien Pierrot", photo_licence: "CC BY-SA 3.0", photo_source: "https://commons.wikimedia.org/wiki/File:Decibulles2011_scene.jpg"}
 - {date: 2012-04-07, artist: "Angels & Airwaves", with: "Le Blorr", venue: "Bataclan", city: "Paris", country: "France"}
 - {date: 2012-03-15, artist: "Noel Gallagher's High Flying Birds", venue: "Komplex 457", city: "Zürich", country: "Switzerland"}
 - {date: 2011-03-26, artist: "I Blame Coco", with: "Summer Went Too Soon", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
 - {date: 2011-03-11, artist: "White Lies", with: "Crocodiles", venue: "Komplex 457", city: "Zürich", country: "Switzerland"}
 - {date: 2011-01-22, artist: "Good Charlotte", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
 - {date: 2010-11-29, artist: "Shakira", venue: "Arena", city: "Geneva", country: "Switzerland"}
-- {date: 2009-06-12, artist: "Greenfield Festival", fest: true, with: "Slipknot, Korn, The Temper Trap, The Wombats", venue: "", city: "Interlaken", country: "Switzerland"}
+- {date: 2009-06-12, artist: "Greenfield Festival", fest: true, with: "Slipknot, Korn, The Temper Trap, The Wombats", venue: "", city: "Interlaken", country: "Switzerland", photo: "images/festivals/greenfield.jpg", photo_by: "Mindcollision", photo_licence: "CC BY-SA 4.0", photo_source: "https://commons.wikimedia.org/wiki/File:Mindcollision_at_Greenfield_Festival_2016.jpg"}
