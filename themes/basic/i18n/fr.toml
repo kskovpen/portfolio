@@ -168,6 +168,11 @@ utmb_credit = "Résultats et classements de trail :"
 show_as_table = "Afficher sous forme de tableau"
 min_read = "{{ . }} min de lecture"
 photos_label = "Photos"
+concerts_title = "Les concerts où je suis allé"
+concerts_counts = "{{ .n }} concerts dans {{ .c }} villes et {{ .k }} pays, {{ .y0 }}–{{ .y1 }}"
+gig_with = "avec {{ . }}"
+festival = "Festival"
+concerts_credit = "Liste tenue sur"
 
 [runs]
 one = "{{ .Count }} sortie"

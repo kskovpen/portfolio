@@ -1,0 +1,52 @@
+# Concerts I have been to, from my Songkick gigography,
+# copied once in December 2026. Newest first. Add new ones at the top by hand.
+# artist = headliner (or festival name), with = support acts / festival line-up I saw, fest = festival.
+- {date: 2023-12-15, artist: "Christophe Maé", venue: "Accor Arena", city: "Paris", country: "France"}
+- {date: 2018-04-08, artist: "Evanescence", venue: "Palais 12", city: "Brussels", country: "Belgium"}
+- {date: 2018-04-06, artist: "Noel Gallagher's High Flying Birds", venue: "Forest National", city: "Brussels", country: "Belgium"}
+- {date: 2018-03-07, artist: "Liam Gallagher", with: "The Sherlocks", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
+- {date: 2017-02-28, artist: "Alpines", with: "Tusks", venue: "Le Botanique", city: "Brussels", country: "Belgium"}
+- {date: 2017-02-17, artist: "Stellar Swamp", fest: true, with: "The Underground Youth, Fenster, The Lucid Dream, Rats On Rafts", venue: "", city: "Biarritz", country: "France"}
+- {date: 2017-02-11, artist: "Tegan and Sara", with: "Ria Mae", venue: "Élysée Montmartre", city: "Paris", country: "France"}
+- {date: 2017-02-02, artist: "Green Day", with: "The Interrupters", venue: "Forest National", city: "Brussels", country: "Belgium"}
+- {date: 2016-11-13, artist: "Panic! At the Disco", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
+- {date: 2016-11-05, artist: "Jamie T", venue: "Le Botanique", city: "Brussels", country: "Belgium"}
+- {date: 2016-10-18, artist: "White Lies", with: "Ramona Flowers", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
+- {date: 2016-04-11, artist: "Noel Gallagher's High Flying Birds", venue: "X-TRA", city: "Zürich", country: "Switzerland"}
+- {date: 2015-12-16, artist: "Husbands", with: "Debout sur le Zinc, We Are Match", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-12-09, artist: "The Dø", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-12-04, artist: "Lilly Wood & The Prick", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-12-02, artist: "Aaron", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-12-01, artist: "Cœur de pirate", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-11-26, artist: "Scorpions", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2015-11-13, artist: "Editors", with: "The Twilight Sad", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-11-07, artist: "Garbage", venue: "Zénith", city: "Paris", country: "France"}
+- {date: 2015-10-30, artist: "Liste Noire", with: "Jabberwocky", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-10-29, artist: "Deluxe", with: "Jay-Jay Johanson", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-10-28, artist: "Imagine Dragons", with: "Sunset Sons", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2015-10-14, artist: "Jeanne Added", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-07-03, artist: "Les Eurockéennes", fest: true, with: "James Blake, Royal Blood, Die Antwoord, The Dø", venue: "", city: "Belfort", country: "France"}
+- {date: 2015-06-30, artist: "Of Monsters and Men", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
+- {date: 2015-06-16, artist: "Limp Bizkit", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-06-03, artist: "Camp Claude", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-05-20, artist: "Snow Ghosts", with: "Cali", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2015-04-19, artist: "Selah Sue", with: "Marianne Faithfull, Izia, Emiliana Torrini, Cats On Trees", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2015-04-17, artist: "Festival des Artefacts", fest: true, with: "Rival Sons, The Subways, Shaka Ponk", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2015-04-01, artist: "Robbie Williams", venue: "Zénith", city: "Paris", country: "France"}
+- {date: 2015-03-12, artist: "Noel Gallagher's High Flying Birds", venue: "Zénith", city: "Paris", country: "France"}
+- {date: 2015-02-20, artist: "The Preatures", venue: "La Maroquinerie", city: "Paris", country: "France"}
+- {date: 2015-02-19, artist: "Archive", venue: "L'Autre Canal", city: "Nancy", country: "France"}
+- {date: 2015-02-18, artist: "Sylvan Esso", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2014-11-24, artist: "Ben Howard", venue: "Jahrhunderthalle", city: "Frankfurt", country: "Germany"}
+- {date: 2014-11-21, artist: "The Ting Tings", venue: "La Flèche d'Or", city: "Paris", country: "France"}
+- {date: 2014-11-05, artist: "Zola Jesus", venue: "La Laiterie", city: "Strasbourg", country: "France"}
+- {date: 2014-10-14, artist: "London Grammar", venue: "Zénith", city: "Strasbourg", country: "France"}
+- {date: 2014-08-08, artist: "Neil Young & Crazy Horse", with: "The Magic Numbers", venue: "Théâtre de plein air", city: "Colmar", country: "France"}
+- {date: 2014-07-11, artist: "Décibulles", fest: true, with: "Morcheeba, Rodrigo y Gabriela, Vitalic, Chinese Man", venue: "", city: "Neuve-Église", country: "France"}
+- {date: 2012-04-07, artist: "Angels & Airwaves", with: "Le Blorr", venue: "Bataclan", city: "Paris", country: "France"}
+- {date: 2012-03-15, artist: "Noel Gallagher's High Flying Birds", venue: "Komplex 457", city: "Zürich", country: "Switzerland"}
+- {date: 2011-03-26, artist: "I Blame Coco", with: "Summer Went Too Soon", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
+- {date: 2011-03-11, artist: "White Lies", with: "Crocodiles", venue: "Komplex 457", city: "Zürich", country: "Switzerland"}
+- {date: 2011-01-22, artist: "Good Charlotte", venue: "Les Docks", city: "Lausanne", country: "Switzerland"}
+- {date: 2010-11-29, artist: "Shakira", venue: "Arena", city: "Geneva", country: "Switzerland"}
+- {date: 2009-06-12, artist: "Greenfield Festival", fest: true, with: "Slipknot, Korn, The Temper Trap, The Wombats", venue: "", city: "Interlaken", country: "Switzerland"}

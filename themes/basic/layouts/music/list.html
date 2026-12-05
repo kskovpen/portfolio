@@ -4,6 +4,7 @@
   {{- with site.Data.soundcloud }}<h2>{{ T "rel_heading" }}</h2>{{ end }}
   {{ partial "releases.html" . }}
   {{ partial "listening.html" . }}
+  {{ partial "concerts.html" . }}
   <div class="cards-grid">
     {{- range .Pages.ByDate.Reverse }}
     <a class="project-card" href="{{ .RelPermalink }}">

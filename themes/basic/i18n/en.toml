@@ -168,6 +168,11 @@ utmb_credit = "Trail results and rankings from"
 show_as_table = "Show as table"
 min_read = "{{ . }} min read"
 photos_label = "Photos"
+concerts_title = "Concerts I've been to"
+concerts_counts = "{{ .n }} concerts in {{ .c }} cities and {{ .k }} countries, {{ .y0 }}–{{ .y1 }}"
+gig_with = "with {{ . }}"
+festival = "Festival"
+concerts_credit = "List kept on"
 
 [runs]
 one = "{{ .Count }} run"

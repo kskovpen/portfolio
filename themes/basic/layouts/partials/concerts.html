@@ -1,0 +1,24 @@
+{{- /* Music page: concerts I have been to (data/concerts.yaml, copied from Songkick), as small tiles. */ -}}
+{{- with site.Data.concerts }}{{ $all := sort . "date" "desc" }}{{ $l := site.Language.Lang }}
+{{- $cities := slice }}{{ $countries := slice }}{{ range $all }}{{ $cities = $cities | append .city }}{{ $countries = $countries | append .country }}{{ end }}
+{{- $first := index (last 1 $all) 0 }}{{ $latest := index $all 0 }}
+<section class="concerts">
+  <div class="band-head">
+    <h2>{{ T "concerts_title" }}</h2>
+    <p class="meta">{{ T "concerts_counts" (dict "n" (len $all) "c" (len (uniq $cities)) "k" (len (uniq $countries)) "y0" (time.Format "2006" $first.date) "y1" (time.Format "2006" $latest.date)) }}</p>
+  </div>
+  <ul class="gig-tiles">
+    {{- range $i, $g := $all }}
+    {{- $city := $g.city }}{{ with index site.Data.city_names $g.city }}{{ with index . $l }}{{ $city = . }}{{ end }}{{ end }}
+    <li class="gig{{ if $g.fest }} gig-fest{{ end }}">
+      <span class="gig-year">{{ time.Format "2006" $g.date }}</span>
+      <b class="gig-band">{{ $g.artist }}</b>
+      {{- with $g.with }}<span class="gig-with">{{ if $g.fest }}{{ . }}{{ else }}{{ T "gig_with" . }}{{ end }}</span>{{ end }}
+      <span class="gig-place">{{ with $g.venue }}{{ . }}, {{ end }}{{ $city }}</span>
+      {{- if $g.fest }}<span class="gig-tag">{{ T "festival" }}</span>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  <p class="meta listen-credit">{{ T "concerts_credit" }} <a href="https://www.songkick.com">Songkick</a></p>
+</section>
+{{- end }}

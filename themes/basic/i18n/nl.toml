@@ -168,6 +168,11 @@ utmb_credit = "Trailresultaten en klasseringen van"
 show_as_table = "Als tabel tonen"
 min_read = "{{ . }} min lezen"
 photos_label = "Foto's"
+concerts_title = "Concerten waar ik was"
+concerts_counts = "{{ .n }} concerten in {{ .c }} steden en {{ .k }} landen, {{ .y0 }}–{{ .y1 }}"
+gig_with = "met {{ . }}"
+festival = "Festival"
+concerts_credit = "Lijst bijgehouden op"
 
 [runs]
 one = "{{ .Count }} loop"

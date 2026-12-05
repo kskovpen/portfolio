@@ -168,6 +168,11 @@ utmb_credit = "Результаты и места в трейлах —"
 show_as_table = "Показать таблицей"
 min_read = "{{ . }} мин чтения"
 photos_label = "Фото"
+concerts_title = "Концерты, на которых я был"
+concerts_counts = "{{ .n }} концертов в {{ .c }} городах и {{ .k }} странах, {{ .y0 }}–{{ .y1 }}"
+gig_with = "вместе с {{ . }}"
+festival = "Фестиваль"
+concerts_credit = "Список ведётся на"
 
 [runs]
 one = "{{ .Count }} пробежка"
