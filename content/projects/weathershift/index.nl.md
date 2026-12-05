@@ -14,4 +14,11 @@ Elke dag krijgt een kleur, van grijs (stabiel) tot rood (grote verandering). Wea
 
 {{< postimage "how-it-works-nl.png" "Hoe het werkt" >}}
 
-Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Een ring waarschuwt voor een sterke verandering de volgende dag. Versie 1.0 · iPhone, iPad en Mac (App Store, in beoordeling) · Android (Google Play, in test) · Windows (Microsoft Store, in beoordeling) · Linux (download hieronder: .deb voor Debian/Ubuntu, .rpm voor Fedora/openSUSE, 64-bit). Gratis, zonder advertenties en zonder account.
+Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Een ring waarschuwt voor een sterke verandering de volgende dag. Gratis, zonder advertenties en zonder account.
+
+**Beschikbaar voor** (versie 1.0):
+
+- **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) voor Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) voor Fedora/openSUSE (64-bit)
+- **iPhone, iPad en Mac**: App Store, binnenkort
+- **Windows**: Microsoft Store, binnenkort
+- **Android**: Google Play, binnenkort

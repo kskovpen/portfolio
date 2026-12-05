@@ -14,4 +14,11 @@ Chaque jour reçoit une couleur, du gris (stable) au rouge (changement majeur). 
 
 {{< postimage "how-it-works-fr.png" "Comment ça marche" >}}
 
-Les jours plus lointains sont plus pâles, car leur prévision peut encore changer. Un anneau annonce un fort changement le lendemain. Version 1.0 · iPhone, iPad et Mac (App Store, en cours de vérification) · Android (Google Play, en test) · Windows (Microsoft Store, en cours de vérification) · Linux (téléchargement ci-dessous : .deb pour Debian/Ubuntu, .rpm pour Fedora/openSUSE, 64 bits). Gratuite, sans publicité, sans compte.
+Les jours plus lointains sont plus pâles, car leur prévision peut encore changer. Un anneau annonce un fort changement le lendemain. Gratuite, sans publicité, sans compte.
+
+**Disponible sur** (version 1.0) :
+
+- **Linux** : [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) pour Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) pour Fedora/openSUSE (64 bits)
+- **iPhone, iPad et Mac** : App Store, bientôt
+- **Windows** : Microsoft Store, bientôt
+- **Android** : Google Play, bientôt

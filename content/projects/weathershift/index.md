@@ -14,4 +14,11 @@ Each day gets a color, from grey (stable) to red (major change). WeatherShift co
 
 {{< postimage "how-it-works.png" "How it works" >}}
 
-Days further ahead are paler, because their forecast can still change. A ring warns of a strong change the next day. Version 1.0 · iPhone, iPad and Mac (App Store, in review) · Android (Google Play, in testing) · Windows (Microsoft Store, in review) · Linux (download below: .deb for Debian/Ubuntu, .rpm for Fedora/openSUSE, 64-bit). Free, no ads, no account.
+Days further ahead are paler, because their forecast can still change. A ring warns of a strong change the next day. Free, no ads, no account.
+
+**Available on** (version 1.0):
+
+- **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) for Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) for Fedora/openSUSE (64-bit)
+- **iPhone, iPad and Mac**: App Store, coming soon
+- **Windows**: Microsoft Store, coming soon
+- **Android**: Google Play, coming soon

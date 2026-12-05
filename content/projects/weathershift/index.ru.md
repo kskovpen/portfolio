@@ -14,4 +14,11 @@ gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screensh
 
 {{< postimage "how-it-works-ru.png" "Как это работает" >}}
 
-Дальние дни показаны бледнее: их прогноз ещё может измениться. Кольцо предупреждает о сильной перемене на следующий день. Версия 1.0 · iPhone, iPad и Mac (App Store, на проверке) · Android (Google Play, тестирование) · Windows (Microsoft Store, на проверке) · Linux (загрузка ниже: .deb для Debian/Ubuntu, .rpm для Fedora/openSUSE, 64 бит). Бесплатно, без рекламы и без регистрации.
+Дальние дни показаны бледнее: их прогноз ещё может измениться. Кольцо предупреждает о сильной перемене на следующий день. Бесплатно, без рекламы и без регистрации.
+
+**Доступно для** (версия 1.0):
+
+- **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) для Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) для Fedora/openSUSE (64 бит)
+- **iPhone, iPad и Mac**: App Store, скоро
+- **Windows**: Microsoft Store, скоро
+- **Android**: Google Play, скоро
