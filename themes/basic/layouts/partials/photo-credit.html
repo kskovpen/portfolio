@@ -3,7 +3,7 @@
      Every field is optional and the order is fixed; leave a field empty to skip it ("own | Geneva | 2026-11-26").
      - Author "own" or "me" (or the site author's name) is shown as "Own photo"; anyone else as "Photo: Name".
      - Date as YYYY-MM-DD, YYYY-MM or YYYY; full dates are written out ("26 November 2026") in the page's language.
-     - A source URL turns the credit into a link (to the original photo or its licence page).
+     - A source URL links the photographer's name to the original photo; Creative Commons licences (CC BY 4.0, CC BY-SA 4.0, CC0…) link to their official page.
      A title without "|" is shown as written. Input: dict "title" "page". */ -}}
 {{- $t := .title }}
 {{- if not (strings.Contains $t "|") }}{{ $t }}{{ else }}
@@ -12,14 +12,23 @@
   {{- $author := index $f 0 }}{{ $place := index $f 1 }}{{ $date := index $f 2 }}{{ $lic := index $f 3 }}{{ $src := index $f 4 }}
   {{- $bits := slice }}
   {{- if in (slice "own" "me" (lower site.Params.author)) (lower $author) }}{{ $bits = $bits | append (T "own_photo") }}
-  {{- else if $author }}{{ $bits = $bits | append (printf "%s %s" (T "photo_by") $author) }}{{ end }}
-  {{- with $place }}{{ $bits = $bits | append . }}{{ end }}
+  {{- else if $author }}
+    {{- $who := $author | htmlEscape }}{{ with $src }}{{ $who = printf `<a href="%s">%s</a>` (. | htmlEscape) $who }}{{ end }}
+    {{- $bits = $bits | append (printf "%s %s" (T "photo_by") $who) }}
+  {{- end }}
+  {{- with $place }}{{ $bits = $bits | append (. | htmlEscape) }}{{ end }}
   {{- with $date }}
     {{- if findRE `^\d{4}-\d{2}-\d{2}$` . }}{{ $bits = $bits | append (time.Format "2 January 2006" (time.AsTime .)) }}
     {{- else if findRE `^\d{4}-\d{2}$` . }}{{ $bits = $bits | append (time.Format "January 2006" (time.AsTime (printf "%s-01" .))) }}
-    {{- else }}{{ $bits = $bits | append . }}{{ end }}
+    {{- else }}{{ $bits = $bits | append (. | htmlEscape) }}{{ end }}
   {{- end }}
-  {{- with $lic }}{{ $bits = $bits | append . }}{{ end }}
+  {{- with $lic }}
+    {{- /* Creative Commons licences link to their official page, as the licence asks */ -}}
+    {{- $deed := "" }}{{ $m := findRESubmatch `(?i)^CC[ -](BY(?:-(?:SA|NC|ND))*)\s+(\d\.\d)$` . 1 }}
+    {{- with $m }}{{ $deed = printf "https://creativecommons.org/licenses/%s/%s/" (lower (index (index . 0) 1)) (index (index . 0) 2) }}{{ end }}
+    {{- if findRE `(?i)^CC0( 1\.0)?$` . }}{{ $deed = "https://creativecommons.org/publicdomain/zero/1.0/" }}{{ end }}
+    {{- $bits = $bits | append (cond (ne $deed "") (printf `<a href="%s" rel="license">%s</a>` $deed (. | htmlEscape)) (. | htmlEscape)) }}
+  {{- end }}
   {{- $txt := delimit $bits ", " }}
-  {{- with $src }}<a href="{{ . }}">{{ $txt }}</a>{{ else }}{{ $txt }}{{ end }}
+  {{- if and $src (not $author) }}<a href="{{ $src }}">{{ $txt | safeHTML }}</a>{{ else }}{{ $txt | safeHTML }}{{ end }}
 {{- end -}}

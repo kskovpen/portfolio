@@ -4,6 +4,8 @@ defaultContentLanguageInSubdir = false
 title = 'Kirill Skovpen'
 theme = 'basic'
 pygmentsUseClasses = true
+# Tags are shown exactly as written in the post ("web", "CERN"), not auto-capitalised
+capitalizeListTitles = false
 
 [params]
   author = 'Kirill Skovpen'
