@@ -1,0 +1,25 @@
+{{- /* Photo credit line, from the title of a photo in Markdown:
+       ![Caption](photo.jpg "Author | Place | Date | Licence | Source URL")
+     Every field is optional and the order is fixed; leave a field empty to skip it ("own | Geneva | 2026-11-26").
+     - Author "own" or "me" (or the site author's name) is shown as "Own photo"; anyone else as "Photo: Name".
+     - Date as YYYY-MM-DD, YYYY-MM or YYYY; full dates are written out ("26 November 2026") in the page's language.
+     - A source URL turns the credit into a link (to the original photo or its licence page).
+     A title without "|" is shown as written. Input: dict "title" "page". */ -}}
+{{- $t := .title }}
+{{- if not (strings.Contains $t "|") }}{{ $t }}{{ else }}
+  {{- $f := slice }}{{ range split $t "|" }}{{ $f = $f | append (trim . " ") }}{{ end }}
+  {{- $f = $f | append (slice "" "" "" "" "") }}
+  {{- $author := index $f 0 }}{{ $place := index $f 1 }}{{ $date := index $f 2 }}{{ $lic := index $f 3 }}{{ $src := index $f 4 }}
+  {{- $bits := slice }}
+  {{- if in (slice "own" "me" (lower site.Params.author)) (lower $author) }}{{ $bits = $bits | append (T "own_photo") }}
+  {{- else if $author }}{{ $bits = $bits | append (printf "%s %s" (T "photo_by") $author) }}{{ end }}
+  {{- with $place }}{{ $bits = $bits | append . }}{{ end }}
+  {{- with $date }}
+    {{- if findRE `^\d{4}-\d{2}-\d{2}$` . }}{{ $bits = $bits | append (time.Format "2 January 2006" (time.AsTime .)) }}
+    {{- else if findRE `^\d{4}-\d{2}$` . }}{{ $bits = $bits | append (time.Format "January 2006" (time.AsTime (printf "%s-01" .))) }}
+    {{- else }}{{ $bits = $bits | append . }}{{ end }}
+  {{- end }}
+  {{- with $lic }}{{ $bits = $bits | append . }}{{ end }}
+  {{- $txt := delimit $bits ", " }}
+  {{- with $src }}<a href="{{ . }}">{{ $txt }}</a>{{ else }}{{ $txt }}{{ end }}
+{{- end -}}

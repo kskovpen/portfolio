@@ -1,4 +1,6 @@
-{{- /* Photos in posts. A photo on its own line becomes a figure, with the alt text as caption.
+{{- /* Photos in posts. A photo on its own line becomes a figure, with the alt text as caption
+       and the optional title as a credit line, see partials/photo-credit.html:
+       ![Caption](photo.jpg "Author | Place | Date | Licence | Source URL").
        1. Photos written by the "Write a Post" app are listed in the post's photos.json and are never in git:
           - local preview: read from the git-ignored photos/posts/<post>/ folder (mounted as assets/photos)
           - online: served from Cloudflare R2 at params.photos_url/posts/<post>/<name>-<size>.webp
@@ -23,7 +25,7 @@
       {{- with $src }}
         {{- $img := printf `<img src="%s"%s width="%v" height="%v" alt="%s" loading="lazy" decoding="async">` . (cond (ne $src2 "") (printf ` srcset="%s 800w, %s 1600w" sizes="(max-width: 900px) 100vw, 860px"` $src2 .) "") $info.w $info.h ($alt | htmlEscape) }}
         {{- if $.IsBlock }}
-<figure class="post-photo"><a href="{{ $full }}">{{ $img | safeHTML }}</a>{{ with $alt }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+<figure class="post-photo"><a href="{{ $full }}">{{ $img | safeHTML }}</a>{{ if or $alt $.Title }}<figcaption>{{ $alt }}{{ with $.Title }}<small class="photo-credit">{{ partial "photo-credit.html" (dict "title" . "page" $.Page) }}</small>{{ end }}</figcaption>{{ end }}</figure>
         {{- else }}{{ $img | safeHTML }}{{ end }}
         {{- $done = true }}
       {{- end }}
@@ -36,7 +38,7 @@
 {{- if and $r (in (slice "image/jpeg" "image/png" "image/webp") $r.MediaType.Type) }}
   {{- $img := $r }}{{ if gt $r.Width 1400 }}{{ $img = $r.Resize "1400x webp q82" }}{{ end }}
   {{- if .IsBlock }}
-<figure class="post-photo"><a href="{{ $r.RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy"></a>{{ with .PlainText }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+<figure class="post-photo"><a href="{{ $r.RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy"></a>{{ if or .PlainText .Title }}<figcaption>{{ .PlainText }}{{ with .Title }}<small class="photo-credit">{{ partial "photo-credit.html" (dict "title" . "page" $.Page) }}</small>{{ end }}</figcaption>{{ end }}</figure>
   {{- else }}<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .PlainText }}" loading="lazy">{{ end }}
 {{- else }}<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ end -}}
 {{- end }}

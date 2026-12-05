@@ -6,11 +6,11 @@ tags = ["cern", "web", "history"]
 cover = "web-plaque.jpg"
 +++
 
-This is the first post on my new homepage, and I wanted to make it at the right place. Everything that we experience today as Internet emerged from one of the many corridors of CERN, where the first prototype of the World Wide Web was brought to life. Started as a small and practical solution for research activities, it turned to be one of the breakthrough inventions of the modern world.
+This is the first post on my new homepage, and I wanted to start it in the right place. The web we use every day began in one of the many corridors of CERN, where the first prototype of the World Wide Web was brought to life. What started as a small, practical tool for researchers turned out to be one of the defining inventions of the modern world.
 
 <!--more-->
 
-![The plaque at CERN: "Where the web was born"](web-plaque.jpg). Own photo. 26/11/2026, Geneva, Switzerland.
+![The plaque at CERN: "Where the web was born"](web-plaque.jpg "own | CERN, Geneva | 2026-11-26")
 
 When people ask me why fundamental research matters, this is the story I tell. Nobody at CERN set out to invent a new way for the whole world to communicate. Physicists simply needed to share what they knew, and I know that need well from my own work.
 
