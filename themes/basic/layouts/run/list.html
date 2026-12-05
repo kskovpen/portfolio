@@ -20,9 +20,9 @@
   {{- $roadMarathons := where $road "km" "ge" 41.0 }}
   {{- $trails := where $races "type" "trail" }}
 
-  {{- /* Own photos from Strava runs: photos/strava (git-ignored, this Mac only; see scripts/fetch_strava_photos.py) */}}
-  {{- $photos := slice }}
-  {{- with resources.Get "photos/strava/manifest.json" }}{{ $photos = . | transform.Unmarshal }}{{ end }}
+  {{- /* Own photos from Strava runs. data/strava_photos.json lists them (scripts/upload_strava_photos.py);
+         the files themselves are on this Mac (photos/strava/web, git-ignored) and online on R2 (params.photos_url/strava/). */}}
+  {{- $photos := site.Data.strava_photos | default slice }}
 
   {{- /* ---------- Intro and the headline numbers ---------- */}}
   <div class="bento run-sheet">
@@ -43,9 +43,11 @@
       {{- $kind := "small" }}
       {{- if and (gt $bleft 0) (eq (mod $pos 2) 0) (or (in (slice 0 5 10) $i) (le (sub $n $i) (mul $bleft 2))) }}{{ $kind = "big" }}{{ $bleft = sub $bleft 1 }}{{ $pos = add $pos 4 }}
       {{- else }}{{ $pos = add $pos 1 }}{{ end }}
-      {{- with resources.Get $p.file }}
-      {{- $img := .Fill (cond (eq $kind "big") "800x800 Center webp q80" "400x400 Center webp q78") }}
-      <a class="shot shot-{{ $kind }}" href="{{ $p.url }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.caption | default $p.name }}" loading="{{ cond (lt $i 6) "eager" "lazy" }}"><span class="shot-caption"><strong>{{ $p.name }}</strong> {{ (time $p.date) | time.Format ":date_medium" }} · {{ $p.km }} km</span></a>
+      {{- $file := printf "%s-%d.webp" $p.key (cond (eq $kind "big") 1600 800) }}
+      {{- $src := "" }}
+      {{- with resources.Get (printf "photos/strava/web/%s" $file) }}{{ $src = .RelPermalink }}{{ else }}{{ with site.Params.photos_url }}{{ $src = printf "%s/strava/%s" (strings.TrimSuffix "/" .) $file }}{{ end }}{{ end }}
+      {{- with $src }}
+      <a class="shot shot-{{ $kind }}" href="{{ $p.url }}"><img src="{{ . }}" width="{{ $p.w }}" height="{{ $p.h }}" alt="{{ $p.caption | default $p.name }}" loading="{{ cond (lt $i 6) "eager" "lazy" }}"><span class="shot-caption"><strong>{{ $p.name }}</strong> {{ (time $p.date) | time.Format ":date_medium" }} · {{ $p.km }} km</span></a>
       {{- end }}
       {{- end }}
     </section>
