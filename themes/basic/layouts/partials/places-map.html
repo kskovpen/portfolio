@@ -4,6 +4,10 @@
        switch opens the detailed view, where places east of it sit at its edge with an arrow.
        Chips above the map filter by kind (main.js: [data-places]). */ -}}
 {{- $m := site.Data.map_europe }}{{ $w := site.Data.map_world }}{{ $places := site.Data.places }}
+{{- /* trips from albums and travel pages that have a map position (lat/lon) */}}
+{{- range partial "trips.html" . }}{{ if and .lat .lon }}
+  {{- $places = $places | append (dict "name" (.place | default .title) "lat" .lat "lon" .lon "kinds" (slice "trip") "what" (printf "%s, %s" .title (.date.Format "2006"))) }}
+{{- end }}{{ end }}
 {{- with and $m $w $places }}
 {{- $kinds := slice "home" "talk" "school" "race" "outreach" "trip" }}
 {{- $used := slice }}{{ range $places }}{{ range .kinds }}{{ $used = $used | append . }}{{ end }}{{ end }}

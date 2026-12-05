@@ -2,7 +2,7 @@
        Call with (dict "key" "running"). Shown at the bottom of that section's page. */ -}}
 {{- $key := .key }}
 {{- /* photo albums linked to this section (album front matter: sections = [...]) */}}
-{{- with site.GetPage "/photos" }}{{ $albums := slice }}
+{{- with and (ne $key "travel") (site.GetPage "/photos") }}{{ $albums := slice }}
   {{- range .Pages.ByDate.Reverse }}{{ if in (.Params.sections | default slice) $key }}{{ $albums = $albums | append . }}{{ end }}{{ end }}
   {{- with $albums }}
 <section class="section-albums">

@@ -79,14 +79,14 @@
   {{- end }}
 
   {{- /* travel: a full-width band, latest trips side by side (only once there are trips) */ -}}
-  {{- with $m.travel }}{{ with .page }}{{ if .RegularPagesRecursive }}
+  {{- with $m.travel }}{{ $tp := .page }}{{ with partial "trips.html" . }}{{ $trips := . }}{{ with $tp }}
   <a class="tile tile-travel s-travel" href="{{ .RelPermalink }}" style="--i: 8">
     <div class="tile-top"><span class="tile-label" style="view-transition-name: t-travel">{{ .Title }}</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
     <ul class="trip-list">
-      {{- range first 4 .RegularPagesRecursive.ByDate.Reverse }}
+      {{- range first 4 $trips }}
       <li>
-        {{- with .Resources.GetMatch "cover.*" }}{{ $c := .Fill "480x320 webp q80" }}<img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="" loading="lazy">{{ else }}<span class="trip-noimg" aria-hidden="true"></span>{{ end }}
-        <b>{{ .Title }}</b><span class="tile-post-date">{{ .Date | time.Format "January 2006" }}</span>
+        {{- with .img }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}<span class="trip-noimg" aria-hidden="true"></span>{{ end }}
+        <b>{{ .title }}</b><span class="tile-post-date">{{ .date | time.Format "January 2006" }}{{ with .place }} · {{ . }}{{ end }}</span>
       </li>
       {{- end }}
     </ul>

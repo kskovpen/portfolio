@@ -1,0 +1,24 @@
+{{- /* All trips, newest first: pages under content/travel/ and photo albums filed under Travel
+       (album front matter: sections = ["travel"], place, and lat/lon added by the Write a Post app).
+       Each trip is a dict: title, date, url, img (cover, may be ""), place, summary, lat, lon (0 when unknown). */ -}}
+{{- $out := slice }}
+{{- with site.GetPage "/travel" }}
+  {{- range .RegularPagesRecursive }}
+    {{- $img := "" }}{{ with partial "bundle-image.html" (dict "page" . "key" "cover") }}{{ $img = (.Fill "600x400 smart webp").RelPermalink }}{{ end }}
+    {{- $pl := .Params.places | default slice }}{{ $first := index $pl 0 | default dict }}
+    {{- $names := slice }}{{ range first 3 $pl }}{{ $names = $names | append .name }}{{ end }}
+    {{- $out = $out | append (dict "title" .Title "date" .Date "url" .RelPermalink "img" $img "place" (delimit $names ", ")
+        "summary" (.Params.summary | default "") "lat" ($first.lat | default 0) "lon" ($first.lon | default 0)) }}
+  {{- end }}
+{{- end }}
+{{- with site.GetPage "/photos" }}
+  {{- range .Pages }}{{ if in (.Params.sections | default slice) "travel" }}{{ $a := . }}
+    {{- $ph := partial "album-photos.html" $a }}
+    {{- $cover := index (where $ph "name" ($a.Params.cover | default "")) 0 | default (index $ph 0) }}
+    {{- $img := "" }}{{ with $cover }}{{ $img = (partial "photo-src.html" (dict "kind" "albums" "slug" (path.Base $a.File.Dir) "name" .name)).small }}{{ end }}
+    {{- $txt := plainify $a.Content | htmlUnescape | strings.TrimSpace }}{{ $sum := $txt }}{{ with findRE `^[\s\S]*?[.!?](?:\s|$)` $txt 1 }}{{ $sum = strings.TrimSpace (index . 0) }}{{ end }}
+    {{- $out = $out | append (dict "title" $a.Title "date" $a.Date "url" $a.RelPermalink "img" $img "place" ($a.Params.place | default "")
+        "summary" $sum "lat" ($a.Params.lat | default 0) "lon" ($a.Params.lon | default 0)) }}
+  {{- end }}{{ end }}
+{{- end }}
+{{- return sort $out "date" "desc" }}

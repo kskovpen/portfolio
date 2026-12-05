@@ -1,7 +1,7 @@
 +++
 title = 'Future Collider Experiment'
 category = 'software'
-year = 2026
+year = 2024
 summary = "Explorez les collisions d’un futur collisionneur : reliez des blocs à l’écran et regardez une mesure apparaître."
 links = [{ name = 'GitHub', url = 'https://github.com/kskovpen/fce' }, { name = 'PyPI', url = 'https://pypi.org/project/fce/' }]
 weight = 3
