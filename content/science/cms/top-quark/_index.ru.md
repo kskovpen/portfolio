@@ -2,6 +2,7 @@
 aliases = ['/ru/science/top-quark/']
 title = "Топ-кварк"
 layout = "list_items"
+summary = "Самая тяжёлая из известных элементарных частиц — тяжёлая, как целый атом золота. Именно поэтому на ней удобнее всего проверять современную теорию."
 publications = ["fcnc-scalar-2022", "photon-radiation-2021"]
 +++
 

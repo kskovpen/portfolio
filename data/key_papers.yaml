@@ -25,7 +25,7 @@ cms:
     title: "CMS RPC performance and operation in LHC Run 3"
     ref: "Nucl. Instrum. Meth. A 1076 (2025) 170467"
     url: "https://doi.org/10.1016/j.nima.2025.170467"
-    about: {en: "How well the gas detectors that catch muons in CMS work during the current run of the LHC", fr: "Le fonctionnement des détecteurs à gaz qui attrapent les muons dans CMS pendant l'actuelle période du LHC", nl: "Hoe goed de gasdetectoren die muonen vangen in CMS werken tijdens de huidige run van de LHC", ru: "Как работают газовые детекторы, ловящие мюоны в CMS, в текущем сеансе LHC"}
+    about: {en: "How well the gaseous detectors that catch muons in CMS work during the current run of the LHC", fr: "Le fonctionnement des détecteurs gazeux qui attrapent les muons dans CMS pendant l'actuelle période du LHC", nl: "Hoe goed de gasdetectoren die muonen vangen in CMS werken tijdens de huidige run van de LHC", ru: "Как работают газовые детекторы, ловящие мюоны в CMS, в текущем сеансе LHC"}
   - year: 2025
     title: "Search for long-lived heavy neutral leptons in proton-proton collision events with a lepton-jet pair associated with a secondary vertex at √s = 13 TeV"
     ref: "JHEP 02 (2025) 036"
@@ -68,6 +68,11 @@ cms:
     about: {en: "How CMS identifies jets from bottom quarks, a tool used in about a third of CMS papers; written while I coordinated this team", fr: "Comment CMS identifie les jets de particules issues de quarks b, un outil utilisé dans environ un tiers des articles de CMS ; écrit quand je coordonnais cette équipe", nl: "Hoe CMS jets van bottom-quarks identificeert, een hulpmiddel in ongeveer een derde van de CMS-artikelen; geschreven toen ik dit team coördineerde", ru: "Как CMS идентифицирует струи частиц от b-кварков — инструмент примерно трети статей CMS; написано, когда я координировал эту группу"}
 
 atlas:
+  - year: 2012
+    title: "Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC"
+    ref: "Phys. Lett. B 716 (2012) 1"
+    url: "https://doi.org/10.1016/j.physletb.2012.08.020"
+    about: {en: "The discovery of the Higgs boson, together with CMS; I was one of the ATLAS members who signed it", fr: "La découverte du boson de Higgs, avec CMS ; j'étais l'un des membres d'ATLAS qui l'ont signée", nl: "De ontdekking van het higgsboson, samen met CMS; ik was een van de ATLAS-leden die het artikel ondertekenden", ru: "Открытие бозона Хиггса, вместе с CMS; я был одним из участников ATLAS, подписавших эту статью"}
   - year: 2012
     title: "Search for heavy neutrinos and right-handed W bosons in events with two leptons and jets in pp collisions at √s = 7 TeV with the ATLAS detector"
     ref: "Eur. Phys. J. C 72 (2012) 2056"

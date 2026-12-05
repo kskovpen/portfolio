@@ -9,7 +9,7 @@
       <ul class="exp-topics" aria-label="{{ T "exp_also" }}">
         <li class="exp-topics-head">{{ T "exp_also" }}</li>
         {{- range $i, $t := . }}
-        <li style="--i: {{ $i }}">{{ with $t.link }}<a href="{{ relLangURL . }}">{{ end }}<span class="exp-f">{{ $t.f | safeHTML }}</span><span class="exp-t">{{ index $t.label $l }}</span>{{ with $t.link }}</a>{{ end }}</li>
+        <li style="--i: {{ $i }}"><span class="exp-f">{{ $t.f | safeHTML }}</span><span class="exp-t">{{ index $t.label $l }}</span></li>
         {{- end }}
       </ul>
       {{- end }}
@@ -24,18 +24,6 @@
     <figcaption>{{ index $ph.caption site.Language.Lang }} <span class="meta">{{ T "photo_by" }} <a href="{{ $ph.source }}">{{ $ph.author }}</a>, <a href="{{ $ph.licence_url }}">{{ $ph.licence }}</a></span></figcaption>
   </figure>
   {{- end }}{{ end }}
-  {{- with .Sections }}
-  <h2>{{ T "exp_results" }}</h2>
-  <div class="cards">
-    {{- range . }}
-    <a class="topic-card" href="{{ .RelPermalink }}">
-      <h2>{{ .Title }}</h2>
-      {{ with .Summary | plainify | htmlUnescape }}<p>{{ truncate 170 . }}</p>{{ end }}
-      <span class="topic-more">{{ T "explore" }} <span aria-hidden="true">→</span></span>
-    </a>
-    {{- end }}
-  </div>
-  {{- end }}
   {{- with index site.Data.key_papers .Params.drawing }}{{ $l := site.Language.Lang }}
   <section class="key-papers">
     <h2>{{ T "key_papers" }}</h2>

@@ -2,6 +2,7 @@
 aliases = ['/science/top-quark/']
 title = "Top quark"
 layout = "list_items"
+summary = "The heaviest elementary particle we know, as heavy as a whole atom of gold. Because it is so heavy, it is one of the best places to test today's theory."
 publications = ["fcnc-scalar-2022", "photon-radiation-2021"]
 +++
 

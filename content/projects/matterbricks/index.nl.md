@@ -2,7 +2,7 @@
 title = 'MatterBricks'
 category = 'games'
 year = 2023
-summary = "Een puzzelgame waarin elementaire deeltjes blokjes zijn die je combineert tot andere deeltjes."
+summary = "Een puzzelgame waarin de kleinste deeltjes blokjes zijn die je combineert om materie te bouwen."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/matterbricks/id1662393233' }]
 weight = 2
 +++

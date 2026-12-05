@@ -1,10 +1,69 @@
 {{ define "main" }}
   {{ partial "page-head.html" . }}
   {{ .Content }}
-  {{- with site.Data.teaching }}{{ $d := . }}{{ $l := site.Language.Lang }}
   <nav class="page-toc">
-    <a href="#teaching">{{ T "tt_courses" }}</a><a href="#students">{{ T "tt_students" }}</a><a href="#schools">{{ T "tt_schools" }}</a><a href="#public">{{ T "tt_public" }}</a><a href="#seminars">{{ T "seminars" }}</a><a href="#talks">{{ T "conf_talks" }}</a>
+    <a href="#talks">{{ T "conf_talks" }}</a><a href="#seminars">{{ T "seminars" }}</a><a href="#schools">{{ T "tt_schools" }}</a><a href="#teaching">{{ T "tt_courses" }}</a><a href="#students">{{ T "tt_students" }}</a>
   </nav>
+
+  <div class="tt-head">{{ partial "spot.html" "talks" }}<h2 id="talks">{{ T "conf_talks" }}</h2></div>
+  {{- $cs := slice }}{{ $y0 := 9999 }}
+  {{- range site.Data.talks }}{{ with .place }}{{ $c := trim (index (last 1 (split . ",")) 0) " " }}{{ if not (strings.Contains (lower $c) "online") }}{{ $cs = $cs | append $c }}{{ end }}{{ end }}{{ $y := int (substr (string (.date | default .year)) 0 4) }}{{ if lt $y $y0 }}{{ $y0 = $y }}{{ end }}{{ end }}
+  <p class="meta">{{ T "conf_intro" (dict "n" (len site.Data.talks) "c" (len (uniq $cs)) "y" $y0) }}</p>
+  {{ partial "glossary.html" . }}
+  <ul class="talk-cards">
+    {{- $talks := slice }}{{ range site.Data.talks }}{{ $talks = $talks | append (dict "k" (.date | default (printf "%v-00" .year)) "t" .) }}{{ end }}
+    {{- range sort $talks "k" "desc" }}
+    {{- $t := .t }}
+    <li class="tcard">
+      <div class="tcard-top"><b class="tcard-event" title="{{ $t.event }}">{{ $t.short | default $t.event }}</b><span class="tcard-date">{{ with $t.date }}{{ time.Format "Jan 2006" . }}{{ else }}{{ $t.year }}{{ end }}</span></div>
+      {{- with $t.place }}<span class="tcard-place">{{ . }}</span>{{ end }}
+      <p class="tcard-topic">{{ with $t.about }}{{ index . site.Language.Lang }}{{ else }}{{ $t.title }}{{ end }}</p>
+      {{- if and $t.about (ne $t.title "Seminar") }}<p class="talk-orig">“{{ $t.title }}”</p>{{ end }}
+      <p class="pub-links">
+        {{- with $t.slides }}<a href="{{ cond (hasPrefix . "http") . (relURL .) }}">{{ T "slides" }}</a> {{ end }}
+        {{- with $t.proceedings }}<a href="{{ . }}">{{ T "proceedings" }}</a> {{ end }}
+        {{- with $t.url }}<a href="{{ . }}">{{ T "event" }}</a>{{ end -}}
+      </p>
+    </li>
+    {{- end }}
+  </ul>
+
+  {{- with site.Data.seminars }}{{ $l := site.Language.Lang }}
+  <div class="tt-head">{{ partial "spot.html" "physics" }}<h2 id="seminars">{{ T "seminars" }}</h2></div>
+  <p class="meta">{{ T "seminars_intro" }}</p>
+  <ul class="talk-cards">
+    {{- range sort . "year" "desc" }}
+    <li class="tcard">
+      <div class="tcard-top"><b class="tcard-event">{{ .host }}</b><span class="tcard-date">{{ .year }}</span></div>
+      <span class="tcard-place">{{ .place }}</span>
+      <p class="tcard-topic">{{ with .about }}{{ index . $l }}{{ else }}{{ T "seminar" }}{{ end }}</p>
+      {{- with .title }}<p class="talk-orig">“{{ . }}”</p>{{ end }}
+      {{- if or .slides .url }}<p class="pub-links">
+        {{- with .slides }}<a href="{{ cond (hasPrefix . "http") . (relURL .) }}">{{ T "slides" }}</a> {{ end }}
+        {{- with .url }}<a href="{{ . }}">{{ T "event" }}</a>{{ end -}}
+      </p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+
+  {{- with site.Data.teaching }}{{ $d := . }}{{ $l := site.Language.Lang }}
+  <div class="tt-head">{{ partial "spot.html" "schools" }}<h2 id="schools">{{ T "tt_schools" }}</h2></div>
+  <ul class="talk-cards">
+    {{- range .schools }}
+    <li class="tcard">
+      <div class="tcard-top"><b class="tcard-event">{{ with .name }}{{ index . $l }}{{ end }}</b><span class="tcard-date">{{ .year }}</span></div>
+      <span class="tcard-place">{{ .place }}</span>
+      <p class="tcard-topic">{{ index .text $l }}</p>
+      {{- with .lectures }}
+      <ul class="tcard-lectures">
+        {{- range . }}<li><a href="{{ .url }}" title="{{ index .about $l }}">{{ .title }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+      {{- with .url }}<p class="pub-links"><a href="{{ . }}">{{ T "event" }}</a></p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
 
   <div class="tt-head">{{ partial "spot.html" "courses" }}<h2 id="teaching">{{ T "tt_courses" }}</h2></div>
   <ul class="talk-cards">
@@ -26,65 +85,7 @@
   <ul class="tt-chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   {{- end }}
 
-  <div class="tt-head">{{ partial "spot.html" "schools" }}<h2 id="schools">{{ T "tt_schools" }}</h2></div>
-  <ul class="talk-cards">
-    {{- range .schools }}
-    <li class="tcard">
-      <div class="tcard-top"><b class="tcard-event">{{ with .name }}{{ index . $l }}{{ end }}</b><span class="tcard-date">{{ .year }}</span></div>
-      <span class="tcard-place">{{ .place }}</span>
-      <p class="tcard-topic">{{ index .text $l }}</p>
-      {{- with .lectures }}
-      <ul class="tcard-lectures">
-        {{- range . }}<li><a href="{{ .url }}" title="{{ index .about $l }}">{{ .title }}</a></li>{{ end }}
-      </ul>
-      {{- end }}
-      {{- with .url }}<p class="pub-links"><a href="{{ . }}">{{ T "event" }}</a></p>{{ end }}
-    </li>
-    {{- end }}
-  </ul>
-
-  {{- with site.GetPage "/outreach" }}
-  <a class="tt-out" id="public" href="{{ .RelPermalink }}">{{ partial "spot.html" "cosmic" }}<span><b>{{ .Title }}</b><small>{{ index (index site.Data.outreach.featured 0).title $l }} · {{ index (index site.Data.outreach.featured 1).title $l }} · {{ index (index site.Data.outreach.featured 2).title $l }}</small></span><span class="out-more">→</span></a>
-  {{- end }}
   {{- end }}
 
-  {{- with site.Data.seminars }}{{ $l := site.Language.Lang }}
-  <div class="tt-head">{{ partial "spot.html" "physics" }}<h2 id="seminars">{{ T "seminars" }}</h2></div>
-  <p class="meta">{{ T "seminars_intro" }}</p>
-  <ul class="talk-cards">
-    {{- range sort . "year" "desc" }}
-    <li class="tcard">
-      <div class="tcard-top"><b class="tcard-event">{{ .host }}</b><span class="tcard-date">{{ .year }}</span></div>
-      <span class="tcard-place">{{ .place }}</span>
-      <p class="tcard-topic">{{ with .about }}{{ index . $l }}{{ else }}{{ T "seminar" }}{{ end }}</p>
-      {{- with .title }}<p class="talk-orig">“{{ . }}”</p>{{ end }}
-      {{- if or .slides .url }}<p class="pub-links">
-        {{- with .slides }}<a href="{{ cond (hasPrefix . "http") . (relURL .) }}">{{ T "slides" }}</a> {{ end }}
-        {{- with .url }}<a href="{{ . }}">{{ T "event" }}</a>{{ end -}}
-      </p>{{ end }}
-    </li>
-    {{- end }}
-  </ul>
-  {{- end }}
-
-  <div class="tt-head">{{ partial "spot.html" "talks" }}<h2 id="talks">{{ T "conf_talks" }}</h2></div>
-  {{ partial "glossary.html" . }}
-  <ul class="talk-cards">
-    {{- $talks := slice }}{{ range site.Data.talks }}{{ $talks = $talks | append (dict "k" (.date | default (printf "%v-00" .year)) "t" .) }}{{ end }}
-    {{- range sort $talks "k" "desc" }}
-    {{- $t := .t }}
-    <li class="tcard">
-      <div class="tcard-top"><b class="tcard-event" title="{{ $t.event }}">{{ $t.short | default $t.event }}</b><span class="tcard-date">{{ with $t.date }}{{ time.Format "Jan 2006" . }}{{ else }}{{ $t.year }}{{ end }}</span></div>
-      {{- with $t.place }}<span class="tcard-place">{{ . }}</span>{{ end }}
-      <p class="tcard-topic">{{ with $t.about }}{{ index . site.Language.Lang }}{{ else }}{{ $t.title }}{{ end }}</p>
-      {{- if and $t.about (ne $t.title "Seminar") }}<p class="talk-orig">“{{ $t.title }}”</p>{{ end }}
-      <p class="pub-links">
-        {{- with $t.slides }}<a href="{{ cond (hasPrefix . "http") . (relURL .) }}">{{ T "slides" }}</a> {{ end }}
-        {{- with $t.proceedings }}<a href="{{ . }}">{{ T "proceedings" }}</a> {{ end }}
-        {{- with $t.url }}<a href="{{ . }}">{{ T "event" }}</a>{{ end -}}
-      </p>
-    </li>
-    {{- end }}
-  </ul>
   {{ partial "section-posts.html" (dict "key" "talks") }}
 {{ end }}

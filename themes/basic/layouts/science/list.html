@@ -3,18 +3,16 @@
   {{- $top := .Parent.IsHome }}
   {{- if $top }}{{ with site.Data.cern_photos }}{{ $l := site.Language.Lang }}
   <div class="cern-band">
-    {{- range $i, $p := . }}{{ with resources.Get $p.file }}{{ $im := .Fill "700x520 Center webp q78" }}
-    <figure style="--i: {{ $i }}">
-      <img src="{{ $im.RelPermalink }}" width="{{ $im.Width }}" height="{{ $im.Height }}" alt="{{ index $p.caption $l }}"{{ if gt $i 0 }} loading="lazy"{{ end }}>
-      <figcaption>{{ index $p.caption $l }}<small><a href="{{ $p.source }}">{{ $p.author }}</a>, <a href="{{ $p.licence_url }}">{{ $p.licence }}</a></small></figcaption>
-    </figure>
+    {{- range $i, $p := . }}{{ with resources.Get $p.file }}{{ $im := .Fill "900x600 Center webp q78" }}
+    <figure style="--i: {{ $i }}"><img src="{{ $im.RelPermalink }}" width="{{ $im.Width }}" height="{{ $im.Height }}" alt="{{ index $p.caption $l }}" title="{{ index $p.caption $l }}"{{ if gt $i 0 }} loading="lazy"{{ end }}></figure>
     {{- end }}{{ end }}
   </div>
+  <p class="cern-credits">{{ T "photos_label" }}: {{ range $i, $p := . }}{{ if $i }} · {{ end }}<a href="{{ $p.source }}">{{ $p.author }}</a>, <a href="{{ $p.licence_url }}">{{ $p.licence }}</a>{{ end }}</p>
   {{- end }}{{ end }}
   {{ .Content }}
   {{- if $top }}
   <section class="cern-map">
-    <div><h2>{{ T "cern_title" }}</h2><p>{{ T "cern_text" }}</p><p class="meta">{{ T "cern_note" }}</p></div>
+    <div><h2>{{ T "cern_title" }}</h2><p>{{ T "cern_text" }}</p></div>
     {{ partial "lhc-map.html" . }}
   </section>
   {{- end }}
@@ -36,7 +34,7 @@
     {{- range . }}
     <a class="topic-card" href="{{ .RelPermalink }}">
       <h2>{{ .Title }}</h2>
-      {{ with .Summary | plainify | htmlUnescape }}<p>{{ truncate 170 . }}</p>{{ end }}
+      {{ with .Summary | plainify | htmlUnescape }}<p>{{ truncate 300 . }}</p>{{ end }}
       <span class="topic-more">{{ T "explore" }} <span aria-hidden="true">→</span></span>
     </a>
     {{- end }}

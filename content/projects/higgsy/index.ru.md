@@ -2,7 +2,7 @@
 title = 'Higgsy'
 category = 'games'
 year = 2022
-summary = "Игра о повторном открытии бозона Хиггса в ЦЕРНе, созданная к 10-летию его открытия."
+summary = "Повторите охоту за бозоном Хиггса в ЦЕРН в игре, созданной к 10-летию его открытия."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/higgsy/id1623065412' }]
 weight = 1
 +++

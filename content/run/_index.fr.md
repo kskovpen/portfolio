@@ -2,4 +2,4 @@
 title = "Course à pied"
 +++
 
-Surtout des trails ces temps-ci, plus quelques marathons sur route. Les statistiques proviennent de mes sorties publiques sur Strava et les résultats de course de l'UTMB ; elles sont mises à jour chaque mois.
+Ces temps-ci, je cours surtout en trail, avec de temps en temps un marathon. La plupart de mes sorties se font dans les forêts autour de Bruxelles, en toute saison : feuilles d'automne, matins de givre et chemins boueux compris. Vous trouverez ci-dessous mes courses, quelques chiffres et des photos prises en chemin.

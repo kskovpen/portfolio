@@ -1,33 +1,30 @@
-# Other research topics shown next to each experiment's drawing (Research page and experiment pages).
-# f: short formula (HTML allowed: <span class="bar">t</span> draws an antiparticle bar)
+# Other research topics shown next to each experiment's drawing (experiment pages; the formulas also appear as tags on the Research page).
+# f: short formula (HTML allowed: <span class="bar">t</span> draws an antiparticle bar); label: one plain-language line.
 cms:
   - f: 't<span class="bar">t</span>H'
-    link: /science/cms/top-quark/
-    label: {en: "Higgs boson with top quarks", fr: "Boson de Higgs avec des quarks top", nl: "Higgsboson met top-quarks", ru: "Бозон Хиггса с топ-кварками"}
+    label: {en: "The Higgs boson produced together with two top quarks", fr: "Le boson de Higgs produit avec deux quarks top", nl: "Het higgsboson dat samen met twee top-quarks ontstaat", ru: "Бозон Хиггса, рождённый вместе с двумя топ-кварками"}
   - f: 't → qH'
-    link: /science/cms/top-quark/
-    label: {en: "Decays the theory almost forbids", fr: "Des désintégrations presque interdites", nl: "Bijna verboden vervallen", ru: "Почти запрещённые распады"}
+    label: {en: "Top quark decays that today's theory almost forbids", fr: "Des désintégrations du quark top que la théorie actuelle interdit presque", nl: "Vervallen van het top-quark die de huidige theorie bijna verbiedt", ru: "Распады топ-кварка, почти запрещённые современной теорией"}
   - f: 'tZq, t<span class="bar">t</span>γ'
-    link: /science/cms/top-quark/
-    label: {en: "Rare top quark processes", fr: "Processus rares du quark top", nl: "Zeldzame top-quarkprocessen", ru: "Редкие процессы с топ-кварком"}
+    label: {en: "Very rare ways of producing top quarks, together with other particles", fr: "Des façons très rares de produire des quarks top, avec d'autres particules", nl: "Zeer zeldzame manieren waarop top-quarks samen met andere deeltjes ontstaan", ru: "Очень редкие способы рождения топ-кварков вместе с другими частицами"}
   - f: 'N → ℓW'
-    label: {en: "Hypothetical heavy neutrinos", fr: "D'hypothétiques neutrinos lourds", nl: "Hypothetische zware neutrino's", ru: "Гипотетические тяжёлые нейтрино"}
+    label: {en: "Searching for heavy relatives of the neutrino", fr: "À la recherche de parents lourds du neutrino", nl: "Zoeken naar zware familieleden van het neutrino", ru: "Поиск тяжёлых «родственников» нейтрино"}
   - f: 'b-tag'
-    label: {en: "Spotting bottom quarks in collisions", fr: "Repérer les quarks bottom dans les collisions", nl: "Bottom-quarks herkennen in botsingen", ru: "Распознавание b-кварков в столкновениях"}
+    label: {en: "Recognising particles that come from bottom quarks", fr: "Reconnaître les particules issues des quarks bottom", nl: "Deeltjes herkennen die van bottom-quarks komen", ru: "Распознавание частиц, рождённых b-кварками"}
 atlas:
   - f: 'LAr'
-    label: {en: "Calorimeter ready for the first collisions", fr: "Calorimètre prêt pour les premières collisions", nl: "Calorimeter klaar voor de eerste botsingen", ru: "Калориметр к первым столкновениям"}
+    label: {en: "Getting a calorimeter ready for the very first collisions", fr: "Préparer un calorimètre pour les toutes premières collisions", nl: "Een calorimeter klaarmaken voor de allereerste botsingen", ru: "Подготовка калориметра к самым первым столкновениям"}
   - f: 'b-jets'
-    label: {en: "Bottom quarks at high energy", fr: "Quarks bottom à haute énergie", nl: "Bottom-quarks bij hoge energie", ru: "b-кварки при высоких энергиях"}
+    label: {en: "Checking how well the detector recognises bottom quarks", fr: "Vérifier si le détecteur reconnaît bien les quarks bottom", nl: "Controleren hoe goed de detector bottom-quarks herkent", ru: "Проверка того, насколько хорошо детектор распознаёт b-кварки"}
 ship:
   - f: 'ν + N → ℓ + X'
-    label: {en: "Neutrinos hitting matter", fr: "Des neutrinos qui heurtent la matière", nl: "Neutrino's die op materie botsen", ru: "Столкновения нейтрино с веществом"}
+    label: {en: "What happens when neutrinos hit matter", fr: "Ce qui se passe quand des neutrinos heurtent la matière", nl: "Wat er gebeurt als neutrino's op materie botsen", ru: "Что происходит, когда нейтрино сталкиваются с веществом"}
   - f: 'E, θ'
-    label: {en: "A calorimeter that measures angles", fr: "Un calorimètre qui mesure les angles", nl: "Een calorimeter die hoeken meet", ru: "Калориметр, измеряющий углы"}
+    label: {en: "A detector that measures both the energy and the direction of particles", fr: "Un détecteur qui mesure à la fois l'énergie et la direction des particules", nl: "Een detector die zowel de energie als de richting van deeltjes meet", ru: "Детектор, измеряющий и энергию, и направление частиц"}
   - f: 'veto'
-    label: {en: "Spotting unwanted particles at the entrance", fr: "Repérer les particules parasites à l'entrée", nl: "Ongewenste deeltjes herkennen bij de ingang", ru: "Отсев посторонних частиц на входе"}
+    label: {en: "Flagging particles that sneak in from outside, so they are not mistaken for a discovery", fr: "Repérer les particules venues de l'extérieur, pour ne pas les prendre pour une découverte", nl: "Deeltjes markeren die van buitenaf binnenkomen, zodat ze niet voor een ontdekking worden aangezien", ru: "Отсев частиц, залетающих снаружи, чтобы не принять их за открытие"}
 snd:
   - f: 'G<sub>E</sub>, G<sub>M</sub>'
-    label: {en: "Charge and magnetism inside the neutron", fr: "Charge et magnétisme dans le neutron", nl: "Lading en magnetisme in het neutron", ru: "Заряд и магнетизм внутри нейтрона"}
+    label: {en: "How electric charge and magnetism are spread inside the neutron", fr: "Comment la charge électrique et le magnétisme sont répartis dans le neutron", nl: "Hoe elektrische lading en magnetisme in het neutron verdeeld zijn", ru: "Как распределены электрический заряд и магнетизм внутри нейтрона"}
   - f: 'Δt'
-    label: {en: "Timing particles in the crystals", fr: "Chronométrer les particules dans les cristaux", nl: "Deeltjes timen in de kristallen", ru: "Хронометраж частиц в кристаллах"}
+    label: {en: "Measuring precisely when particles reach the crystals", fr: "Mesurer précisément quand les particules atteignent les cristaux", nl: "Precies meten wanneer deeltjes de kristallen bereiken", ru: "Точное измерение момента, когда частицы попадают в кристаллы"}

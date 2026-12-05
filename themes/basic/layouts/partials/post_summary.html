@@ -14,6 +14,7 @@
     <h3><a href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Language.Lang site.Language.Lang }} <span class="lang-badge" title="{{ .Language.LanguageName }}">{{ upper .Language.Lang }}</span>{{ end }}</h3>
     <time datetime="{{ .Date.Format "2006-01-02" }}" class="meta">{{ time.Format ":date_long" .Date }}</time>
   </header>
-  {{ with .Summary | plainify | htmlUnescape | strings.TrimSpace }}<p>{{ truncate 240 . }}</p>{{ end }}
+  {{- /* whole sentences only: as many as fit in about 240 characters, never cut mid-sentence */ -}}
+  {{ with .Summary | plainify | htmlUnescape | strings.TrimSpace }}{{ $s := . }}{{ with findRE `^[\s\S]{0,240}?[.!?](?:\s|$)(?:[\s\S]{0,200}?[.!?](?:\s|$))?` . 1 }}{{ $first := index . 0 }}{{ $s = cond (le (len $first) 260) $first (index (findRE `^[\s\S]*?[.!?](?:\s|$)` $s 1) 0) }}{{ end }}<p>{{ strings.TrimSpace $s }}</p>{{ end }}
   </div>
 </article>

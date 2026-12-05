@@ -2,6 +2,7 @@
 aliases = ['/fr/science/top-quark/']
 title = "Le quark top"
 layout = "list_items"
+summary = "La particule élémentaire la plus lourde que l'on connaisse, aussi lourde qu'un atome d'or entier. Parce qu'elle est si lourde, c'est l'un des meilleurs endroits pour mettre la théorie actuelle à l'épreuve."
 publications = ["fcnc-scalar-2022", "photon-radiation-2021"]
 +++
 

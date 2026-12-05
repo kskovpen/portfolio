@@ -1,7 +1,7 @@
 // Runs in front of every request on Cloudflare Pages.
-// Until the site is announced, the custom domain shows only the coming-soon page;
-// the full site stays visible on the *.pages.dev address.
-const PLACEHOLDER = true;
+// While PLACEHOLDER is true, the custom domain shows only the coming-soon page and the full
+// site stays visible on the *.pages.dev address. Launched in December 2026: the site is public.
+const PLACEHOLDER = false;
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);

@@ -2,7 +2,7 @@
 title = 'MatterBricks'
 category = 'games'
 year = 2023
-summary = 'A puzzle game where elementary particles are bricks you combine into other particles.'
+summary = "A puzzle game where the smallest particles are bricks you combine to build matter."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/matterbricks/id1662393233' }]
 weight = 2
 +++

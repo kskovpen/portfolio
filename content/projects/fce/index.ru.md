@@ -2,7 +2,7 @@
 title = 'Future Collider Experiment'
 category = 'software'
 year = 2026
-summary = "Приложение для изучения столкновений на будущем коллайдере: соединяете блоки, отбираете частицы — и появляется измерение."
+summary = "Исследуйте столкновения на будущем коллайдере: соединяйте блоки на экране и смотрите, как появляется измерение."
 links = [{ name = 'GitHub', url = 'https://github.com/kskovpen/fce' }, { name = 'PyPI', url = 'https://pypi.org/project/fce/' }]
 weight = 3
 +++

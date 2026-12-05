@@ -2,7 +2,6 @@
 {{- with site.Data.detector_band }}{{ $l := site.Language.Lang }}
 <section class="det-band">
   <h2 id="detectors">{{ T "det_heading" }}</h2>
-  <p class="meta">{{ T "det_intro" }}</p>
   <ul class="det-steps">
     {{- range $i, $d := . }}
     <li class="det-step" style="--i: {{ $i }}">

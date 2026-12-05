@@ -2,7 +2,7 @@
 title = 'Future Collider Experiment'
 category = 'software'
 year = 2026
-summary = "Une application de bureau pour explorer les collisions d'un futur collisionneur : on relie des blocs pour sélectionner des particules et une mesure apparaît."
+summary = "Explorez les collisions d’un futur collisionneur : reliez des blocs à l’écran et regardez une mesure apparaître."
 links = [{ name = 'GitHub', url = 'https://github.com/kskovpen/fce' }, { name = 'PyPI', url = 'https://pypi.org/project/fce/' }]
 weight = 3
 +++

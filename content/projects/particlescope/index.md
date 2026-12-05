@@ -2,7 +2,7 @@
 title = 'ParticleScope'
 category = 'apps'
 year = 2026
-summary = 'Particle detectors from Rutherford’s gold foil to the giant Super-Kamiokande neutrino detector, simulated with real physics. Play in the browser.'
+summary = "See how particle detectors work, from Rutherford’s gold foil to the giant Super-Kamiokande, simulated with real physics."
 links = [{ name = 'Play in the browser', url = '/particlescope/' }, { name = 'Privacy', url = '/privacy/particlescope/' }]
 weight = 3
 +++

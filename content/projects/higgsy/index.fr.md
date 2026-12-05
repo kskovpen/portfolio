@@ -2,7 +2,7 @@
 title = 'Higgsy'
 category = 'games'
 year = 2022
-summary = "Un jeu où l'on redécouvre le boson de Higgs au CERN, créé pour le 10e anniversaire de sa découverte."
+summary = "Revivez la chasse au boson de Higgs au CERN dans un jeu créé pour le 10e anniversaire de sa découverte."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/higgsy/id1623065412' }]
 weight = 1
 +++

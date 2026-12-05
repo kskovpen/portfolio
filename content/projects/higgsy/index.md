@@ -2,7 +2,7 @@
 title = 'Higgsy'
 category = 'games'
 year = 2022
-summary = 'A game about rediscovering the Higgs boson at CERN, made for the 10th anniversary of its discovery.'
+summary = "Relive the hunt for the Higgs boson at CERN in a game made for the 10th anniversary of its discovery."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/higgsy/id1623065412' }]
 weight = 1
 +++

@@ -2,7 +2,7 @@
 title = 'Future Collider Experiment'
 category = 'software'
 year = 2026
-summary = "A desktop app to explore collisions at a future collider: connect building blocks to select particles, and watch a measurement appear."
+summary = "Explore collisions at a future collider: connect building blocks on screen and watch a measurement appear."
 links = [{ name = 'GitHub', url = 'https://github.com/kskovpen/fce' }, { name = 'PyPI', url = 'https://pypi.org/project/fce/' }]
 weight = 3
 +++

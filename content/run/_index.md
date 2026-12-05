@@ -2,4 +2,4 @@
 title = 'Running'
 +++
 
-Mostly trails these days, plus a few road marathons. Stats come from my public runs on Strava and race results from UTMB, updated monthly.
+These days I mostly run trails with occasional marathons. Most of my running happens in the forests around Brussels, in every season: autumn leaves, frosty mornings and muddy paths included. Below are my races, a few numbers and some photos from along the way.

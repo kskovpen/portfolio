@@ -2,7 +2,7 @@
 title = 'Future Collider Experiment'
 category = 'software'
 year = 2026
-summary = "Een desktopapp om botsingen bij een toekomstige versneller te verkennen: verbind bouwblokken om deeltjes te selecteren en zie een meting verschijnen."
+summary = "Verken botsingen bij een toekomstige versneller: verbind bouwblokken op het scherm en zie een meting verschijnen."
 links = [{ name = 'GitHub', url = 'https://github.com/kskovpen/fce' }, { name = 'PyPI', url = 'https://pypi.org/project/fce/' }]
 weight = 3
 +++

@@ -1,4 +1,4 @@
-baseURL = 'https://kirillskovpen.pages.dev/'
+baseURL = 'https://www.kirillskovpen.com/'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 title = 'Kirill Skovpen'
@@ -8,6 +8,8 @@ pygmentsUseClasses = true
 capitalizeListTitles = false
 
 [params]
+  # Cloudflare Pages address of the project; previews are built at https://preview.<this host>
+  pages_url = 'https://kirillskovpen.pages.dev/'
   author = 'Kirill Skovpen'
   # Optional: photo under static/ (e.g. 'images/me.jpg') and CV PDF under static/ (e.g. 'cv.pdf')
   photo = 'images/me.jpg'
@@ -73,7 +75,7 @@ capitalizeListTitles = false
 
   [[languages.en.menus.main]]
     identifier = 'talks'
-    name = 'Teaching & talks'
+    name = 'Talks'
     pageRef = '/talks'
     weight = 20
 
@@ -147,7 +149,7 @@ capitalizeListTitles = false
 
   [[languages.fr.menus.main]]
     identifier = 'talks'
-    name = 'Cours & exposés'
+    name = 'Exposés'
     pageRef = '/talks'
     weight = 20
 
@@ -221,7 +223,7 @@ capitalizeListTitles = false
 
   [[languages.nl.menus.main]]
     identifier = 'talks'
-    name = 'Onderwijs & lezingen'
+    name = 'Lezingen'
     pageRef = '/talks'
     weight = 20
 
@@ -295,7 +297,7 @@ capitalizeListTitles = false
 
   [[languages.ru.menus.main]]
     identifier = 'talks'
-    name = 'Лекции и доклады'
+    name = 'Выступления'
     pageRef = '/talks'
     weight = 20
 

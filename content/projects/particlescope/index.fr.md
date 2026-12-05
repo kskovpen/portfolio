@@ -2,7 +2,7 @@
 title = 'ParticleScope'
 category = 'apps'
 year = 2026
-summary = 'Les détecteurs de particules, de la feuille d’or de Rutherford au détecteur de neutrinos géant Super-Kamiokande, simulés avec la vraie physique. À jouer dans le navigateur.'
+summary = "Découvrez comment fonctionnent les détecteurs de particules, de la feuille d’or de Rutherford au géant Super-Kamiokande, simulés avec la vraie physique."
 links = [{ name = 'Jouer dans le navigateur', url = '/particlescope/' }, { name = 'Confidentialité', url = '/privacy/particlescope/' }]
 weight = 3
 +++

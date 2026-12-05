@@ -2,6 +2,7 @@
 aliases = ['/nl/science/top-quark/']
 title = "De topquark"
 layout = "list_items"
+summary = "Het zwaarste elementaire deeltje dat we kennen, even zwaar als een heel goudatoom. Omdat het zo zwaar is, is het een van de beste plekken om de huidige theorie te testen."
 publications = ["fcnc-scalar-2022", "photon-radiation-2021"]
 +++
 

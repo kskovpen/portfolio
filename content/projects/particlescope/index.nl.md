@@ -2,7 +2,7 @@
 title = 'ParticleScope'
 category = 'apps'
 year = 2026
-summary = 'Deeltjesdetectoren van Rutherfords goudfolie tot de reusachtige neutrinodetector Super-Kamiokande, gesimuleerd met echte natuurkunde. Speel in de browser.'
+summary = "Ontdek hoe deeltjesdetectoren werken, van Rutherfords goudfolie tot de reusachtige Super-Kamiokande, gesimuleerd met echte natuurkunde."
 links = [{ name = 'Speel in de browser', url = '/particlescope/' }, { name = 'Privacy', url = '/privacy/particlescope/' }]
 weight = 3
 +++

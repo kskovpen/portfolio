@@ -5,26 +5,26 @@
 what_i_do:
   - icon: particle
     title:
-      en: "Studying the heaviest particle"
-      fr: "Étudier la particule la plus lourde"
-      nl: "De zwaarste deeltjes bestuderen"
-      ru: "Изучаю самую тяжёлую частицу"
+      en: "Testing today's theory"
+      fr: "Mettre la théorie à l'épreuve"
+      nl: "De huidige theorie testen"
+      ru: "Проверяю современную теорию"
     text:
-      en: "The top quark is the heaviest known particle, as heavy as a gold atom. I study it to look for cracks in today's theory."
-      fr: "Le quark top est la particule la plus lourde connue, aussi lourde qu'un atome d'or. Je l'étudie pour chercher des failles dans la théorie actuelle."
-      nl: "Het top-quark is het zwaarste bekende deeltje, zo zwaar als een goudatoom. Ik bestudeer het om barsten in de huidige theorie te vinden."
-      ru: "Топ-кварк — самая тяжёлая известная частица, тяжёлая, как атом золота. Я изучаю его, чтобы найти «трещины» в современной теории."
+      en: "With CMS at the Large Hadron Collider, I measure rare processes involving the heaviest particles, such as the top quark and the Higgs boson, to see how well today's theory holds up."
+      fr: "Avec CMS, au Grand collisionneur de hadrons, je mesure des processus rares impliquant les particules les plus lourdes, comme le quark top et le boson de Higgs, pour voir si la théorie actuelle tient bon."
+      nl: "Met CMS bij de Large Hadron Collider meet ik zeldzame processen met de zwaarste deeltjes, zoals het top-quark en het higgsboson, om te zien hoe goed de huidige theorie standhoudt."
+      ru: "В эксперименте CMS на Большом адронном коллайдере я измеряю редкие процессы с участием самых тяжёлых частиц, таких как топ-кварк и бозон Хиггса, чтобы проверить, насколько хорошо работает современная теория."
   - icon: search
     title:
-      en: "Searching for new physics"
-      fr: "Chercher une nouvelle physique"
-      nl: "Zoeken naar nieuwe fysica"
-      ru: "Ищу новую физику"
+      en: "Hidden particles and neutrinos"
+      fr: "Particules cachées et neutrinos"
+      nl: "Verborgen deeltjes en neutrino's"
+      ru: "Скрытые частицы и нейтрино"
     text:
-      en: "Today's theory cannot explain dark matter or why the universe is made of matter. I look for new particles and forbidden processes, at the LHC and with SHiP."
-      fr: "La théorie actuelle n'explique ni la matière noire ni pourquoi l'univers est fait de matière. Je cherche de nouvelles particules et des processus interdits, au LHC et avec SHiP."
-      nl: "De huidige theorie verklaart donkere materie niet, en ook niet waarom het heelal uit materie bestaat. Ik zoek naar nieuwe deeltjes en verboden processen, bij de LHC en met SHiP."
-      ru: "Современная теория не объясняет тёмную материю и то, почему Вселенная состоит из вещества. Я ищу новые частицы и запрещённые процессы на LHC и в эксперименте SHiP."
+      en: "Today's theory can't explain dark matter or why the universe is made of matter. With CMS and SHiP, I look for particles that could fill these gaps. SHiP will record a huge number of neutrinos, the most elusive particles we know, to study how they interact with matter."
+      fr: "La théorie actuelle n'explique ni la matière noire ni pourquoi l'univers est fait de matière. Avec CMS et SHiP, je cherche des particules qui pourraient combler ces lacunes. SHiP enregistrera un très grand nombre de neutrinos, les plus insaisissables des particules connues, pour étudier comment ils interagissent avec la matière."
+      nl: "De huidige theorie verklaart donkere materie niet, en ook niet waarom het heelal uit materie bestaat. Met CMS en SHiP zoek ik naar deeltjes die deze gaten zouden kunnen vullen. SHiP zal enorm veel neutrino's registreren, de moeilijkst grijpbare deeltjes die we kennen, om te bestuderen hoe ze met materie wisselwerken."
+      ru: "Современная теория не объясняет тёмную материю и то, почему Вселенная состоит из вещества. В экспериментах CMS и SHiP я ищу частицы, которые могли бы восполнить эти пробелы. SHiP зарегистрирует огромное число нейтрино — самых неуловимых из известных частиц, — чтобы изучить, как они взаимодействуют с веществом."
   - icon: detector
     title:
       en: "Building particle detectors"
@@ -32,21 +32,21 @@ what_i_do:
       nl: "Deeltjesdetectoren bouwen"
       ru: "Создаю детекторы частиц"
     text:
-      en: "Detectors are giant cameras for particle collisions. In our lab in Ghent we build gas detectors for CMS, and detectors made of scintillators, optical fibres and SiPMs for SHiP."
-      fr: "Les détecteurs sont des appareils photo géants pour les collisions. Dans notre labo à Gand, nous construisons des détecteurs à gaz pour CMS, et des détecteurs à scintillateurs, fibres optiques et SiPM pour SHiP."
-      nl: "Detectoren zijn reusachtige camera's voor botsingen. In ons lab in Gent bouwen we gasdetectoren voor CMS, en detectoren met scintillatoren, optische vezels en SiPM's voor SHiP."
-      ru: "Детекторы — гигантские фотокамеры для столкновений. В нашей лаборатории в Генте мы строим газовые детекторы для CMS и детекторы из сцинтилляторов, оптических волокон и SiPM для SHiP."
+      en: "Detectors are giant cameras for particle collisions. I work on three kinds: gaseous detectors that catch muons in CMS, silicon sensors that trace particle paths in the new CMS tracker, and, for SHiP, plastic scintillators that flash when a particle passes, read out by tiny light sensors."
+      fr: "Les détecteurs sont des appareils photo géants pour les collisions. Je travaille sur trois types : des détecteurs gazeux qui captent les muons dans CMS, des capteurs en silicium qui retracent les trajectoires des particules dans le nouveau trajectographe de CMS et, pour SHiP, des scintillateurs en plastique qui émettent un éclair au passage d'une particule, lus par de minuscules capteurs de lumière."
+      nl: "Detectoren zijn reusachtige camera's voor botsingen. Ik werk aan drie soorten: gasdetectoren die muonen opvangen in CMS, siliciumsensoren die de banen van deeltjes volgen in de nieuwe spoordetector van CMS en, voor SHiP, plastic scintillatoren die oplichten wanneer er een deeltje doorheen gaat, uitgelezen door piepkleine lichtsensoren."
+      ru: "Детекторы — гигантские фотокамеры для столкновений. Я работаю с тремя типами: газовыми детекторами, которые регистрируют мюоны в CMS, кремниевыми датчиками, восстанавливающими траектории частиц в новом трекере CMS, и, для SHiP, пластиковыми сцинтилляторами, которые вспыхивают при прохождении частицы и считываются крошечными датчиками света."
   - icon: data
     title:
-      en: "Making sure the data can be trusted"
-      fr: "Garantir la fiabilité des données"
-      nl: "Zorgen dat de data betrouwbaar zijn"
-      ru: "Слежу, чтобы данным можно было доверять"
+      en: "Data you can trust"
+      fr: "Des données fiables"
+      nl: "Data om op te vertrouwen"
+      ru: "Данные, которым можно доверять"
     text:
-      en: "CMS records billions of collisions. I have led teams that check the detector, software and simulations, so every result is solid."
-      fr: "CMS enregistre des milliards de collisions. J'ai dirigé des équipes qui vérifient le détecteur, les logiciels et les simulations, pour des résultats solides."
-      nl: "CMS legt miljarden botsingen vast. Ik leidde teams die detector, software en simulaties controleren, zodat elk resultaat klopt."
-      ru: "CMS регистрирует миллиарды столкновений. Я руководил группами, проверяющими детектор, программы и моделирование, чтобы каждый результат был надёжным."
+      en: "A result is only as good as the data behind it. Across several experiments, I have written monitoring software, developed ways to identify particles, and led teams that process the data and check how well the detector performs."
+      fr: "Un résultat ne vaut que par les données sur lesquelles il repose. Dans plusieurs expériences, j'ai écrit des logiciels de surveillance, développé des méthodes pour identifier les particules et dirigé des équipes qui traitent les données et vérifient les performances du détecteur."
+      nl: "Een resultaat is maar zo goed als de data erachter. In verschillende experimenten schreef ik bewakingssoftware, ontwikkelde ik methoden om deeltjes te herkennen en leidde ik teams die de data verwerken en controleren hoe goed de detector werkt."
+      ru: "Результат хорош ровно настолько, насколько надёжны данные, на которых он основан. В разных экспериментах я писал программы для контроля детекторов, разрабатывал методы распознавания частиц и руководил группами, которые обрабатывают данные и проверяют работу детектора."
 
 numbers:
   - since: 2007

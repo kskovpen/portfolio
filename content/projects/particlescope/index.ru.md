@@ -2,7 +2,7 @@
 title = 'ParticleScope'
 category = 'apps'
 year = 2026
-summary = 'Детекторы частиц — от золотой фольги Резерфорда до гигантского нейтринного детектора Super-Kamiokande, — смоделированные с настоящей физикой. Играть в браузере.'
+summary = "Узнайте, как работают детекторы частиц: от золотой фольги Резерфорда до гигантского Super-Kamiokande, с настоящей физикой."
 links = [{ name = 'Играть в браузере', url = '/particlescope/' }, { name = 'Конфиденциальность', url = '/privacy/particlescope/' }]
 weight = 3
 +++

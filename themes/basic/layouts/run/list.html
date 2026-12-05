@@ -23,27 +23,34 @@
   {{- /* Own photos from Strava runs: photos/strava (git-ignored, this Mac only; see scripts/fetch_strava_photos.py) */}}
   {{- $photos := slice }}
   {{- with resources.Get "photos/strava/manifest.json" }}{{ $photos = . | transform.Unmarshal }}{{ end }}
-  {{- $n := len $photos }}
-  {{- $sheetN := cond (ge $n 5) 5 (cond (ge $n 4) 4 $n) }}
-  {{- $bigFirst := ge $n 5 }}
 
-  {{- /* ---------- Contact sheet: intro, photos and the headline numbers ---------- */}}
+  {{- /* ---------- Intro and the headline numbers ---------- */}}
   <div class="bento run-sheet">
     <section class="tile tile-hero run-hero" style="--i: 0">
       {{ partial "page-head.html" . }}
       <div class="hero-text">{{ .Content }}</div>
     </section>
 
-    {{- range $i, $p := first $sheetN $photos }}
-    {{- with resources.Get $p.file }}
-    {{- $big := and $bigFirst (eq $i 0) }}
-    {{- $img := .Fill (cond $big "1400x1400 Center webp q80" "800x800 Center webp q80") }}
-    <a class="tile tile-shot{{ if $big }} tile-shot-big{{ end }}" href="{{ $p.url }}" style="--i: {{ add $i 1 }}">
-      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.caption | default $p.name }}" loading="{{ cond (eq $i 0) "eager" "lazy" }}">
-      <span class="shot-caption"><strong>{{ $p.name }}</strong> {{ (time $p.date) | time.Format ":date_medium" }} · {{ $p.km }} km · D+ {{ $p.elevation_m }} m</span>
-    </a>
+    {{- /* ---------- Photos: one horizontal collage band across the page, two rows high ---------- */}}
+    {{- with first 15 $photos }}
+    {{- $n := len . }}
+    {{- /* a few photos are large (2x2); their number keeps the cell count even so both rows end flush */}}
+    {{- $bleft := cond (lt $n 4) 0 (cond (eq (mod $n 2) 1) (cond (ge $n 9) 3 1) 2) }}
+    {{- $cols := div (add $n (mul 3 $bleft)) 2 }}
+    {{- $pos := 0 }}
+    <section class="run-collage" style="--cols: {{ $cols }}" aria-label="{{ T "on_the_trails" }}">
+      {{- range $i, $p := . }}
+      {{- $kind := "small" }}
+      {{- if and (gt $bleft 0) (eq (mod $pos 2) 0) (or (in (slice 0 5 10) $i) (le (sub $n $i) (mul $bleft 2))) }}{{ $kind = "big" }}{{ $bleft = sub $bleft 1 }}{{ $pos = add $pos 4 }}
+      {{- else }}{{ $pos = add $pos 1 }}{{ end }}
+      {{- with resources.Get $p.file }}
+      {{- $img := .Fill (cond (eq $kind "big") "800x800 Center webp q80" "400x400 Center webp q78") }}
+      <a class="shot shot-{{ $kind }}" href="{{ $p.url }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.caption | default $p.name }}" loading="{{ cond (lt $i 6) "eager" "lazy" }}"><span class="shot-caption"><strong>{{ $p.name }}</strong> {{ (time $p.date) | time.Format ":date_medium" }} · {{ $p.km }} km</span></a>
+      {{- end }}
+      {{- end }}
+    </section>
     {{- end }}
-    {{- end }}
+
 
     {{- with $u }}{{ with .index }}
     <a class="tile tile-stat" href="{{ $u.profile_url }}" style="--i: 2">
@@ -79,15 +86,20 @@
       <span class="tile-arrow" aria-hidden="true">↗</span>
     </a>
     {{- end }}{{ end }}
-    {{- with $races }}{{ with index (sort . "km" "desc") 0 }}
-    <a class="tile tile-stat" href="{{ .strava | default .utmb }}" style="--i: 7">
-      <p class="tile-label">{{ T "longest_race" }}</p>
-      <p class="stat-big">{{ math.Round .km }}<span class="stat-unit"> km</span></p>
-      <p class="tile-note">{{ .name }}, {{ (time .date).Format "2006" }}{{ with .elev }} · D+ {{ . }} m{{ end }}</p>
+    {{- /* typical trail finish: median place in the field over all UTMB trail results, as "top x %" */}}
+    {{- with $u }}
+    {{- $pc := slice }}{{ range .results }}{{ if and (not .dnf) .rank .total }}{{ $pc = $pc | append (mul 100 (div (float .rank) (float .total))) }}{{ end }}{{ end }}
+    {{- with $pc }}{{ $s := sort . }}{{ $k := len $s }}
+    {{- $med := cond (eq (mod $k 2) 1) (index $s (div $k 2)) (div (add (index $s (sub (div $k 2) 1)) (index $s (div $k 2))) 2) }}
+    <a class="tile tile-stat" href="{{ $u.profile_url }}" style="--i: 7">
+      <p class="tile-label">{{ T "trail_finish" }}</p>
+      <p class="stat-big"><span class="stat-unit">{{ T "top" }} </span>{{ math.Round $med }}<span class="stat-unit"> %</span></p>
+      <p class="tile-note">{{ T "trail_finish_note" $k }}</p>
       <span class="tile-arrow" aria-hidden="true">↗</span>
     </a>
     {{- end }}{{ end }}
   </div>
+
 
   {{- /* ---------- Races: a wall of tiles, each with its route drawn large ---------- */}}
   {{- with $races }}
@@ -113,15 +125,6 @@
   {{- end }}
 
   <div class="run-body">
-  {{- /* ---------- Remaining photos ---------- */}}
-  {{- with after $sheetN $photos }}
-  <h3>{{ T "on_the_trails" }}</h3>
-  <div class="shot-strip">
-    {{- range . }}{{ $p := . }}{{ with resources.Get $p.file }}{{ $img := .Fill "600x600 Center webp q78" }}
-    <a href="{{ $p.url }}" class="shot"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.caption | default $p.name }}" loading="lazy"><span class="shot-caption">{{ (time $p.date) | time.Format ":date_medium" }} · {{ $p.km }} km</span></a>
-    {{- end }}{{ end }}
-  </div>
-  {{- end }}
 
   {{- with $r }}
     {{- $bars := slice }}{{ $maxI := 0 }}{{ $maxV := 0 }}

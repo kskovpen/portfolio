@@ -2,7 +2,7 @@
 title = 'MatterBricks'
 category = 'games'
 year = 2023
-summary = "Un jeu de réflexion où les particules élémentaires sont des briques que l'on combine pour former d'autres particules."
+summary = "Un jeu de réflexion où les plus petites particules sont des briques que l’on assemble pour construire la matière."
 links = [{ name = 'App Store', url = 'https://apps.apple.com/us/app/matterbricks/id1662393233' }]
 weight = 2
 +++
