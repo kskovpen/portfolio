@@ -3,7 +3,7 @@ title:
   en: New to particle physics? What these words mean
   fr: Novice en physique des particules ? Ce que veulent dire ces mots
   nl: Nieuw in de deeltjesfysica? Wat deze woorden betekenen
-  ru: Впервые слышите о физике частиц? Что значат эти слова
+  ru: Впервые сталкиваетесь с физикой частиц? Вот что значат эти слова
 terms:
 - term: LHC
   def:
@@ -52,7 +52,7 @@ terms:
     en: '''Flavour-changing neutral currents'': a quark turning into a different, lighter quark without an electric charge being exchanged. The Standard Model almost forbids it, so seeing it would mean new physics.'
     fr: '« Courants neutres changeant la saveur » : un quark qui se transforme en un autre quark plus léger sans échange de charge électrique. Le modèle standard l''interdit presque ; l''observer signifierait une nouvelle physique.'
     nl: '''Smaakveranderende neutrale stromen'': een quark dat verandert in een ander, lichter quark zonder uitwisseling van elektrische lading. Het standaardmodel verbiedt dit bijna, dus het zien zou nieuwe natuurkunde betekenen.'
-    ru: '«Нейтральные токи с изменением аромата»: превращение кварка в другой, более лёгкий кварк без обмена электрическим зарядом. Стандартная модель почти запрещает такие процессы, так что их наблюдение означало бы новую физику.'
+    ru: '«Нейтральные токи с изменением аромата»: превращение кварка в другой, более лёгкий кварк без изменения электрического заряда. Стандартная модель почти запрещает такие процессы, так что их наблюдение означало бы открытие новой физики.'
 - term: EFT
   def:
     en: '''Effective field theory'': a general way to describe the small effects that unknown, very heavy new particles would have on what we measure, without knowing exactly what they are.'
@@ -64,7 +64,7 @@ terms:
     en: A top quark produced on its own rather than in a pair with its antiparticle; rarer, and sensitive to different effects.
     fr: Un quark top produit seul plutôt qu'en paire avec son antiparticule ; plus rare, et sensible à d'autres effets.
     nl: Een top-quark dat alleen ontstaat in plaats van in een paar met zijn antideeltje; zeldzamer en gevoelig voor andere effecten.
-    ru: Топ-кварк, рождённый в одиночку, а не в паре со своей античастицей; это реже и чувствительно к другим эффектам.
+    ru: Топ-кварк, рождённый в одиночку, а не в паре со своей античастицей; такие процессы реже и чувствительны к другим эффектам.
 - term: proceedings
   def:
     en: The short written version of a conference talk, published after the conference.

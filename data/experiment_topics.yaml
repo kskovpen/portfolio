@@ -10,15 +10,15 @@ cms:
   - f: 'N → ℓW'
     label: {en: "Searching for heavy relatives of the neutrino", fr: "À la recherche de parents lourds du neutrino", nl: "Zoeken naar zware familieleden van het neutrino", ru: "Поиск тяжёлых «родственников» нейтрино"}
   - f: 'b-tag'
-    label: {en: "Recognising particles that come from bottom quarks", fr: "Reconnaître les particules issues des quarks bottom", nl: "Deeltjes herkennen die van bottom-quarks komen", ru: "Распознавание частиц, рождённых b-кварками"}
+    label: {en: "Recognising particles that come from bottom quarks", fr: "Reconnaître les particules issues des quarks bottom", nl: "Deeltjes herkennen die van bottom-quarks komen", ru: "Распознавание струй, порождённых b-кварками"}
 atlas:
   - f: 'LAr'
     label: {en: "Getting a calorimeter ready for the very first collisions", fr: "Préparer un calorimètre pour les toutes premières collisions", nl: "Een calorimeter klaarmaken voor de allereerste botsingen", ru: "Подготовка калориметра к самым первым столкновениям"}
   - f: 'b-jets'
-    label: {en: "Checking how well the detector recognises bottom quarks", fr: "Vérifier si le détecteur reconnaît bien les quarks bottom", nl: "Controleren hoe goed de detector bottom-quarks herkent", ru: "Проверка того, насколько хорошо детектор распознаёт b-кварки"}
+    label: {en: "Checking how well the detector recognises bottom quarks", fr: "Vérifier si le détecteur reconnaît bien les quarks bottom", nl: "Controleren hoe goed de detector bottom-quarks herkent", ru: "Проверка того, насколько хорошо детектор распознаёт струи от b-кварков"}
 ship:
   - f: 'ν + N → ℓ + X'
-    label: {en: "What happens when neutrinos hit matter", fr: "Ce qui se passe quand des neutrinos heurtent la matière", nl: "Wat er gebeurt als neutrino's op materie botsen", ru: "Что происходит, когда нейтрино сталкиваются с веществом"}
+    label: {en: "What happens when neutrinos hit matter", fr: "Ce qui se passe quand des neutrinos heurtent la matière", nl: "Wat er gebeurt als neutrino's op materie botsen", ru: "Взаимодействия нейтрино с веществом"}
   - f: 'E, θ'
     label: {en: "A detector that measures both the energy and the direction of particles", fr: "Un détecteur qui mesure à la fois l'énergie et la direction des particules", nl: "Een detector die zowel de energie als de richting van deeltjes meet", ru: "Детектор, измеряющий и энергию, и направление частиц"}
   - f: 'veto'
@@ -27,4 +27,4 @@ snd:
   - f: 'G<sub>E</sub>, G<sub>M</sub>'
     label: {en: "How electric charge and magnetism are spread inside the neutron", fr: "Comment la charge électrique et le magnétisme sont répartis dans le neutron", nl: "Hoe elektrische lading en magnetisme in het neutron verdeeld zijn", ru: "Как распределены электрический заряд и магнетизм внутри нейтрона"}
   - f: 'Δt'
-    label: {en: "Measuring precisely when particles reach the crystals", fr: "Mesurer précisément quand les particules atteignent les cristaux", nl: "Precies meten wanneer deeltjes de kristallen bereiken", ru: "Точное измерение момента, когда частицы попадают в кристаллы"}
+    label: {en: "Measuring precisely when particles reach the crystals", fr: "Mesurer précisément quand les particules atteignent les cristaux", nl: "Precies meten wanneer deeltjes de kristallen bereiken", ru: "Точное измерение момента попадания частиц в кристаллы"}

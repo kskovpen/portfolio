@@ -97,7 +97,7 @@
   place: "Lund, Sweden"
   proceedings: "https://doi.org/10.22323/1.276.0039"
   short: "LHCP 2016"
-  about: {en: "Top quarks made one at a time, and what they reveal", fr: "Les quarks top produits un par un, et ce qu'ils révèlent", nl: "Top-quarks die één voor één ontstaan, en wat ze onthullen", ru: "Одиночные топ-кварки и что они рассказывают"}
+  about: {en: "Top quarks made one at a time, and what they reveal", fr: "Les quarks top produits un par un, et ce qu'ils révèlent", nl: "Top-quarks die één voor één ontstaan, en wat ze onthullen", ru: "Одиночные топ-кварки: что они могут рассказать"}
   slides: "https://indico.cern.ch/event/442390/contributions/1095979/attachments/1291931/1924647/kskovpenLHCP2016v6.pdf"
   url: "https://indico.cern.ch/event/442390/contributions/1095979/"
 
@@ -117,7 +117,7 @@
   place: "La Thuile, Italy"
   proceedings: "https://doi.org/10.1393/ncc/i2015-15144-8"
   short: "La Thuile 2015"
-  about: {en: "What CMS measures about the top quark", fr: "Ce que CMS mesure sur le quark top", nl: "Wat CMS meet over het top-quark", ru: "Что CMS измеряет о топ-кварке"}
+  about: {en: "What CMS measures about the top quark", fr: "Ce que CMS mesure sur le quark top", nl: "Wat CMS meet over het top-quark", ru: "Что CMS узнаёт о топ-кварке"}
   slides: "talks/la-thuile-2015.pdf"
 
 - date: "2024-11-26"
@@ -162,7 +162,7 @@
   event: "To b or not to b: CMS BTV workshop 2023, invited talk"
   place: "VUB, Brussels, Belgium"
   short: "BTV workshop 2023"
-  about: {en: "How CMS checks that it identifies jets from bottom and charm quarks correctly", fr: "Comment CMS vérifie qu'il identifie correctement les jets de particules issues des quarks b et c", nl: "Hoe CMS controleert dat het jets van bottom- en charmquarks juist identificeert", ru: "Как CMS проверяет, что правильно идентифицирует струи частиц от b- и c-кварков"}
+  about: {en: "How CMS checks that it identifies jets from bottom and charm quarks correctly", fr: "Comment CMS vérifie qu'il identifie correctement les jets de particules issues des quarks b et c", nl: "Hoe CMS controleert dat het jets van bottom- en charmquarks juist identificeert", ru: "Как CMS проверяет качество идентификации струй частиц от b- и c-кварков"}
   slides: "https://indico.cern.ch/event/1274182/contributions/5458333/attachments/2690118/4668048/kskovpenBTV20230725.pdf"
   url: "https://indico.cern.ch/event/1274182/contributions/5458333/"
 
@@ -231,7 +231,7 @@
   event: "Belgian Physical Society general scientific meeting 2017"
   place: "UMons, Mons, Belgium"
   short: "BPS 2017"
-  about: {en: "Looking for a top quark that turns into a lighter quark and a Higgs boson, forbidden in the Standard Model", fr: "Chercher un quark top qui se transforme en un quark plus léger et un boson de Higgs, interdit dans le Modèle standard", nl: "Zoeken naar een topquark die verandert in een lichter quark en een higgsboson, verboden in het Standaardmodel", ru: "Поиск превращения топ-кварка в более лёгкий кварк и бозон Хиггса, запрещённого в Стандартной модели"}
+  about: {en: "Looking for a top quark that turns into a lighter quark and a Higgs boson, forbidden in the Standard Model", fr: "Chercher un quark top qui se transforme en un quark plus léger et un boson de Higgs, interdit dans le Modèle standard", nl: "Zoeken naar een topquark die verandert in een lichter quark en een higgsboson, verboden in het Standaardmodel", ru: "Поиск запрещённого в Стандартной модели превращения топ-кварка в более лёгкий кварк и бозон Хиггса"}
 
 - date: "2016-12-21"
   title: "FCNC with top quarks"
@@ -306,6 +306,6 @@
   event: "Belgian national meeting on the European Strategy for Particle Physics"
   place: "University of Antwerp, Belgium"
   short: "ESPP Belgium 2025"
-  about: {en: "Why Belgium should back SHiP, CERN's new experiment to hunt for hidden particles", fr: "Pourquoi la Belgique devrait soutenir SHiP, la nouvelle expérience du CERN à la recherche de particules cachées", nl: "Waarom België SHiP zou moeten steunen, het nieuwe CERN-experiment dat naar verborgen deeltjes zoekt", ru: "Почему Бельгии стоит поддержать SHiP — новый эксперимент ЦЕРНа по поиску скрытых частиц"}
+  about: {en: "Why Belgium should back SHiP, CERN's new experiment to hunt for hidden particles", fr: "Pourquoi la Belgique devrait soutenir SHiP, la nouvelle expérience du CERN à la recherche de particules cachées", nl: "Waarom België SHiP zou moeten steunen, het nieuwe CERN-experiment dat naar verborgen deeltjes zoekt", ru: "Почему Бельгии стоит поддержать SHiP — новый эксперимент ЦЕРН по поиску скрытых частиц"}
   slides: "https://indico.cern.ch/event/1473237/contributions/6313438/attachments/3008977/5304610/kskovpenSHiP.pdf"
   url: "https://indico.cern.ch/event/1473237/contributions/6313438/"

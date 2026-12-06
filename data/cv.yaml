@@ -24,7 +24,7 @@ what_i_do:
       en: "Today's theory can't explain dark matter or why the universe is made of matter. With CMS and SHiP, I look for particles that could fill these gaps. SHiP will record a huge number of neutrinos, the most elusive particles we know, to study how they interact with matter."
       fr: "La théorie actuelle n'explique ni la matière noire ni pourquoi l'univers est fait de matière. Avec CMS et SHiP, je cherche des particules qui pourraient combler ces lacunes. SHiP enregistrera un très grand nombre de neutrinos, les plus insaisissables des particules connues, pour étudier comment ils interagissent avec la matière."
       nl: "De huidige theorie verklaart donkere materie niet, en ook niet waarom het heelal uit materie bestaat. Met CMS en SHiP zoek ik naar deeltjes die deze gaten zouden kunnen vullen. SHiP zal enorm veel neutrino's registreren, de moeilijkst grijpbare deeltjes die we kennen, om te bestuderen hoe ze met materie wisselwerken."
-      ru: "Современная теория не объясняет тёмную материю и то, почему Вселенная состоит из вещества. В экспериментах CMS и SHiP я ищу частицы, которые могли бы восполнить эти пробелы. SHiP зарегистрирует огромное число нейтрино — самых неуловимых из известных частиц, — чтобы изучить, как они взаимодействуют с веществом."
+      ru: "Современная теория не объясняет тёмную материю и то, почему Вселенная состоит из вещества, а не из антивещества. В экспериментах CMS и SHiP я ищу частицы, которые могли бы восполнить эти пробелы. SHiP зарегистрирует огромное число нейтрино — самых неуловимых из известных частиц, — и позволит изучить, как они взаимодействуют с веществом."
   - icon: detector
     title:
       en: "Building particle detectors"
@@ -35,7 +35,7 @@ what_i_do:
       en: "Detectors are giant cameras for particle collisions. I work on three kinds: gaseous detectors that catch muons in CMS, silicon sensors that trace particle paths in the new CMS tracker, and, for SHiP, plastic scintillators that flash when a particle passes, read out by tiny light sensors."
       fr: "Les détecteurs sont des appareils photo géants pour les collisions. Je travaille sur trois types : des détecteurs gazeux qui captent les muons dans CMS, des capteurs en silicium qui retracent les trajectoires des particules dans le nouveau trajectographe de CMS et, pour SHiP, des scintillateurs en plastique qui émettent un éclair au passage d'une particule, lus par de minuscules capteurs de lumière."
       nl: "Detectoren zijn reusachtige camera's voor botsingen. Ik werk aan drie soorten: gasdetectoren die muonen opvangen in CMS, siliciumsensoren die de banen van deeltjes volgen in de nieuwe spoordetector van CMS en, voor SHiP, plastic scintillatoren die oplichten wanneer er een deeltje doorheen gaat, uitgelezen door piepkleine lichtsensoren."
-      ru: "Детекторы — гигантские фотокамеры для столкновений. Я работаю с тремя типами: газовыми детекторами, которые регистрируют мюоны в CMS, кремниевыми датчиками, восстанавливающими траектории частиц в новом трекере CMS, и, для SHiP, пластиковыми сцинтилляторами, которые вспыхивают при прохождении частицы и считываются крошечными датчиками света."
+      ru: "Детекторы — гигантские фотокамеры для столкновений. Я работаю с детекторами трёх типов: газовыми, которые регистрируют мюоны в CMS, кремниевыми датчиками, восстанавливающими траектории частиц в новом трекере CMS, а для SHiP — с пластиковыми сцинтилляторами, которые вспыхивают при прохождении частицы; их свет улавливают крошечные датчики."
   - icon: data
     title:
       en: "Data you can trust"
@@ -95,7 +95,7 @@ career:
       en: "Permanent researcher. Leads the Ghent group in SHiP, a new experiment that will hunt for very light, hidden particles, and is deputy leader of the Ghent group in CMS, one of the two giant experiments at CERN that discovered the Higgs boson."
       fr: "Chercheur permanent. Dirige le groupe de Gand dans SHiP, une nouvelle expérience qui traquera des particules très légères et cachées, et est chef adjoint du groupe de Gand dans CMS, l'une des deux expériences géantes du CERN qui ont découvert le boson de Higgs."
       nl: "Vast onderzoeker. Leidt de Gentse groep in SHiP, een nieuw experiment dat zal zoeken naar zeer lichte, verborgen deeltjes, en is adjunct-leider van de Gentse groep in CMS, een van de twee reuzenexperimenten bij CERN die het higgsboson ontdekten."
-      ru: "Штатный научный сотрудник. Руководит гентской группой в SHiP — новом эксперименте, который будет искать очень лёгкие «скрытые» частицы, — и является заместителем руководителя гентской группы в CMS, одном из двух гигантских экспериментов ЦЕРН, открывших бозон Хиггса."
+      ru: "Штатный научный сотрудник. Руководит гентской группой в SHiP — новом эксперименте, который будет искать очень лёгкие «скрытые» частицы; заместитель руководителя гентской группы в CMS — одном из двух гигантских экспериментов ЦЕРН, открывших бозон Хиггса."
   - years: "2019–2023"
     short:
       en: "Senior researcher"
@@ -112,7 +112,7 @@ career:
       en: "Senior researcher on a fixed-term contract (a \"postdoc\"). Coordinated the people who check that the software and computer simulations of the CMS detector work correctly."
       fr: "Chercheur senior en contrat à durée déterminée (« postdoc »). A coordonné les personnes qui vérifient que les logiciels et les simulations informatiques du détecteur CMS fonctionnent correctement."
       nl: "Senior onderzoeker met een tijdelijk contract (een \"postdoc\"). Coördineerde de mensen die controleren of de software en computersimulaties van de CMS-detector correct werken."
-      ru: "Старший научный сотрудник по срочному контракту («постдок»). Координировал людей, которые проверяют, что программы и компьютерное моделирование детектора CMS работают правильно."
+      ru: "Старший научный сотрудник по срочному контракту («постдок»). Координировал работу группы, которая проверяет, правильно ли работают программы и компьютерное моделирование детектора CMS."
   - years: "2016–2019"
     short:
       en: "Research fellow (FWO)"
@@ -163,7 +163,7 @@ career:
       en: "Research assistant, then junior researcher. Doctorate (PhD) on the search for new heavy particles with ATLAS, the other giant experiment at CERN."
       fr: "Assistant de recherche, puis jeune chercheur. Doctorat sur la recherche de nouvelles particules lourdes avec ATLAS, l'autre expérience géante du CERN."
       nl: "Onderzoeksassistent, daarna junior onderzoeker. Doctoraat over de zoektocht naar nieuwe zware deeltjes met ATLAS, het andere reuzenexperiment bij CERN."
-      ru: "Стажёр-исследователь, затем младший научный сотрудник. Кандидатская диссертация о поиске новых тяжёлых частиц в ATLAS — другом гигантском эксперименте ЦЕРН."
+      ru: "Стажёр-исследователь, затем младший научный сотрудник. Кандидатская диссертация, посвящённая поиску новых тяжёлых частиц по данным ATLAS — второго гигантского эксперимента ЦЕРН."
 
 highlights:
   - year: "2023"
@@ -176,7 +176,7 @@ highlights:
       en: "One of the main analysts behind the first observation of four top quarks produced together, one of the rarest processes ever seen at the LHC. I presented it at CERN."
       fr: "L'un des principaux analystes de la première observation de quatre quarks top produits ensemble, l'un des processus les plus rares jamais observés au LHC. Je l'ai présentée au CERN."
       nl: "Een van de hoofdanalisten achter de eerste waarneming van vier samen geproduceerde top-quarks, een van de zeldzaamste processen ooit gezien bij de LHC. Ik presenteerde het resultaat bij CERN."
-      ru: "Один из основных авторов анализа, впервые наблюдавшего рождение сразу четырёх топ-кварков — одного из самых редких процессов, когда-либо замеченных на БАК. Я представлял этот результат в ЦЕРН."
+      ru: "Один из основных авторов анализа, в котором впервые наблюдалось рождение сразу четырёх топ-кварков — одного из самых редких процессов, когда-либо обнаруженных на БАК. Я представлял этот результат на семинаре в ЦЕРН."
     link: /science/cms/top-quark/four-tops/
   - year: "2018"
     link: /science/cms/top-quark/
@@ -189,7 +189,7 @@ highlights:
       en: "Part of the team that first saw the Higgs boson produced together with top quarks, direct proof that the Higgs gives the top quark its huge mass."
       fr: "Membre de l'équipe qui a vu pour la première fois le boson de Higgs produit avec des quarks top, preuve directe que le Higgs donne au quark top son énorme masse."
       nl: "Deel van het team dat voor het eerst zag hoe het higgsboson samen met top-quarks ontstaat, een direct bewijs dat het higgsboson het top-quark zijn enorme massa geeft."
-      ru: "В команде, которая впервые увидела рождение бозона Хиггса вместе с топ-кварками, — прямое доказательство того, что именно Хиггс придаёт топ-кварку его огромную массу."
+      ru: "Участник команды, которая впервые наблюдала рождение бозона Хиггса вместе с топ-кварками. Это прямое доказательство того, что именно бозон Хиггса придаёт топ-кварку его огромную массу."
   - year: "2022"
     link: /science/cms/top-quark/
     title:
@@ -201,19 +201,19 @@ highlights:
       en: "Started a search for a top quark turning into a lighter quark and a Higgs boson, something today's theory almost forbids. It set the strictest limits in the world at the time."
       fr: "A lancé la recherche d'un quark top se transformant en un quark plus léger et un boson de Higgs, ce que la théorie actuelle interdit presque. Elle a établi les limites les plus strictes au monde à l'époque."
       nl: "Startte een zoektocht naar een top-quark dat verandert in een lichter quark en een higgsboson, iets wat de huidige theorie bijna verbiedt. Die leverde destijds de strengste limieten ter wereld op."
-      ru: "Инициировал поиск превращения топ-кварка в более лёгкий кварк и бозон Хиггса — процесса, почти запрещённого современной теорией. Были получены самые строгие на тот момент ограничения в мире."
+      ru: "Инициировал поиск превращения топ-кварка в более лёгкий кварк и бозон Хиггса — процесса, почти запрещённого современной теорией. Были получены самые строгие на тот момент в мире ограничения."
   - year: "2018"
     link: /science/cms/
     title:
       en: "Teaching the detector to identify bottom quarks"
       fr: "Apprendre au détecteur à identifier les quarks bottom"
       nl: "De detector bottom-quarks leren identificeren"
-      ru: "Как научить детектор идентифицировать b-кварки"
+      ru: "Как научить детектор распознавать b-кварки"
     text:
       en: "Led the team and co-wrote the reference paper on how CMS identifies jets that come from bottom quarks, a tool used in about a third of all CMS publications."
       fr: "A dirigé l'équipe et co-écrit l'article de référence sur la façon dont CMS identifie les jets de particules issues de quarks bottom, un outil utilisé dans environ un tiers des publications de CMS."
       nl: "Leidde het team en schreef mee aan het referentieartikel over hoe CMS jets van bottom-quarks identificeert, een techniek die in ongeveer een derde van alle CMS-publicaties wordt gebruikt."
-      ru: "Руководил группой и был соавтором основополагающей статьи о том, как CMS идентифицирует струи частиц от b-кварков, — этот метод используется примерно в трети всех публикаций CMS."
+      ru: "Руководил группой и был одним из авторов основополагающей статьи о том, как CMS распознаёт струи частиц от b-кварков; этот метод используется примерно в трети всех публикаций CMS."
   - year: "2024"
     link: /science/ship/
     title:
@@ -232,12 +232,12 @@ highlights:
       en: "Among the first searches for heavy neutrinos at the LHC"
       fr: "Parmi les premières recherches de neutrinos lourds au LHC"
       nl: "Een van de eerste zoektochten naar zware neutrino's bij de LHC"
-      ru: "Одни из первых поисков тяжёлых нейтрино на БАК"
+      ru: "Один из первых поисков тяжёлых нейтрино на БАК"
     text:
       en: "PhD with the ATLAS experiment at CERN."
       fr: "Doctorat avec l'expérience ATLAS au CERN."
       nl: "Doctoraat met het ATLAS-experiment bij CERN."
-      ru: "Кандидатская диссертация в эксперименте ATLAS в ЦЕРН."
+      ru: "Кандидатская диссертация по данным эксперимента ATLAS в ЦЕРН."
 
 recognition:
   - en: "Personal research grant from the Flemish science funding agency (FWO), 2016–2019"
@@ -252,13 +252,13 @@ teaching:
   en: "Besides research I teach: master's courses at the Vrije Universiteit Brussel, exercise classes at Ghent University, and guest lectures at the Belgian school for young researchers in particle physics. For schools and the general public I give talks such as \"A Big Bang in the Lab\"."
   fr: "En plus de la recherche, j'enseigne : cours de master à la Vrije Universiteit Brussel, travaux dirigés à l'Université de Gand et cours invités à l'école belge des jeunes chercheurs en physique des particules. Pour les écoles et le grand public, je donne des exposés comme « Un Big Bang au labo »."
   nl: "Naast onderzoek geef ik les: mastercolleges aan de Vrije Universiteit Brussel, oefeningen aan de Universiteit Gent en gastcolleges aan de Belgische school voor jonge onderzoekers in de deeltjesfysica. Voor scholen en het grote publiek geef ik lezingen zoals \"Een oerknal in het lab\"."
-  ru: "Помимо исследований, я преподаю: магистерские курсы в Брюссельском свободном университете (VUB), семинары в Гентском университете и гостевые лекции в бельгийской школе для молодых исследователей в физике частиц. Для школьников и широкой публики читаю лекции, например «Большой взрыв в лаборатории»."
+  ru: "Помимо исследований, я преподаю: магистерские курсы в Брюссельском свободном университете (VUB), семинары в Гентском университете и гостевые лекции в бельгийской школе по физике частиц для молодых исследователей. Для школьников и широкой публики читаю лекции, например «Большой взрыв в лаборатории»."
 
 outreach:
   en: "Most of these games and apps come from my day job: they let anyone explore particles, detectors and colliders the way physicists do."
   fr: "La plupart de ces jeux et applications viennent de mon métier : ils permettent à chacun d'explorer les particules, les détecteurs et les collisionneurs comme le font les physiciens."
   nl: "De meeste van deze games en apps komen uit mijn werk: iedereen kan er deeltjes, detectoren en versnellers mee verkennen zoals fysici dat doen."
-  ru: "Большинство этих игр и приложений выросли из моей работы: с ними любой может исследовать частицы, детекторы и коллайдеры так, как это делают физики."
+  ru: "Большинство этих игр и приложений выросло из моей работы: с ними каждый может исследовать частицы, детекторы и коллайдеры так, как это делают физики."
 
 education:
   - year: "2013"
@@ -287,7 +287,7 @@ publications_note:
   en: "As a member of large international collaborations of several thousand scientists, I co-author all of their papers: more than 1,100 in total. The topics above describe the results I contributed to most; the full list is on [INSPIRE](https://inspirehep.net/authors/1066490), the public database of physics papers."
   fr: "Comme membre de grandes collaborations internationales de plusieurs milliers de scientifiques, je cosigne tous leurs articles : plus de 1 100 au total. Les thèmes ci-dessus décrivent les résultats auxquels j'ai le plus contribué ; la liste complète est sur [INSPIRE](https://inspirehep.net/authors/1066490), la base de données publique des articles de physique."
   nl: "Als lid van grote internationale samenwerkingen van enkele duizenden wetenschappers ben ik medeauteur van al hun artikelen: in totaal meer dan 1.100. De onderwerpen hierboven beschrijven de resultaten waaraan ik het meest heb bijgedragen; de volledige lijst staat op [INSPIRE](https://inspirehep.net/authors/1066490), de openbare databank van natuurkundeartikelen."
-  ru: "Как участник крупных международных коллабораций из нескольких тысяч учёных, я соавтор всех их статей — в сумме более 1100. Темы выше описывают результаты, в которые я внёс наибольший вклад; полный список — в [INSPIRE](https://inspirehep.net/authors/1066490), открытой базе статей по физике."
+  ru: "Я участвую в крупных международных коллаборациях, объединяющих тысячи учёных, и поэтому являюсь соавтором всех их статей — в сумме более 1100. Темы выше описывают результаты, в которые я внёс наибольший вклад; полный список — в [INSPIRE](https://inspirehep.net/authors/1066490), открытой базе статей по физике."
 
 # Leading roles, newest first (Research page, after Career). Plain words; years as text.
 roles:
@@ -296,7 +296,7 @@ roles:
       en: "Leader of the Ghent team in SHiP, and member of the boards that steer the experiment and its technical design."
       fr: "Responsable de l'équipe de Gand dans SHiP, et membre des comités qui pilotent l'expérience et sa conception technique."
       nl: "Leider van het Gentse team in SHiP, en lid van de raden die het experiment en het technische ontwerp sturen."
-      ru: "Руководитель гентской группы в SHiP и член советов, которые управляют экспериментом и его технической разработкой."
+      ru: "Руководитель гентской группы в SHiP и член советов, которые определяют научное и техническое развитие эксперимента."
   - years: "2025–"
     text:
       en: "Deputy leader of the Ghent team in CMS."
@@ -314,7 +314,7 @@ roles:
       en: "Leading two SHiP detector projects: the calorimeter of the neutrino detector and the background tagger."
       fr: "Responsable de deux projets de détecteurs de SHiP : le calorimètre du détecteur de neutrinos et le détecteur de bruit de fond."
       nl: "Leider van twee detectorprojecten van SHiP: de calorimeter van de neutrinodetector en de achtergronddetector."
-      ru: "Руководство двумя детекторными проектами SHiP: калориметром нейтринного детектора и детектором фона."
+      ru: "Руководитель двух детекторных проектов SHiP: калориметра нейтринного детектора и детектора фона."
   - years: "2023–2025"
     text:
       en: "Coordinator of the CMS group that checks how well the detector reconstructs the paths of charged particles."
@@ -332,22 +332,22 @@ roles:
       en: "Belgium's representative in the early-career panel of ECFA, the committee that plans Europe's future particle accelerators."
       fr: "Représentant de la Belgique au panel des jeunes chercheurs de l'ECFA, le comité qui prépare les futurs accélérateurs de particules en Europe."
       nl: "Vertegenwoordiger van België in het panel van jonge onderzoekers van ECFA, het comité dat de toekomstige deeltjesversnellers in Europa plant."
-      ru: "Представитель Бельгии в панели молодых учёных ECFA — комитета, который планирует будущие ускорители частиц в Европе."
+      ru: "Представитель Бельгии в группе молодых учёных ECFA — комитета, который планирует будущие ускорители частиц в Европе."
   - years: "2020–2022"
     text:
       en: "Coordinator of the CMS group that uses the top quark to look for hints of new physics, and CMS contact in the joint ATLAS–CMS group, leading the work towards the first combination of the two experiments' top quark results in this kind of search."
       fr: "Coordinateur du groupe de CMS qui utilise le quark top pour chercher des indices de nouvelle physique, et contact de CMS dans le groupe commun ATLAS–CMS, à la tête des travaux vers la première combinaison des résultats des deux expériences sur le quark top pour ce type de recherche."
       nl: "Coördinator van de CMS-groep die de topquark gebruikt om sporen van nieuwe fysica te zoeken, en CMS-contactpersoon in de gezamenlijke ATLAS–CMS-groep, met de leiding over het werk aan de eerste combinatie van de topquarkresultaten van beide experimenten voor dit soort zoektocht."
-      ru: "Координатор группы CMS, которая ищет признаки новой физики с помощью топ-кварка, и контактное лицо CMS в совместной группе ATLAS–CMS, руководивший работой над первым объединением результатов двух экспериментов по топ-кварку в поисках такого рода."
+      ru: "Координатор группы CMS, которая ищет признаки новой физики с помощью топ-кварка. Представлял CMS в совместной группе ATLAS–CMS и руководил первым объединением результатов двух экспериментов в поисках такого рода."
   - years: "2019–2021"
     text:
       en: "Contact person for all CMS top quark results shown at conferences."
       fr: "Personne de contact pour tous les résultats de CMS sur le quark top présentés en conférence."
       nl: "Contactpersoon voor alle CMS-resultaten over de topquark die op conferenties worden getoond."
-      ru: "Контактное лицо по всем результатам CMS о топ-кварке, представляемым на конференциях."
+      ru: "Ответственный за все результаты CMS по физике топ-кварка, представляемые на конференциях."
   - years: "2015–2019"
     text:
       en: "Coordinator of the CMS group that identifies jets coming from bottom quarks, a key tool for finding the Higgs boson and the top quark."
       fr: "Coordinateur du groupe de CMS qui identifie les jets de particules issues des quarks b, un outil clé pour trouver le boson de Higgs et le quark top."
       nl: "Coördinator van de CMS-groep die jets van bottomquarks identificeert, een sleutelinstrument om het higgsboson en de topquark te vinden."
-      ru: "Координатор группы CMS, идентифицирующей струи частиц от b-кварков — ключевой инструмент для поиска бозона Хиггса и топ-кварка."
+      ru: "Координатор группы CMS по идентификации струй от b-кварков — ключевому инструменту поиска бозона Хиггса и изучения топ-кварка."
