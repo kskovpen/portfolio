@@ -11,4 +11,4 @@ ParticleScope montre les particules comme les physiciens les observent depuis un
 
 Chaque scène est simulée avec les mêmes logiciels que ceux des physiciens du CERN (Geant4 et Garfield++) et comparée aux mesures d’origine, de l’expérience de la feuille d’or de Rutherford, qui a révélé le noyau atomique, au détecteur de neutrinos géant Super-Kamiokande, au Japon. Douze expériences, chacune avec une courte histoire et un guide pour les enseignants.
 
-Gratuit, sans publicité et sans collecte de données. Les versions App Store, Google Play et Steam arrivent.
+Gratuit, sans publicité et sans collecte de données. Les versions App Store et Google Play arrivent.

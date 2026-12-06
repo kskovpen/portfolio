@@ -32,7 +32,7 @@ const E2 = 1.44e-13, HBARC = 197.327e-13, ALPHA_FS = 1 / 137.036;   // MeV cm
 const A_TF = 0.885 * 0.529e-8 * Math.pow(Z_AIR, -1 / 3);     // Thomas-Fermi radius, cm
 
 // Particle type ids (also used by the shader for the colour-coded mode)
-export const TYPE = { RAIN: 0, MUON: 1, ELECTRON: 2, ALPHA: 3, PROTON: 4, DELTA: 5, POSITRON: 6, PION: 7, KAON: 8 };
+export const TYPE = { RAIN: 0, MUON: 1, ELECTRON: 2, ALPHA: 3, PROTON: 4, DELTA: 5, POSITRON: 6, PION: 7, KAON: 8, UNSEEN: 9 };   // UNSEEN: a neutral particle's path, drawn only with Identify
 
 const rand = Math.random;
 function gauss() { let u = 0; while (u === 0) u = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand()); }
@@ -544,9 +544,12 @@ export class ChamberPhysics {
   andersonEvent(t) {
     // 63 MeV positron through 6 mm of lead, emerging at ~23 MeV (Anderson, 2 Aug 1932)
     const a = 0.12 * gauss() + 0.4, d = normalize([Math.cos(a), Math.sin(a), 0.004 * gauss()]);
-    this.exitWindow = [18, 28]; // events like the photographed one (23 MeV out); typical exit energy is ~9-14 MeV
+    this.exitWindow = [18, 28]; // events like the photographed one (23 MeV out); unselected exit energy: median ~18 MeV, 10-90% ~4-40 MeV (tests/historic-check.mjs)
     this.electronTrack(-7, 0.6 + 0.4 * gauss(), 0.3 * gauss(), d, 62.5 + 2 * gauss(), t, TYPE.POSITRON, 0, +1);
     this.exitWindow = null;
+    // for comparison (not in the 1932 photo): a cosmic-ray electron of similar energy, mirrored, bending the other way
+    const ae = -a, de = normalize([Math.cos(ae), Math.sin(ae), 0.004 * gauss()]);
+    this.electronTrack(-7, -4.2 + 0.3 * gauss(), 0.3 * gauss(), de, 62.5 + 2 * gauss(), t + 0.4, TYPE.ELECTRON, 0, -1);
   }
   blackettEvent(t) {
     // a cosmic-ray electron/photon showers in the plate: e+ e- pairs fan out and bend both ways
@@ -564,6 +567,9 @@ export class ChamberPhysics {
   rochesterEvent(t) {
     // penetrating shower in the lead; a neutral kaon flies a few cm unseen and decays: K0s -> pi+ pi-
     const y0 = 2 * gauss();
+    // the cosmic ray that starts it: a fast proton (a few GeV) hits the lead and interacts there
+    const ai = 0.08 * gauss(), di = normalize([Math.cos(ai), Math.sin(ai), 0.003 * gauss()]), xi = -13;
+    this.heavyFrom(xi, y0 - Math.tan(ai) * (this.plate.x0 - xi), 0, di, MP, 1, 2000 + 4000 * rand(), TYPE.PROTON, t, (this.plate.x0 - xi) / di[0] - 0.05, 2212);
     for (let i = 0, n = 1 + poisson(1.5); i < n; i++) {
       const th = 0.18 * gauss(), d = normalize([Math.cos(th), Math.sin(th), 0.005 * gauss()]);
       this.heavyFrom(this.plate.x1 + 0.01, y0 + 0.5 * gauss(), 0.05 * gauss(), d, MPI, rand() < 0.5 ? 1 : -1, 300 + 1500 * rand(), TYPE.PION, t, 40, 211);
@@ -572,6 +578,8 @@ export class ChamberPhysics {
     const EK = Math.hypot(pK, MK0), g = EK / MK0, b = pK / EK;
     const L = Math.min(15, 0.5 + (-Math.log(1 - rand())) * 2.684 * pK / MK0); // decay length: beta*gamma*c*tau, c*tau = 2.68 cm
     const dK = [Math.cos(aK), Math.sin(aK)], vx = this.plate.x1 + dK[0] * L, vy = y0 + dK[1] * L;
+    // the neutral kaon itself leaves no droplets; with Identify its path shows as dashes (not physics: a guide)
+    for (let u = 0; u < L; u += 0.05) if (u % 0.7 < 0.4) this.deposit(this.plate.x1 + dK[0] * u, y0 + dK[1] * u, 0, t, 6, 0.004, 1.6, TYPE.UNSEEN);
     const ps = Math.sqrt((MK0 / 2) ** 2 - MPI * MPI), Es = MK0 / 2, phi = 2 * Math.PI * rand();
     const cpar = Math.cos(phi), cperp = Math.sin(phi);           // decay in the layer plane
     for (const sgn of [1, -1]) {
@@ -625,7 +633,7 @@ export const SCENES = {
   anderson: {
     title: 'Discovery of the positron', who: 'Carl D. Anderson · Caltech · 2 August 1932',
     text: 'A particle crosses a 6 mm lead plate in a magnetic field. It curves more tightly after the plate, so it lost energy there (63 → 23 MeV) and must be travelling from left to right. The direction it bends then says its charge is positive, yet the track is far too thin and light for a proton: the first antiparticle, the positron.',
-    sim: 'simulated: B = 1.5 T, 6 mm Pb · events selected like the photo (23 ± 5 MeV after the plate; typical is ~9–14 MeV)', bField: 1.5, plate: { x0: 0, x1: 0.6, X0: 0.56, dedx: 12.7 }, radius: 8.5, period: 3.6, zoom: 1.9, event: ChamberPhysics.prototype.andersonEvent,
+    sim: 'simulated: B = 1.5 T, 6 mm Pb · events selected like the photo (23 ± 5 MeV after the plate; without that selection: median ~18 MeV, anywhere from ~4 to ~40)', bField: 1.5, plate: { x0: 0, x1: 0.6, X0: 0.56, dedx: 12.7 }, radius: 8.5, period: 3.6, zoom: 1.9, event: ChamberPhysics.prototype.andersonEvent,
   },
   blackett: {
     title: 'Cosmic-ray showers and pair creation', who: 'P. M. S. Blackett & G. P. S. Occhialini · Cambridge · 1933',

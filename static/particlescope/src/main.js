@@ -1,3 +1,5 @@
+import { phone } from './layout.js';
+import { EXPLAIN } from './explainers.js';
 import { Renderer } from './renderer.js';
 import { ChamberPhysics, SCENES } from './physics.js';
 import { BubbleChamber, SCALE as BUBBLE_SCALE } from './bubble.js';
@@ -6,19 +8,18 @@ import { SCHEMATICS } from './schematics.js';
 import { DriftScene } from './drift.js';
 import { SparkChamber } from './spark.js';
 import { RutherfordScene } from './rutherford.js';
-import { sound, click } from './sound.js';
+import { sound, setSound, click, tap, music } from './sound.js';
 import { SuperKScene } from './superk.js';
 import { EmulsionScene } from './emulsion.js';
 import { TimepixScene } from './timepix.js';
 import { ScintScene } from './scint.js';
 import { creditsHTML } from './credits.js';
-import { guideHTML } from './guides.js';
 
 const params = {
   muonFlux: 1.0, protonRate: 0.05, showerRate: 0.01, electronRate: 8, radonRate: 0.4,
   alphaSource: false, alphaSourceRate: 12, betaSource: false, betaSourceRate: 15,
   bField: 0, layer: 1.2, efficiency: 1.0, life: 2.2, diffusion: 0.0005, convection: 0.3, fall: 0.6, rain: 5000,
-  tilt: 28, aperture: 1.0, exposure: 1.2, bloom: 0.2, speed: 1.0, colorize: false, geiger: false,
+  tilt: 28, aperture: 1.0, exposure: 1.2, bloom: 0.2, speed: 1.0, colorize: false, geiger: false,   // the Geiger counter (clicks): off until switched on in the settings, nothing on screen shows it
 };
 
 // Only the controls that change the picture most; the chamber and camera physics stay at their
@@ -29,9 +30,9 @@ const SPEC = [
   ['radonRate', 'Radon in the air (α)', 0, 5, 0.05, '/s'],
   ['alphaSource', 'Am-241 α source'],
   ['betaSource', 'Sr-90 β source'],
-  ['bField', 'Magnetic field', 0, 1.5, 0.01, 'T'],
+  ['bField', 'Magnetic field', 0, 0.5, 0.01, 'T'],   // tabletop magnets; the historic scenes set their own 1.5 T
   ['speed', 'Slow motion', 0.05, 2, 0.05, '×'],
-  ['geiger', 'Geiger counter'],
+  ['geiger', 'Geiger counter (clicks)'],
 ];
 
 const canvas = document.getElementById('c');
@@ -57,13 +58,7 @@ scbar.querySelectorAll('button').forEach((b) => b.onclick = () => {
   if (b.dataset.s) scint.setSource(b.dataset.s, performance.now() / 1000);
   else scint.setSpeed(b.dataset.v === 'real' ? 'real' : +b.dataset.v);
 });
-const rfbar = document.getElementById('rfbar');
-rfbar.querySelectorAll('button').forEach((b) => b.onclick = () => {
-  const v = +b.dataset.s;
-  ruth.speed = v; rfbar.querySelectorAll('button').forEach((o) => o.classList.toggle('on', o === b));
-});
-rfbar.querySelector('[data-s="1"]').classList.add('on');
-if (new URLSearchParams(location.search).has('debug')) window.__chamber = { physics, renderer, params, bubble }; // debugging handle (?debug)
+if (new URLSearchParams(location.search).has('debug')) window.__chamber = { physics, renderer, params, bubble, ruth }; // debugging handle (?debug)
 const cam = { yaw: 0, pitch: params.tilt * Math.PI / 180, zoom: 1 };
 
 // ---- UI ---------------------------------------------------------------------
@@ -93,13 +88,24 @@ for (const s of SPEC) {
   }
   panel.appendChild(row);
 }
-const legend = document.getElementById('legend');
-function updateLegend() { legend.style.display = params.colorize && !(typeof tpOn !== 'undefined' && tpOn) ? 'block' : 'none'; }
+const legend = document.getElementById('legend'); let legendT = 0;
+function updateLegend() { legend.style.display = params.colorize && !(typeof flatOn === 'function' && flatOn()) ? 'block' : 'none'; }   // the flat scenes draw their own
 updateLegend();
+// legend words per experiment: what each particle does in this picture (the colours stay the same everywhere)
+const ROLES = {
+  anderson: { 6: 'positron: made by a cosmic ray', 2: 'electron: bends the other way', 1: 'muon: just passing' },
+  blackett: { 2: 'electron: comes in, and from pairs', 6: 'positron: from pairs' },
+  rochester: { 4: 'proton: the cosmic ray', 7: 'pion: from the lead or the V' },
+  bubble: { 8: 'kaon: the beam' },
+};
+for (const row of legend.children) row.dataset.n = row.lastChild.textContent;
+function legendRoles(name) { const R = ROLES[name] || {}; for (const row of legend.children) row.lastChild.textContent = R[row.dataset.t] || row.dataset.n; }
 
 let paused = false;
 const ui = document.getElementById('ui');
 document.getElementById('toggle').onclick = () => ui.classList.toggle('hidden');
+// touch screens have no wheel or keyboard: say what the fingers do
+if (matchMedia('(pointer: coarse)').matches) ui.querySelector('.hint').textContent = 'Drag to tilt · pinch to zoom';
 window.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'range') return;
   if (e.key === ' ') { paused = !paused; e.preventDefault(); }
@@ -132,7 +138,7 @@ const release = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null
 canvas.addEventListener('pointerup', release);
 canvas.addEventListener('pointercancel', release);
 canvas.addEventListener('wheel', (e) => { cam.zoom = clampZoom(cam.zoom * Math.exp(-e.deltaY * 0.001)); e.preventDefault(); }, { passive: false });
-canvas.addEventListener('dblclick', () => { cam.yaw = 0; cam.zoom = homeZoom; });
+canvas.addEventListener('dblclick', () => { fitView(); cam.zoom = homeZoom; });
 let homeZoom = 1;
 
 // ---- scale bar: real dimensions of what is simulated -----------------------------
@@ -151,7 +157,7 @@ function updateScale() {
     : `view ≈ ${vw.toFixed(0)} × ${vh.toFixed(0)} cm · chamber 40 × 30 cm · sensitive layer ${params.layer} cm · droplets ~10 µm`;
 }
 
-// ---- "Expose" button: colour every track by particle type (legend top-left) ---------
+// ---- "Identify" button: colour every track by particle type (legend top-left) ---------
 const exposeBtn = document.getElementById('expose');
 function setColorize(on) {
   params.colorize = on;
@@ -162,7 +168,7 @@ exposeBtn.onclick = () => setColorize(!params.colorize);
 
 // ---- historic experiments ----------------------------------------------------------
 const caption = document.getElementById('caption');
-const AMBIENT_KEYS = ['muonFlux', 'electronRate', 'radonRate', 'protonRate', 'showerRate', 'bField', 'alphaSource', 'betaSource', 'layer', 'life', 'aperture', 'exposure', 'bloom'];
+const AMBIENT_KEYS = ['muonFlux', 'electronRate', 'radonRate', 'protonRate', 'showerRate', 'bField', 'alphaSource', 'betaSource', 'layer', 'life', 'aperture', 'exposure', 'bloom', 'diffusion', 'convection', 'fall'];
 let freeParams = null, captionTimer = 0;
 function setParam(key, v) {
   params[key] = v;
@@ -209,9 +215,36 @@ const TPX = {
 };
 const SCINT = {
   title: 'Scintillation crystal', who: 'Hofstadter 1948 · every nuclear-physics lab today',
-  text: 'A gamma ray (invisible, dashed) enters a sodium-iodide crystal. Wherever it scatters or is absorbed, the crystal flashes with light, and the photomultiplier turns the flash into a pulse proportional to the energy. Thousands of pulses make the spectrum: the photopeak (all energy absorbed), the Compton edge (part escaped), and a backscatter bump from gammas bouncing off the lead.',
+  text: 'A gamma ray (invisible, dashed) enters a sodium-iodide crystal. Wherever it scatters or is absorbed, the crystal flashes with light, and the photomultiplier turns the flash into a pulse proportional to the energy. Thousands of pulses make the spectrum: the photopeak (all energy absorbed), the wide Compton hump below it (the gamma bounced out, leaving only part), and a backscatter bump from gammas bouncing off the lead.',
   sim: 'simulated: Geant4, 3″×3″ NaI(Tl) 10 cm from the source inside a lead shield; NaI resolution 7% FWHM at 662 keV, 230 ns light decay', zoom: 1,
 };
+// 3D scenes: what to look for, in one plain sentence (the canvas scenes say it in their own footer)
+const LOOK = {
+  '': 'Each line of droplets: one invisible particle that just flew through.',
+  anderson: 'Two light tracks bend opposite ways: an electron and a positron. Identify shows which.',
+  blackett: 'A cosmic-ray electron hits the lead and bursts into pairs that bend both ways.',
+  rochester: 'A cosmic ray hits the lead. Past it, look for the V: two tracks from nothing. A neutral particle, unseen, decayed there.',
+  bubble: 'Straight lines: the beam. Where one ends, new particles spray out.',
+  spark: 'Each line of sparks: one cosmic muon passing straight through.',
+};
+const lookEl = document.getElementById('lookfor'), barEl = document.getElementById('bar');
+function placeLook() { lookEl.style.bottom = `${innerHeight - barEl.getBoundingClientRect().top + 10}px`; fitInset(); }
+// sideways phones: the historic photos, bubble and spark chambers fit between the title and the caption (no overlap)
+function fitInset() {
+  const on = viewName && innerWidth > innerHeight && innerHeight < 500;
+  cam.inset = on ? { t: 56, b: innerHeight - Math.min(lookEl.getBoundingClientRect().top || innerHeight, barEl.getBoundingClientRect().top) + 6 } : null;
+}
+addEventListener('resize', placeLook);
+// the historic cloud-chamber photos are wide: on an upright phone the view turns 90° so the lead plate lies across
+// the screen (as in Anderson's own photograph) and the tracks fill the height; sideways it turns back
+const TURN = ['', 'anderson', 'blackett', 'rochester', 'bubble'];   // '': the free cloud chamber
+let viewName = null;
+function fitView(name = viewName) {
+  viewName = name;
+  const turn = TURN.includes(name) && innerHeight > innerWidth;
+  cam.yaw = turn ? -Math.PI / 2 : 0; cam.swap = turn ? (name && name !== 'bubble' ? 1.3 : 1) : 0;   // historic photos: a little extra room
+}
+addEventListener('resize', () => { if (TURN.includes(viewName) && (cam.yaw === 0 || cam.yaw === -Math.PI / 2)) fitView(); });   // unless the view was dragged
 function setScene(name) {
   driftOn = name === 'drift'; ruthOn = name === 'rutherford'; skOn = name === 'superk'; emOn = name === 'emulsion'; tpOn = name === 'timepix'; scOn = name === 'scint';
   scbar.style.display = scOn ? 'inline-flex' : 'none';
@@ -223,7 +256,7 @@ function setScene(name) {
   if (skOn) superk.load().then(() => superk.start(performance.now() / 1000));
   canvas.style.display = flat ? 'none' : 'block'; canvas2.style.display = flat ? 'block' : 'none';
   canvas2.style.touchAction = 'none';
-  rfbar.style.display = ruthOn ? 'inline-flex' : 'none'; exposeBtn.style.display = flat && !tpOn ? 'none' : '';
+  exposeBtn.style.display = ruthOn ? 'none' : '';
   document.getElementById('scale').style.display = ruthOn || skOn || emOn || tpOn || scOn ? 'none' : '';
   if (ruthOn) ruth.load().then(() => ruth.reset());
   if (driftOn) drift.load().then(() => drift.start(performance.now() / 1000));
@@ -241,6 +274,9 @@ function setScene(name) {
     setParam('life', 3.6);      // each "expansion" stays on screen until the next one
     setParam('aperture', 0.25); // stopped-down stereo cameras: the whole depth in focus
     setParam('exposure', 2.0);  // bright flash lamps
+    // a photograph, taken a few hundredths of a second after the expansion: the droplets have not yet drifted,
+    // settled or been carried by convection, so the replayed tracks stay as sharp as in the photo
+    setParam('diffusion', 0); setParam('convection', 0); setParam('fall', 0);
     ui.classList.add('hidden');  // the scene sets everything; the panel would only cover it
   }
   if (isBubble) {
@@ -259,15 +295,22 @@ function setScene(name) {
   if (isSpark) renderer.setBoxes(spark.boxes()); else renderer.setPlate(physics.plate, physics.floorZ());
   // spark chamber: photographed from afar with a long lens, so sparks at every depth line up with their gaps
   cam.fov = isSpark ? 2 : 35;
+  cam.box = isBubble ? [14.5, 6] : null;   // the bubble chamber's tracks fill a wide, low band: fill a sideways phone with it
   cam.yaw = 0; cam.zoom = homeZoom = C ? C.zoom : 1; cam.pitch = C ? 0 : 28 * Math.PI / 180;
+  fitView(name); legendRoles(name); requestAnimationFrame(fitInset);
   setParam('tilt', Math.round(cam.pitch * 180 / Math.PI));
   if (C) {
     caption.innerHTML = `<button class="x" title="Hide">×</button><div class="who">${C.who}</div><b>${C.title}</b><p>${C.text}</p><div class="sim">${C.sim}</div>`;
     caption.querySelector('.x').onclick = (e) => { e.stopPropagation(); caption.classList.remove('show'); };
     caption.onclick = () => caption.classList.toggle('mini');
-    caption.classList.add('show'); caption.classList.remove('mini');
-    clearTimeout(captionTimer); captionTimer = setTimeout(() => caption.classList.add('mini'), 9000); // shrink to its title
+    caption.classList.add('show'); clearTimeout(captionTimer);
+    // experiments with "How it works" cards: the cards explain, so the caption is just the title (tap it for the
+    // full text and the "simulated:" line); the others show the text and shrink to the title after a while
+    if (EXPLAIN[name]) caption.classList.add('mini');
+    else { caption.classList.remove('mini'); captionTimer = setTimeout(() => caption.classList.add('mini'), innerHeight < 500 ? 4000 : 9000); }
   } else caption.classList.remove('show');
+  document.getElementById('show').style.display = name === '' ? '' : 'none';   // ☰ settings: the free cloud chamber only
+  lookEl.textContent = LOOK[name] ?? ''; lookEl.classList.toggle('show', name in LOOK); requestAnimationFrame(placeLook);
 }
 // ---- main menu: one card per experiment ----------------------------------------------
 // Line sketches of what each experiment shows (not renders): dotted = droplet track, grey bar = lead plate.
@@ -298,52 +341,116 @@ const SKETCH = {
     '<path d="M62 4 L104 86" stroke="#ffd34d" stroke-width="1.2"/>',
   bubble: trk('M20 46 L80 46') + trk('M80 46 q18 -4 26 6 q8 12 -4 18 q-12 4 -14 -8 q0 -8 8 -8', 1.2) + trk('M80 46 L150 30') + trk('M80 46 L150 60'),
 };
+// Menu pictures: the real thing where a free photo exists (assets/history/, credited in the stories and
+// About & credits), cropped to the card; [file, CSS object-position]. (SKETCH stays as the fallback.)
+const PHOTO = {
+  rutherford: ['geiger-rutherford.jpg', '50% 40%'], '': ['cloud.jpg', '50% 50%'], anderson: ['anderson.jpg', '50% 50%'],
+  blackett: ['blackett-tile.jpg', '50% 50%'], emulsion: ['emulsion.jpg', '50% 50%'], rochester: ['rochester-tile.jpg', '50% 50%'],
+  bubble: ['bubble.jpg', '50% 45%'], spark: ['spark.jpg', '50% 55%'], superk: ['superk.jpg', '50% 50%'], drift: ['drift.jpg', '50% 50%'],
+  scint: ['scint.jpg', '30% 50%'], timepix: ['timepix.jpg', '50% 60%'],
+};
 const CARDS = [
   { key: 'rutherford', y: '1909 · Geiger, Marsden & Rutherford', t: 'Gold foil: the nucleus', d: 'Watch alpha flashes through a microscope and discover the atomic nucleus yourself.' },
-  { key: '', y: '1936 · diffusion cloud chamber · Langsdorf', t: 'Cloud chamber', d: 'Cosmic muons, radioactivity and background radiation, live. Tune the sources and the field.' },
+  { key: '', y: '1911 · cloud chamber · Wilson', t: 'Cloud chamber', d: 'Cosmic muons, radioactivity and background radiation, live. Tune the sources and the field.' },
   { key: 'anderson', y: '1932 · Anderson', t: 'The positron', d: 'A track bends the “wrong” way through a lead plate: the first antimatter.' },
   { key: 'blackett', y: '1933 · Blackett & Occhialini', t: 'Showers & pair creation', d: 'Electrons and positrons burst from lead and curl both ways.' },
   { key: 'emulsion', y: '1947 · Powell, Lattes & Occhialini', t: 'Nuclear emulsion', d: 'A pion stops, a muon runs 0.6 mm, an electron flies off: the pion discovered.' },
   { key: 'rochester', y: '1947 · Rochester & Butler', t: 'The strange “V”', d: 'An invisible particle decays into two tracks: the first kaon.' },
-  { key: 'spark', y: '1959 · spark chamber · Fukui & Miyamoto', t: 'Spark chamber', d: 'Cosmic muons light up a line of crackling neon sparks: the museum classic.' },
-  { key: 'superk', y: '1983 · water Cherenkov · Kamiokande', t: 'Super-Kamiokande', d: 'Rings of light on 11,000 photomultipliers: how neutrinos were caught changing.' },
-  { key: 'timepix', y: '2006 · hybrid pixel chip · Medipix collaboration', t: 'Timepix', d: 'A camera for particles: blobs, worms and lines, from your lab to the Space Station.' },
-  { key: 'drift', y: '1968 · wire chambers · Charpak', t: 'Drift tubes', d: 'Inside the ATLAS muon chambers: electrons drift, avalanche and become a signal.' },
   { key: 'scint', y: '1948 · NaI(Tl) crystal · Hofstadter', t: 'Scintillation crystal', d: 'Gamma rays flash in a crystal: build the energy spectrum, peak by peak.' },
   { key: 'bubble', y: '1952 · bubble chamber · Glaser', t: 'Bubble chamber', d: 'A kaon beam in liquid hydrogen: stars, V’s and spirals of the particle zoo.' },
+  { key: 'spark', y: '1959 · spark chamber · Fukui & Miyamoto', t: 'Spark chamber', d: 'Cosmic muons light up a line of crackling neon sparks: the museum classic.' },
+  { key: 'drift', y: '1968 · wire chambers · Charpak', t: 'Drift tubes', d: 'Inside the ATLAS muon chambers: electrons drift, avalanche and become a signal.' },
+  { key: 'superk', y: '1983 · water Cherenkov · Kamiokande', t: 'Super-Kamiokande', d: 'Rings of light on 11,000 photomultipliers: how neutrinos were caught changing.' },
+  { key: 'timepix', y: '2006 · hybrid pixel chip · Medipix collaboration', t: 'Timepix', d: 'A camera for particles: blobs, worms and lines, from your lab to the Space Station.' },
 ];
 const home = document.getElementById('home'), cards = document.getElementById('cards');
 CARDS.sort((a, b) => parseInt(a.y) - parseInt(b.y)); // a timeline of particle detection
 for (const c of CARDS) {
   const el = document.createElement('button');
   el.className = 'card' + (c.soon ? ' soon' : '');
-  el.innerHTML = `<svg viewBox="0 0 160 90">${SKETCH[c.key]}</svg><div class="t"><div class="y">${c.y}</div><b>${c.t}</b><span class="d">${c.d}</span></div>`;
+  const ph = PHOTO[c.key], [yr, ...who] = c.y.split(' · ');
+  el.innerHTML = (ph ? `<img class="ph" src="assets/history/${ph[0]}" alt="" loading="lazy" style="object-position:${ph[1]}">` : `<svg viewBox="0 0 160 90">${SKETCH[c.key]}</svg>`) +
+    `<div class="t"><div class="y">${yr}<span class="who"> · ${who.join(' · ')}</span></div><b>${c.t}</b><span class="d">${c.d}</span></div>`;
   if (!c.soon) el.onclick = () => showStory(c.key);
   cards.appendChild(el);
 }
 // ---- history page shown before each simulation ------------------------------------------
 const story = document.getElementById('story'), storyIn = story.querySelector('.in');
+// wide chambers (photographs, bubble and spark chambers) fill a sideways phone better: say so once per visit
+const WIDE_SCENES = ['bubble', 'spark'];   // (the cloud chambers turn to fit an upright phone)
+let rotateHinted = false;
+function rotateHint(key) {
+  if (rotateHinted || !WIDE_SCENES.includes(key) || innerWidth >= 640 || innerHeight <= innerWidth) return;
+  rotateHinted = true;
+  const el = document.createElement('div');
+  el.textContent = '↻ Turn your phone sideways for a wider view';
+  el.style.cssText = 'position:fixed;left:50%;top:45%;transform:translateX(-50%);background:rgba(12,14,18,0.85);color:#cfd6de;border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:8px 14px;font:13px system-ui,sans-serif;pointer-events:none;transition:opacity .6s;z-index:5';
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; }, 2600);
+  setTimeout(() => el.remove(), 3300);
+}
+// ---- "How it works" cards: shown over the simulation the first time an experiment opens, and from the ? button
+const explainEl = document.getElementById('explain'), explainBox = explainEl.querySelector('.box'), explainBtn = document.getElementById('explain-btn');
+let ex = null, curKey = null;   // ex: { key, i, onClose } while the cards are open
+const NOCARDS = typeof location !== 'undefined' && new URLSearchParams(location.search).has('nocards');
+function showExplain(key, onClose = null) { ex = { key, i: 0, onClose }; spark.mute = true; renderExplain(); explainEl.classList.remove('hidden'); }
+function renderExplain() {
+  const cards = EXPLAIN[ex.key], c = cards[ex.i], last = ex.i === cards.length - 1;
+  explainBox.innerHTML = `<button class="x" title="Close">×</button><div class="step">${ex.i + 1} / ${cards.length}</div><h3>${c.title}</h3>
+    <div class="ex-row"><div class="pic">${c.svg()}</div><p>${c.text}</p></div>
+    <div class="nav"><button class="back">${ex.i ? '◂ Back' : 'Skip'}</button><span class="dots">${cards.map((_, j) => `<span class="${j === ex.i ? 'on' : ''}"></span>`).join('')}</span><button class="next">${last ? 'Start ▸' : 'Next ▸'}</button></div>`;
+  explainBox.querySelector('.x').onclick = closeExplain;
+  explainBox.querySelector('.back').onclick = () => (ex.i ? stepExplain(-1) : closeExplain());
+  explainBox.querySelector('.next').onclick = () => stepExplain(1);
+  explainBox.querySelectorAll('.dots span').forEach((d, j) => { d.onclick = () => { ex.i = j; renderExplain(); }; });
+}
+function stepExplain(d) {
+  const n = EXPLAIN[ex.key].length;
+  if (ex.i + d >= n) return closeExplain();
+  ex.i = Math.max(0, ex.i + d); renderExplain();
+}
+function closeExplain() {
+  if (!ex) return;
+  explainEl.classList.add('hidden'); spark.mute = false;
+  const cb = ex.onClose; ex = null; cb?.();
+}
+{ // swipe between cards
+  let sx = null;
+  explainBox.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  explainBox.addEventListener('pointerup', (e) => { if (ex && sx != null && Math.abs(e.clientX - sx) > 50) stepExplain(e.clientX < sx ? 1 : -1); sx = null; });
+}
+// keys while the cards are open: arrows / Enter step, Escape closes (instead of leaving the experiment)
+window.addEventListener('keydown', (e) => {
+  if (!ex) return;
+  if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') stepExplain(1);
+  else if (e.key === 'ArrowLeft') stepExplain(-1);
+  else if (e.key === 'Escape') closeExplain();
+  else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+explainBtn.onclick = () => { if (EXPLAIN[curKey]) showExplain(curKey); };
+
 function startExperiment(key) {
+  music.start(key);   // very quiet ambient music while an experiment runs: each experiment its own piece
   story.classList.add('hidden'); home.classList.add('hidden');
-  setScene(key);
-  if (!key) ui.classList.remove('hidden');
+  setScene(key); curKey = key;
+  explainBtn.style.display = EXPLAIN[key] ? '' : 'none';
+  // the three cards open every time (a visitor never has to hunt for how it works); ?nocards skips them (screenshots)
+  if (EXPLAIN[key] && !NOCARDS) showExplain(key, () => rotateHint(key)); else rotateHint(key);
+  if (!key && !phone()) ui.classList.remove('hidden');   // phones: the settings stay behind ☰ (less on screen)
 }
 function showStory(key) {
   const S = STORIES[key];
   if (!S) return startExperiment(key);
+  // the action first (a big Start right under the title), the story after it for whoever wants to read on
   storyIn.innerHTML = `<div class="y">${S.year}</div><h2>${S.title}</h2><div class="who">${S.who}</div>
-    <div class="figs">${S.img ? `<figure><img src="assets/history/${S.img}" alt="" class="${key === 'drift' || key === 'superk' ? 'color' : ''} ${S.fit === 'contain' ? 'drawing' : ''}"><figcaption>${S.credit}${S.src ? ` <a href="${S.src}" target="_blank" rel="noopener">Source</a>` : ''}</figcaption></figure>` : ''}
-      <figure class="sch">${SCHEMATICS[key]}<figcaption>How it works (schematic)</figcaption></figure></div>
+    <div class="go top"><button class="start">▶ Start</button></div>
+    <div class="figs">${S.img ? `<figure><img src="assets/history/${S.img}" alt="" class="${['drift', 'superk', 'scint', 'timepix'].includes(key) ? 'color' : ''} ${S.fit === 'contain' ? 'drawing' : ''}"><figcaption>${S.credit}</figcaption></figure>` : ''}
+      <figure class="sch">${SCHEMATICS[key]}<figcaption>How it works</figcaption></figure></div>
     ${S.body.map((p) => `<p>${p}</p>`).join('')}
-    <div class="go"><button class="start">Start simulation ▸</button><button class="teach">For teachers</button><button class="back">Back</button></div>`;
-  storyIn.querySelector('.start').onclick = () => startExperiment(key);
+    <div class="go"><button class="back">Back</button></div>`;
+  storyIn.querySelectorAll('.start').forEach((b) => { b.onclick = () => startExperiment(key); });
   storyIn.querySelector('.back').onclick = () => story.classList.add('hidden');
-  storyIn.querySelector('.teach').onclick = () => {
-    storyIn.innerHTML = guideHTML(key, S.title);
-    storyIn.querySelector('.start').onclick = () => startExperiment(key);
-    storyIn.querySelector('.back').onclick = () => showStory(key);
-    story.scrollTop = 0;
-  };
   story.scrollTop = 0;
   story.classList.remove('hidden');
 }
@@ -359,13 +466,30 @@ const hideSplash = () => splash.classList.add('gone');
 splash.onclick = hideSplash;
 setTimeout(hideSplash, 2400);
 
-function showHome() { setScene(''); /* the menu's backdrop is the quiet free chamber: no sparks, no sound */ story.classList.add('hidden'); home.classList.remove('hidden'); ui.classList.add('hidden'); caption.classList.remove('show'); }
-document.getElementById('home-btn').onclick = showHome;
+function showHome() { music.stop(); closeExplain(); explainBtn.style.display = 'none'; curKey = null; setScene(''); /* the menu's backdrop is the quiet free chamber: no sparks, no sound */ story.classList.add('hidden'); home.classList.remove('hidden'); ui.classList.add('hidden'); caption.classList.remove('show'); }
+// Back (top left): on a story / go-deeper / credits page it does what that page's own back does, else menu
+document.getElementById('home-btn').onclick = () => {
+  if (!story.classList.contains('hidden')) storyIn.querySelector('.back')?.click(); else showHome();
+};
+// native apps (Capacitor injects window.Capacitor): the Android back button steps back to the menu, and quits from there
+const nativeApp = window.Capacitor?.Plugins?.App;
+nativeApp?.addListener('backButton', () => {
+  if (!story.classList.contains('hidden')) story.classList.add('hidden');
+  else if (home.classList.contains('hidden')) showHome();
+  else nativeApp.exitApp();
+});
 ui.classList.add('hidden'); // the menu comes first
 
 // ---- sound: on by default, the speaker button mutes -----------------------------------------------------------
 const sndBtn = document.getElementById('snd');
-sndBtn.onclick = () => { sound.on = !sound.on; sndBtn.textContent = sound.on ? '🔊' : '🔇'; sndBtn.title = sound.on ? 'Mute detector sounds' : 'Unmute detector sounds'; };
+const sndShow = () => { sndBtn.textContent = sound.on ? '🔊' : '🔇'; sndBtn.title = sound.on ? 'Mute all sound' : 'Turn sound on'; };
+sndBtn.onclick = () => { setSound(!sound.on); sndShow(); };
+sndShow();
+// a gentle sound on every button: a rising pair for Start, a falling one for Back, a soft pluck for the rest
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('button'); if (!b || b === sndBtn) return;
+  tap(b.classList.contains('start') ? 'start' : b.id === 'home-btn' || b.classList.contains('back') ? 'back' : 'tap');
+}, true);
 
 // ---- Geiger-Mueller counter next to the chamber -----------------------------------------
 // A thin-walled GM tube: cosmic muons and Compton electrons from the room's gamma rays give the
@@ -373,7 +497,7 @@ sndBtn.onclick = () => { sound.on = !sound.on; sndBtn.textContent = sound.on ? '
 // (Am-241 adds only its weak 59.5 keV gamma line).
 const geiger = { hist: [] };
 function geigerRate() {
-  if (!params.geiger || driftOn || ruthOn || renderer.bubble || renderer.spark || physics.scene) return 0;
+  if (!params.geiger || !home.classList.contains('hidden') || curKey !== '') return 0;   // only the free cloud chamber (silent behind the menu)
   return (12 + 1.2 * params.electronRate + 4 * params.muonFlux + (params.betaSource ? 90 * params.betaSourceRate : 0) + (params.alphaSource ? 6 : 0)) / 60;
 }
 function geigerStep(dt) {
@@ -413,7 +537,12 @@ function frame(now) {
     simTime += sdt;
   }
   if (!paused) geigerStep(dt);
-  if (scOn) scint.draw(now / 1000); else if (tpOn) timepix.draw(now / 1000, params.colorize); else if (emOn) emulsion.draw(now / 1000); else if (skOn) superk.draw(now / 1000); else if (ruthOn) ruth.draw(now / 1000); else if (driftOn) { if (!paused) drift.draw(now / 1000); } else renderer.render(simTime, params, cam);
+  if (params.colorize && !flatOn() && now - legendT > 300) {   // the legend lists only the particles on screen now
+    legendT = now; const since = simTime - 1.45 * params.life - 0.3;
+    for (const row of legend.children) row.style.display = renderer.seen[+row.dataset.t] > since ? '' : 'none';
+  }
+  const id = params.colorize;   // Identify: every experiment colours what it shows by particle (or by what happened)
+  if (scOn) scint.draw(now / 1000, id); else if (tpOn) timepix.draw(now / 1000, id); else if (emOn) emulsion.draw(now / 1000, id); else if (skOn) superk.draw(now / 1000, id); else if (ruthOn) ruth.draw(now / 1000); else if (driftOn) { if (!paused) drift.draw(now / 1000, id); } else renderer.render(simTime, params, cam);
   fpsAcc += dt; fpsN++; statT += dt;
   if (statT > 0.5) {
     updateScale();

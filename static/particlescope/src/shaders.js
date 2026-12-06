@@ -30,7 +30,7 @@ vec2 flow(vec2 p, float t) {
   return v;
 }
 
-const vec3 TYPE_COL[9] = vec3[9](
+const vec3 TYPE_COL[10] = vec3[10](
   vec3(0.45, 0.45, 0.5),   // rain / background
   vec3(0.25, 0.75, 1.0),   // muon
   vec3(0.35, 1.0, 0.35),   // electron
@@ -39,7 +39,8 @@ const vec3 TYPE_COL[9] = vec3[9](
   vec3(1.0, 0.95, 0.25),   // delta ray
   vec3(1.0, 0.32, 0.32),   // positron
   vec3(0.72, 0.55, 1.0),   // pion
-  vec3(0.3, 1.0, 0.85));   // kaon
+  vec3(0.3, 1.0, 0.85),    // kaon
+  vec3(0.3, 1.0, 0.85));   // neutral kaon's path (Identify only)
 
 void cull() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vColor = vec3(0.0); }
 
@@ -81,7 +82,9 @@ void main() {
   gl_Position = clip;
   gl_PointSize = size * 1.6;
   int ty = int(aProp.w + 0.5);
+  if (ty == 9 && uColorize == 0) { cull(); return; }   // an unseen neutral: only drawn as a guide with Identify
   vec3 col = uColorize == 1 ? TYPE_COL[ty] : uTint;
+  if (uColorize == 1 && (ty == 3 || ty == 4)) I *= 0.22;   // dense alpha/proton tracks would glow white-yellow: dimmed, they keep their colour
   vColor = col * I;
 }`;
 
@@ -171,10 +174,13 @@ float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
   float lit = max(0.0, dot(vN, normalize(vec3(-1.0, 0.0, 0.35))));
   float fall = 0.35 + 0.65 * exp(-(vP.x + uHalfW) / 22.0);
-  float grain = 0.85 + 0.3 * h(floor(vP.yz * 40.0));
+  // 2D grain on each face (a 1D hash on the top face made horizontal streaks)
+  vec2 gp = abs(vN.z) > 0.5 ? vP.xy : vP.yz;
+  float grain = 0.9 + 0.2 * h(floor(gp * 40.0));
   vec3 lead = vec3(0.55, 0.57, 0.6);
   // milled edges catch the LED light: makes the slab read as solid metal, not a haze band
   float e = min(abs(vP.x - uPlateX.x), abs(vP.x - uPlateX.y));
   float edge = exp(-e / 0.06) * step(0.5, vN.z);
-  o = vec4(lead * (0.012 + 0.11 * lit * fall + 0.35 * edge * fall) * grain, 1.0);
+  // dull lead: a dark body (as in the photographs) with the milled edges catching the light
+  o = vec4(lead * (0.004 + 0.022 * lit * fall + 0.35 * edge * fall) * grain, 1.0);
 }`;

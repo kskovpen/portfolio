@@ -9,8 +9,13 @@
 //     drift circle, and the muon track is fitted tangent to all circles.
 // Field is radial and there is no magnetic field, so drift paths are straight radial lines.
 
+import { footer, safeTop, short } from './layout.js';
 const NS_PER_S = 140;          // slow motion: 140 ns of real time per second shown (~7,000,000x slower)
-const THRESH = 0.25;           // fraction of the tube's peak signal used as the discriminator (TDC) threshold
+// Discriminator (TDC) threshold: fixed, like the ATLAS front end, at 10% of the median pulse height (a few
+// tens of electrons). A threshold relative to each tube's own peak fires late whenever a delta electron makes
+// a big late pulse: near the wire that misplaced drift circles by millimetres. Fixed, the reconstruction gives
+// ~90 um average resolution, ~230 um near the wire and ~20 um near the wall (tests/drift-check.mjs), as ATLAS MDTs.
+export const THRESH = 0.1;
 const HOLD = 3.0;              // seconds the fitted track stays after the drift is over
 
 export class DriftScene {
@@ -28,6 +33,8 @@ export class DriftScene {
     const xs = this.lib.tubes.map((p) => p[0]), ys = this.lib.tubes.map((p) => p[1]);
     const R = this.lib.tube.rTube;
     this.box = [Math.min(...xs) - R, Math.min(...ys) - R, Math.max(...xs) + R, Math.max(...ys) + R];
+    const peaks = this.lib.events.flatMap((ev) => ev.hits.map((h) => Math.max(...h.sig.map((v) => -v)))).sort((a, b) => a - b);
+    this.thr = THRESH * peaks[peaks.length >> 1];
     // t0 calibration, as done for the real chambers: electronics delay between the first electron
     // reaching the wire and the discriminator firing (median over the library)
     const dl = [];
@@ -40,11 +47,11 @@ export class DriftScene {
   }
   start(now) { this.next(now); }
 
-  // leading-edge discriminator on the shaped signal
+  // leading-edge discriminator on the shaped signal, fixed threshold
   discriminate(h) {
     const sig = h.sig.map((v) => -v), peak = Math.max(...sig);
     let tdc = null;
-    for (let i = 1; i < sig.length; i++) if (sig[i] >= THRESH * peak) { tdc = this.lib.tMin + i * this.lib.tStep; break; }
+    for (let i = 1; i < sig.length; i++) if (sig[i] >= this.thr) { tdc = this.lib.tMin + i * this.lib.tStep; break; }
     return { sig, peak, tdc };
   }
 
@@ -66,7 +73,7 @@ export class DriftScene {
   // ns since the muon crossed
   clock(now) { return (now - this.t0) * NS_PER_S - 60; }
 
-  draw(now) {
+  draw(now, id = false) {
     if (!this.lib) return;
     const cv = this.cv, ctx = this.ctx, dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = cv.clientWidth, H = cv.clientHeight;
@@ -77,10 +84,14 @@ export class DriftScene {
     if (tns > this.tEnd + HOLD * NS_PER_S) { this.next(now); tns = this.clock(now); }
 
     // layout: chamber on the left, oscilloscope on the right (stacked on narrow screens)
-    const wide = W > H * 1.1, scopeW = wide ? Math.min(380, W * 0.32) : W - 32, scopeH = wide ? H - 140 : Math.min(260, H * 0.32);
-    const areaW = wide ? W - scopeW - 48 : W - 32, areaH = wide ? H - 200 : H - scopeH - 210;
+    // the footer's longest status line sets the layout, so the scope does not jump between stages
+    const footTop = footer(ctx, W, H, 't = 000 ns', 'track fitted to 12 drift circles · residual 100 µm  ·  slow motion ×7 million', '600 15px system-ui, sans-serif').top;
+    const wide = W > H * 1.1, sh = short(W, H);   // sh: phone sideways, both halves between the caption and the footer
+    const scopeW = wide ? Math.min(380, W * 0.32) : W - 32, scopeH = sh ? footTop - safeTop(W) - 4 : wide ? H - 140 : Math.min(260, H * 0.32);
+    const t0 = wide && !sh ? 70 : safeTop(W), sy = wide && !sh ? 70 : sh ? t0 : footTop - scopeH - 4;
+    const areaW = wide ? W - scopeW - 48 : W - 32, areaH = sh ? footTop - 16 - t0 : wide ? H - 200 : sy - 16 - t0 - (id ? 36 : 0);
     const [x0, y0, x1, y1] = this.box, s = Math.min(areaW / (x1 - x0), areaH / (y1 - y0));
-    const ox = 16 + (areaW - (x1 - x0) * s) / 2 - x0 * s, oy = 70 + (areaH - (y1 - y0) * s) / 2 + y1 * s;
+    const ox = 16 + (areaW - (x1 - x0) * s) / 2 - x0 * s, oy = t0 + (areaH - (y1 - y0) * s) / 2 + y1 * s;
     const P = (x, y) => [ox + x * s, oy - y * s];
     this.pxPerCm = s;
     const R = this.lib.tube.rTube;
@@ -95,12 +106,15 @@ export class DriftScene {
       ctx.fillStyle = '#9aa6b2'; ctx.fillRect(px - 1, py - 1, 2, 2);
     }
 
+    // the muon line and the fitted track stay inside the chamber (not across the oscilloscope)
+    ctx.save();
+    { const [ax, ay] = P(x0 - 1, y1 + 1), [bx, by] = P(x1 + 1, y0 - 1); ctx.beginPath(); ctx.rect(ax, ay, bx - ax, by - ay); ctx.clip(); }
     // muon: flies through in slow motion during the first ~60 ns of the clock
     const [mx, my, dx, dy] = this.ev.mu, span = 30;
     const fly = Math.min(1, (tns + 60) / 50);
     const a = P(mx - dx * span, my - dy * span), b = P(mx - dx * span + 2 * span * dx * fly, my - dy * span + 2 * span * dy * fly);
-    ctx.strokeStyle = tns < this.tEnd ? 'rgba(64,191,255,0.55)' : 'rgba(64,191,255,0.18)';
-    ctx.lineWidth = 1.2; ctx.setLineDash([2, 5]);
+    ctx.strokeStyle = tns < this.tEnd ? 'rgba(64,191,255,0.85)' : 'rgba(64,191,255,0.3)';
+    ctx.lineWidth = 1.6; ctx.setLineDash([3, 4]);
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
 
     // electrons and avalanches
@@ -144,13 +158,40 @@ export class DriftScene {
       ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
     }
+    ctx.restore();
+
+    // plain labels on the picture, one stage at a time (so nobody needs a guide)
+    {
+      ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+      const say = (txt, x, y, col) => { const hw = ctx.measureText(txt).width / 2 + 8; x = Math.min(Math.max(x, hw), W - hw); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(2,3,5,0.85)'; ctx.strokeText(txt, x, y); ctx.fillStyle = col; ctx.fillText(txt, x, y); };
+      // the stage label sits in the empty band between the two groups of tubes, never on a tube
+      const ys = [...new Set(this.lib.tubes.map(([cx, cy]) => Math.round(P(cx, cy)[1])))].sort((p, q) => p - q);
+      let gy = ys[0] - R * s - 10, gap = 0;
+      for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] > gap) { gap = ys[i] - ys[i - 1]; gy = (ys[i] + ys[i - 1]) / 2 + 4; }
+      const gx = (P(x0, y0)[0] + P(x1, y1)[0]) / 2;
+      if (tns < 0) say('gas tubes, a wire in each', gx, gy, '#cfd6de');
+      else if (tns < this.tEnd) say('electrons drift to the wire', gx, gy, '#96ffaa');
+      else if (this.fit && tns > this.tEnd + 0.8 * NS_PER_S) say('the muon’s path, rebuilt', gx, gy, '#ffd34d');
+      else if (this.fit) say('circle = distance to the wire', gx, gy, '#8fc8ff');
+      if (tns < 0) { const [lx, ly] = P(mx + dx * span * 0.15, my + dy * span * 0.15); say('muon', lx + 22, ly, '#40bfff'); }
+      ctx.textAlign = 'start';
+    }
+    if (id) {   // Identify: what each colour is
+      const items = [['#40bfff', 'muon'], ['#96ffaa', 'electrons from the gas'], ['#ffeca8', 'avalanche at the wire'], ['#8fc8ff', 'drift circle'], ['#ffd34d', 'rebuilt track']];
+      ctx.font = '11px system-ui, sans-serif';
+      if (wide) { let ly = t0 + 4; for (const [c, t] of items) { ctx.fillStyle = c; ctx.fillRect(18, ly, 10, 10); ctx.fillStyle = '#e8eef5'; ctx.fillText(t, 34, ly + 9); ly += 16; } }
+      else {   // upright phone: in rows, in the gap above the signals (clear of the tubes)
+        let lx = 16, ly = sy - 34;
+        for (const [c, t] of items) { const w = ctx.measureText(t).width + 26; if (lx + w > W - 8) { lx = 16; ly += 15; } ctx.fillStyle = c; ctx.fillRect(lx, ly, 10, 10); ctx.fillStyle = '#e8eef5'; ctx.fillText(t, lx + 14, ly + 9); lx += w; }
+      }
+    }
 
     // oscilloscope: one trace per hit tube
-    const sx = wide ? W - scopeW - 16 : 16, sy = wide ? 70 : H - scopeH - 70;
+    const sx = wide ? W - scopeW - 16 : 16;
     ctx.fillStyle = 'rgba(12,14,18,0.85)'; ctx.fillRect(sx, sy, scopeW, scopeH);
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.strokeRect(sx + 0.5, sy + 0.5, scopeW - 1, scopeH - 1);
     ctx.fillStyle = '#7d8894'; ctx.font = '10px system-ui, sans-serif';
-    ctx.fillText('WIRE SIGNALS (shaped)', sx + 10, sy + 16);
+    ctx.fillText('SIGNALS ON THE WIRES', sx + 10, sy + 16);
     const tSpan = 900, rows = this.hits.length, rh = (scopeH - 40) / Math.max(rows, 1);
     const gmax = Math.max(...this.hits.map((h) => h.peak));
     const X = (t) => sx + 10 + (scopeW - 20) * (t - this.lib.tMin) / tSpan;
@@ -169,16 +210,16 @@ export class DriftScene {
         j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
       }
       ctx.stroke();
-      if (h.tdc != null && tns >= h.tdc) { ctx.fillStyle = '#8fc8ff'; ctx.fillRect(X(h.tdc) - 1, base - rh * 0.85, 2, rh * 0.85); }
+      if (h.tdc != null && tns >= h.tdc) { ctx.save(); ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(X(h.tdc), base + 2); ctx.lineTo(X(h.tdc), base - rh * 0.85); ctx.stroke(); ctx.restore(); }   // the time is measured here
     });
     if (tns >= 0 && tns <= tSpan) { ctx.strokeStyle = 'rgba(255,211,77,0.6)'; ctx.beginPath(); ctx.moveTo(X(tns), sy + 24); ctx.lineTo(X(tns), sy + scopeH - 14); ctx.stroke(); }
 
     // clock / status
-    ctx.fillStyle = '#cfd6de'; ctx.font = '600 15px system-ui, sans-serif';
-    ctx.fillText(`t = ${Math.max(0, Math.min(tns, this.tEnd)).toFixed(0)} ns`, 16, H - 92);
-    ctx.fillStyle = '#7d8894'; ctx.font = '11px system-ui, sans-serif';
     const stage = tns < 0 ? 'muon crossing' : tns < this.tEnd ? `${drifting} electrons drifting to the wires` : this.fit ? `track fitted to ${nCirc} drift circles · residual ${(this.fit.rms * 1e4).toFixed(0)} µm` : '';
-    ctx.fillText(`${stage}  ·  slow motion ×${(1e9 / NS_PER_S / 1e6).toFixed(0)} million`, 16, H - 76);
+    // the title in plain words (phones show only this line); the technical stage and the slow-motion factor below it
+    const tShow = Math.max(0, Math.min(tns, this.tEnd)).toFixed(0);
+    const plain = tns < 0 ? 'A cosmic muon crosses the tubes' : tns < this.tEnd ? `Electrons drift to the wires · ${tShow} ns` : this.fit ? 'Its path: the line touching every circle' : `${tShow} ns`;
+    footer(ctx, W, H, plain, `t = ${tShow} ns · ${stage}  ·  slow motion ×${(1e9 / NS_PER_S / 1e6).toFixed(0)} million`, '600 15px system-ui, sans-serif').draw();
   }
 }
 

@@ -11,4 +11,4 @@ ParticleScope shows particles the way physicists have watched them for a century
 
 Every scene is simulated with the same programs physicists use at CERN (Geant4 and Garfield++) and checked against the original measurements, from Rutherford’s gold-foil experiment, which revealed the atomic nucleus, to the giant Super-Kamiokande neutrino detector in Japan. Twelve experiments, each with a short story and a guide for teachers.
 
-Free, with no ads and no data collected. App Store, Google Play and Steam versions are on the way.
+Free, with no ads and no data collected. App Store and Google Play versions are on the way.

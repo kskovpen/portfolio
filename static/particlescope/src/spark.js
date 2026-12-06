@@ -69,7 +69,7 @@ export class SparkChamber {
       this.spark((rand() < 0.5 ? -1 : 1) * (SPARK.halfW - 0.5), -H + (g + 0.5) * SPARK.pitch, (2 * rand() - 1) * SPARK.halfD, t, TYPE.RAIN);
     }
     this.count++;
-    crack(n);
+    if (!this.mute) crack(n);   // silent while the intro cards are open
     return true;
   }
 

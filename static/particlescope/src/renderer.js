@@ -56,6 +56,7 @@ export class Renderer {
     this.quadVao = gl.createVertexArray();
     gl.bindVertexArray(null);
     this.w = 0; this.h = 0;
+    this.seen = new Float64Array(16).fill(-1e9);
     this.spark = false;  // spark chamber: self-luminous neon discharges
     this.bubble = false; // liquid-hydrogen bubble chamber: frozen bubbles, even flash light, black glass
   }
@@ -64,6 +65,7 @@ export class Renderer {
     const i = this.head, o = i * FLOATS, d = this.data;
     d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = t;
     d[o + 4] = size; d[o + 5] = seed; d[o + 6] = weight; d[o + 7] = type;
+    if (t > this.seen[type]) this.seen[type] = t;   // when each particle type last left a droplet (for the legend)
     if (this.dirtyCount === 0) this.dirtyStart = i;
     this.dirtyCount = Math.min(this.cap, this.dirtyCount + 1);
     this.head = (i + 1) % this.cap;
@@ -75,7 +77,7 @@ export class Renderer {
   // the start of every simulation step lets render() draw only the live window of
   // the ring instead of all `cap` slots.
   // forget every droplet made so far (switching experiments): they stay in the ring but are never drawn
-  clear() { this.floor = this.total; }
+  clear() { this.floor = this.total; this.seen.fill(-1e9); }
   mark(t) {
     this.marks.push({ t, total: this.total });
     if (this.marks.length > 4096) this.marks.splice(0, 2048);
@@ -128,7 +130,8 @@ export class Renderer {
 
   camera(cam) {
     const aspect = this.w / this.h, fov = (cam.fov || 35) * Math.PI / 180, f = 1 / Math.tan(fov / 2);
-    const dist = Math.max(14.5 * f / aspect, 10.5 * f) / cam.zoom;
+    const [bw, bh] = cam.box || [14.5, 10.5];   // half-width and half-height (cm) to fit on screen
+    const dist = (cam.swap ? cam.swap * Math.max(bh * f / aspect, bw * f) : Math.max(bw * f / aspect, bh * f)) / cam.zoom;   // swap: view turned 90°
     const sp = Math.sin(cam.pitch), cp = Math.cos(cam.pitch), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
     const eye = [dist * sp * sy, -dist * sp * cy, dist * cp];
     const fw = [-eye[0] / dist, -eye[1] / dist, -eye[2] / dist];
@@ -139,8 +142,10 @@ export class Renderer {
       r[0], up[0], -fw[0], 0, r[1], up[1], -fw[1], 0, r[2], up[2], -fw[2], 0,
       -dot(r, eye), -dot(up, eye), dot(fw, eye), 1]);
     const n = Math.max(1, dist - 200), fa = dist + 500; // telephoto views put the camera far away
-    const proj = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]);
-    return { viewProj: mul4(proj, view), dist, pxScale: this.h / 2 * f };
+    // inset: screen strips (CSS px) taken by the title and the caption; the picture fits between them
+    const H = this.h / (this.dpr || 1), ins = cam.inset, k = ins ? Math.max(0.6, 1 - (ins.t + ins.b) / H) : 1, sh = ins ? (ins.b - ins.t) / H : 0;
+    const proj = new Float32Array([k * f / aspect, 0, 0, 0, 0, k * f, 0, 0, 0, -sh, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]);
+    return { viewProj: mul4(proj, view), dist, pxScale: this.h / 2 * f * k };
   }
 
   // Lead plate standing on the floor across the chamber (x0..x1), or null to remove it

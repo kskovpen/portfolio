@@ -8,12 +8,13 @@
 // flash of scintillation light (NaI(Tl): ~38,000 photons/MeV at 415 nm, decay time 230 ns) which the
 // photomultiplier turns into a pulse proportional to the energy.
 
+import { footer, phone, safeTop, short } from './layout.js';
 const FWHM662 = 0.07, DECAY_NS = 230;
 const SRC = {
-  cs137: { label: 'Cs-137 (661.7 keV gamma + 32 keV barium X-rays)', max: 800,
-    marks: [[32, 'X-ray'], [184, 'backscatter'], [477, 'Compton edge'], [662, 'photopeak 662 keV']] },
-  co60: { label: 'Co-60 (1173 + 1332 keV gammas, emitted together)', max: 2800,
-    marks: [[210, 'backscatter'], [963, 'Compton edges'], [1173, '1173'], [1332, '1332'], [2505, 'sum peak']] },
+  cs137: { label: 'Caesium-137: gamma rays of one energy, 662 keV', max: 800,
+    marks: [[662, '662']] },
+  co60: { label: 'Cobalt-60: gamma rays of two energies, 1173 and 1332 keV', max: 2800,
+    marks: [[1173, '1173'], [1332, '1332']] },
 };
 // Real-time counting rate for a 1 uCi (37 kBq) source: decays/s x fraction depositing energy (Geant4: 1.2 M decays simulated)
 const ACTIVITY = 37000, DECAYS = 1.2e6;
@@ -55,20 +56,22 @@ function makePhotons(pts, per662 = 2000) {
 export const SPEEDS = { 1: 2, 10: 20, 100: 200, real: null };
 const MAX_DRAWN = 30;            // gammas per second actually drawn; above that a sample is drawn, all are counted
 
+// Identify: what each gamma did in the crystal, from its true deposit (before the crystal's blur)
+const CATS = [['all', 'all its energy', '#59ff59'], ['part', 'part of its energy', '#40bfff'], ['xray', '', '#8a939c'], ['sum', '', '#8a939c']];   // real, but not pointed at: grey, no legend row;
+function classify(src, Et) {
+  if (src === 'cs137') return Et < 45 ? 2 : Et > 655 ? 0 : 1;
+  return Et > 2490 ? 3 : Math.abs(Et - 1332.5) < 6 || Math.abs(Et - 1173.2) < 6 ? 0 : 1;
+}
 function describe(src, pts) {
-  const Et = pts.reduce((a, p) => a + p[3], 0), n = pts.length;
-  const scat = (k) => (k > 1 ? `after ${k - 1} Compton scatter${k > 2 ? 's' : ''}, ` : '');
-  if (src === 'cs137') return Et < 45 ? 'a 32 keV barium X-ray, absorbed → the X-ray peak'
-    : Et > 655 ? `all 662 keV absorbed (${scat(n)}photoelectric absorption) → the photopeak`
-    : `Compton-scattered ${n === 1 ? 'once' : n + ' times'}, then the gamma escaped with the rest → the Compton continuum`;
-  return Et > 2490 ? 'both gammas absorbed at once → the sum peak at 2505 keV'
-    : Math.abs(Et - 1332.5) < 6 ? `the 1332 keV gamma fully absorbed (${scat(n)}photoelectric) → its photopeak`
-    : Math.abs(Et - 1173.2) < 6 ? `the 1173 keV gamma fully absorbed (${scat(n)}photoelectric) → its photopeak`
-    : 'Compton-scattered, part of the energy escaped → the Compton continuum';
+  const Et = pts.reduce((a, p) => a + p[3], 0);
+  // plain words (photoelectric absorption = all caught; Compton scattering, then escape = part of it)
+  if (src === 'cs137') return Et < 45 ? 'A small X-ray: the low peak' : Et > 655 ? 'All its energy caught: the tall peak' : 'It bounced out, leaving part of its energy';
+  return Et > 2490 ? 'Both gammas caught at once' : Math.abs(Et - 1332.5) < 6 || Math.abs(Et - 1173.2) < 6 ? 'All its energy caught: a peak'
+    : 'It bounced out, leaving part of its energy';
 }
 
 export class ScintScene {
-  constructor(canvas) { this.cv = canvas; this.ctx = canvas.getContext('2d'); this.lib = null; this.src = 'cs137'; this.speed = 1; }
+  constructor(canvas) { this.cv = canvas; this.ctx = canvas.getContext('2d'); this.lib = null; this.src = 'cs137'; this.speed = 10; }   // one speed: 20 gammas a second
   async load(url = 'assets/scint-spectra.json') {
     if (this.lib) return;
     this.lib = await (await fetch(url)).json();
@@ -77,9 +80,9 @@ export class ScintScene {
   setSpeed(v) { this.speed = v; }
   start(now) {
     this.S = SRC[this.src]; this.data = this.lib[this.src];
-    this.nb = 200; this.bins = new Float64Array(this.nb); this.n = 0; this.ptr = 0; this.last = now;
+    this.nb = 200; this.bins = new Float64Array(this.nb); this.cbins = CATS.map(() => new Float64Array(this.nb)); this.n = 0; this.ptr = 0; this.last = now;
     this.realRate = ACTIVITY * this.data.h.length / DECAYS;
-    this.active = []; this.acc = 0.6; this.latest = null; this.flashes = []; // bins lighting up
+    this.active = []; this.acc = 0.6; this.latest = null; this.shown = null; this.flashes = []; // bins lighting up
   }
   rate() { return SPEEDS[this.speed] ?? this.realRate; }
 
@@ -88,17 +91,18 @@ export class ScintScene {
     if (drawn) {
       const vis = this.data.vis, ev = vis[(Math.random() * vis.length) | 0];
       const pts = [...ev].sort((a, b) => Math.hypot(a[0], a[1], a[2] + 100) - Math.hypot(b[0], b[1], b[2] + 100));
-      const E = smear(pts.reduce((a, p) => a + p[3], 0)), sp = typeof this.speed === 'number' ? this.speed : 1000;
+      const Et = pts.reduce((a, p) => a + p[3], 0), E = smear(Et), cat = classify(this.src, Et), sp = typeof this.speed === 'number' ? this.speed : 1000;
       const nPh = sp <= 1 ? 2000 : sp <= 10 ? 700 : 250;
       const g = { pts, E, t0: now, travel: sp <= 1 ? 0.35 : sp <= 10 ? 0.12 : 0.05, fade: sp <= 1 ? 0.9 : sp <= 10 ? 0.45 : 0.25,
-        photons: makePhotons(pts, nPh), desc: describe(this.src, pts), counted: false };
+        photons: makePhotons(pts, nPh), desc: describe(this.src, pts), counted: false, cat };
       this.active.push(g); this.latest = g;
-    } else this.count(smear(this.data.h[this.ptr = (this.ptr + 1) % this.data.h.length]), now);
+      if (!this.shown || now - this.shown.t0 > 2.5) this.shown = g;   // the one described: held 2.5 s, so it can be read
+    } else { const Et = this.data.h[this.ptr = (this.ptr + 1) % this.data.h.length]; this.count(smear(Et), now, classify(this.src, Et)); }
   }
-  count(E, now) {
+  count(E, now, cat = 1) {
     if (this.n >= CAP) return;
     const b = Math.floor(E / this.S.max * this.nb);
-    if (b >= 0 && b < this.nb) { this.bins[b]++; if (this.flashes.length < 40) this.flashes.push([b, now]); }
+    if (b >= 0 && b < this.nb) { this.bins[b]++; this.cbins[cat][b]++; if (this.flashes.length < 40) this.flashes.push([b, now]); }
     this.n++;
   }
   step(now, dt) {
@@ -107,12 +111,12 @@ export class ScintScene {
     const drawFrac = Math.min(1, MAX_DRAWN / this.rate());
     for (; k > 0; k--) this.arrive(now, Math.random() < drawFrac);
     // drawn gammas are counted at the moment their light flashes
-    for (const g of this.active) if (!g.counted && now - g.t0 >= g.travel) { g.counted = true; this.count(g.E, now); }
+    for (const g of this.active) if (!g.counted && now - g.t0 >= g.travel) { g.counted = true; this.count(g.E, now, g.cat); }
     this.active = this.active.filter((g) => now - g.t0 < g.travel + g.fade);
     this.flashes = this.flashes.filter(([, t]) => now - t < 0.6);
   }
 
-  draw(now) {
+  draw(now, id = false) {
     if (!this.lib) return;
     const dt = Math.min(0.05, now - this.last); this.last = now;
     this.step(now, dt);
@@ -120,10 +124,16 @@ export class ScintScene {
     if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#020305'; ctx.fillRect(0, 0, W, H);
-    const wide = W > H * 1.1, vw = wide ? W * 0.5 : W, vh = wide ? H - 150 : (H - 150) * 0.5;
+    const wide = W > H * 1.1, vw = wide ? W * 0.5 : W, vh = H - 150;
+    const foot = footer(ctx, W, H, this.S.label, `a 1 µCi source sends ~${Math.round(this.realRate)} gammas/s into the crystal · each flash: the light of one gamma, all at once (it comes out within 0.2 µs)`);
+    // tall screens: the crystal on top, then the text about the latest gamma (up to 3 lines), then the spectrum
+    const top = safeTop(W) - 6, avail = foot.top - top;
 
     // ---- side view (mm): source at z = -100, crystal z 0..76, PMT behind; shield around ----
-    const s = Math.min((vw - 60) / 420, (vh - 40) / 220), ox = 30 + (vw - 60 - 420 * s) / 2 + 160 * s, oy = 30 + vh / 2;
+    // phone sideways (short): side by side like wide screens, but both halves below the caption and above the footer
+    const sh = short(W, H);
+    const s = sh ? Math.min((vw - 60) / 420, (avail - 60) / 242) : wide ? Math.min((vw - 60) / 420, (vh - 40) / 220) : Math.min((vw - 60) / 420, (avail * 0.5 - 60) / 242);
+    const ox = 30 + (vw - 60 - 420 * s) / 2 + 160 * s, oy = wide && !sh ? 30 + vh / 2 : top + 114 * s + 14;
     const P = (z, x) => [ox + z * s, oy - x * s];
     ctx.fillStyle = '#2a2f36';
     const [l0x] = P(-160, 0), [l1x] = P(260, 0);
@@ -170,25 +180,34 @@ export class ScintScene {
     if (pmtGlow) { const [wx, wy] = P(Z_PMT + 3, 38); ctx.fillStyle = `rgba(150,200,255,${Math.min(0.6, pmtGlow / 1500)})`; ctx.fillRect(wx, wy, 4, 76 * s); }
 
     // ---- what is happening ----
-    ctx.fillStyle = '#cfd6de'; ctx.font = '600 12px system-ui, sans-serif';
-    const slow = this.speed === 1;
-    ctx.fillText(slow ? 'The latest gamma:' : `${Math.round(this.rate())} gammas per second${this.rate() > MAX_DRAWN ? ` (${MAX_DRAWN} per second drawn, all counted)` : ''}`, l0x, oy + 128 * s);
-    if (slow && this.latest) {
+    // phones: no "The latest gamma:" heading and no "(n drawn, all counted)" aside; the text pushes the spectrum down
+    const ph = phone(), slow = true;   // one gamma is always described (this.shown)
+    let yy = oy + 128 * s;
+    if (!(ph && slow)) {
+      ctx.fillStyle = '#cfd6de'; ctx.font = '600 12px system-ui, sans-serif';
+      ctx.fillText(slow ? 'One of them:' : `${Math.round(this.rate())} gammas per second${this.rate() > MAX_DRAWN && !ph ? ` (${MAX_DRAWN} per second drawn, all counted)` : ''}`, l0x, yy);
+      yy += 18;
+    }
+    if (slow && this.shown) {
       ctx.font = '12px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
-      const words = `${this.latest.desc} (${this.latest.E.toFixed(0)} keV)`.split(' '), maxW = vw - 40 - l0x;
-      let line = '', yy = oy + 128 * s + 18;
-      for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, l0x, yy); yy += 16; line = w; } else line = t; }
+      const words = `${this.shown.desc} (${this.shown.E.toFixed(0)} keV)`.split(' '), maxW = vw - 40 - l0x, lh = ph ? 19 : 16;
+      let line = '';
+      for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, l0x, yy); yy += lh; line = w; } else line = t; }
       ctx.fillText(line, l0x, yy);
     }
     ctx.font = '10px system-ui, sans-serif';
 
     // ---- spectrum ----
-    const gx = wide ? W * 0.5 + 40 : 50, gy = wide ? 50 : vh + 60, gw = (wide ? W * 0.5 : W) - 90, gh = wide ? H - 220 : (H - 150) * 0.5 - 60;
+    const gx = wide ? W * 0.5 + 40 : 50, gy = sh ? top + 30 : wide ? 100 : Math.max(oy + 128 * s + 80, yy + 44), gw = (wide ? W * 0.5 : W) - 90, gh = (sh ? Math.max(60, foot.top - gy - 34) : wide ? Math.max(120, foot.top - gy - 34) : Math.max(80, foot.top - gy - 34)) - (id ? 34 : 0);   // Identify: room for its legend   // wide: below the centred caption
     let ymax = 1; for (let i = 3; i < this.nb; i++) ymax = Math.max(ymax, this.bins[i]);
-    ctx.fillStyle = 'rgba(12,14,18,0.85)'; ctx.fillRect(gx - 40, gy - 30, gw + 60, gh + 64);
+    ctx.fillStyle = 'rgba(12,14,18,0.85)'; ctx.fillRect(gx - 40, gy - 30, gw + 60, gh + 64 + (id ? 34 : 0));
     const bw = gw / this.nb;
     ctx.fillStyle = '#7fb8ff';
-    for (let i = 0; i < this.nb; i++) { const h = Math.min(1, this.bins[i] / (ymax * 1.1)) * gh; ctx.fillRect(gx + i * bw, gy + gh - h, Math.max(1, bw - 0.5), h); }
+    if (!id) for (let i = 0; i < this.nb; i++) { const h = Math.min(1, this.bins[i] / (ymax * 1.1)) * gh; ctx.fillRect(gx + i * bw, gy + gh - h, Math.max(1, bw - 0.5), h); }
+    else for (let i = 0; i < this.nb; i++) {   // Identify: each bar split by what the gammas in it did
+      let y = gy + gh; const sc = gh / (ymax * 1.1);
+      CATS.forEach(([, , col], c) => { const h = Math.min(y - gy, this.cbins[c][i] * sc); if (h <= 0) return; ctx.fillStyle = col; ctx.fillRect(gx + i * bw, y - h, Math.max(1, bw - 0.5), h); y -= h; });
+    }
     for (const [b, t] of this.flashes) {                 // the bins that just received a gamma
       const k = 1 - (now - t) / 0.6, h = Math.min(1, this.bins[b] / (ymax * 1.1)) * gh;
       ctx.fillStyle = `rgba(255,255,255,${0.9 * k})`; ctx.fillRect(gx + b * bw - 1, gy + gh - h - 5, bw + 2, 5);
@@ -197,21 +216,27 @@ export class ScintScene {
     ctx.fillStyle = '#7d8894';
     const step = this.S.max > 1000 ? 500 : 100;
     for (let e = 0; e <= this.S.max; e += step) ctx.fillText(`${e}`, gx + e / this.S.max * gw - 8, gy + gh + 14);
-    ctx.fillText('energy deposited (keV)', gx + gw - 120, gy + gh + 28);
-    ctx.fillText('counts', gx - 34, gy - 8);
+    ctx.fillText('energy (keV)', gx + gw - 70, gy + gh + 28);
     ctx.fillStyle = '#cfd6de'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText(this.n >= CAP ? `spectrum complete (${CAP.toLocaleString()} gammas)` : `${this.n.toLocaleString()} gammas counted · each one lands here as it flashes`, gx + 40, gy - 8);
+    ctx.fillText(this.n >= CAP ? `${CAP.toLocaleString()} gammas: done` : `${this.n.toLocaleString()} gammas`, gx, gy - 8);
     ctx.font = '10px system-ui, sans-serif';
     this.S.marks.forEach(([e, name], i) => {
       const x = gx + e / this.S.max * gw;
       ctx.strokeStyle = 'rgba(255,211,77,0.35)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#ffd34d'; ctx.fillText(name, Math.min(x + 3, gx + gw - 70), gy + 12 + (i % 3) * 12);
+      ctx.fillStyle = '#ffd34d'; ctx.fillText(name, Math.min(x + 3, gx + gw - 30), gy + 12 + (i % 2) * 12);
     });
-    if (slow && this.latest && this.latest.counted) { const x = gx + this.latest.E / this.S.max * gw; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x, gy + gh + 2); ctx.lineTo(x - 5, gy + gh + 10); ctx.lineTo(x + 5, gy + gh + 10); ctx.fill(); }
+    if (id) {   // legend, under the spectrum's title (only what this source can give)
+      ctx.font = '11px system-ui, sans-serif'; let lx = gx, ly = gy + gh + 44;
+      for (const [k, name, col] of CATS) {
+        if (!name) continue;
+        const w = ctx.measureText(name).width + 26;
+        if (lx + w > gx + gw + 20) { lx = gx; ly += 16; }
+        ctx.fillStyle = col; ctx.fillRect(lx, ly - 9, 10, 10); ctx.fillStyle = '#e8eef5'; ctx.fillText(name, lx + 14, ly); lx += w;
+      }
+      ctx.font = '10px system-ui, sans-serif';
+    }
+    if (slow && this.shown && this.shown.counted) { const x = gx + this.shown.E / this.S.max * gw; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(x, gy + gh + 2); ctx.lineTo(x - 5, gy + gh + 10); ctx.lineTo(x + 5, gy + gh + 10); ctx.fill(); }
 
-    ctx.fillStyle = '#cfd6de'; ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText(this.S.label, 16, H - 92);
-    ctx.fillStyle = '#7d8894'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText(`a 1 µCi source sends ~${Math.round(this.realRate)} gammas/s into the crystal · each flash: the light of one gamma, all at once (it comes out within 0.2 µs)`, 16, H - 76);
+    foot.draw();
   }
 }

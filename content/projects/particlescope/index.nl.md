@@ -11,4 +11,4 @@ ParticleScope toont deeltjes zoals natuurkundigen ze al een eeuw zien: als drupp
 
 Elke scène is gesimuleerd met dezelfde programma's die natuurkundigen bij CERN gebruiken (Geant4 en Garfield++) en vergeleken met de oorspronkelijke metingen, van Rutherfords goudfolie-experiment, dat de atoomkern aan het licht bracht, tot de reusachtige neutrinodetector Super-Kamiokande in Japan. Twaalf experimenten, elk met een kort verhaal en een gids voor leerkrachten.
 
-Gratis, zonder reclame en zonder gegevensverzameling. Versies voor de App Store, Google Play en Steam komen eraan.
+Gratis, zonder reclame en zonder gegevensverzameling. Versies voor de App Store en Google Play komen eraan.
