@@ -1,16 +1,24 @@
 {{ define "main" }}
   {{ partial "page-head.html" . }}
   {{ .Content }}
-  {{ partial "places-map.html" . }}
-  {{- with partial "trips.html" . }}
+  {{- /* trips as a wall of album tiles, like the photo albums page: albums filed under Travel, newest first */}}
+  {{- $albums := slice }}
+  {{- with site.GetPage "/photos" }}{{ range .Pages.ByDate.Reverse }}{{ if in (.Params.sections | default slice) "travel" }}{{ $albums = $albums | append . }}{{ end }}{{ end }}{{ end }}
+  {{- with $albums }}
+  <div class="album-wall">
+    {{- range . }}{{ partial "album-card.html" . }}{{ end }}
+  </div>
+  {{- end }}
+  {{- /* travel pages without an album (content/travel/), if any */}}
+  {{- with .RegularPagesRecursive }}
   <div class="cards-grid">
-    {{- range . }}
-    <a class="project-card" href="{{ .url }}">
-      {{- with .img }}<div class="project-cover"><img class="cover" src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
+    {{- range .ByDate.Reverse }}
+    <a class="project-card" href="{{ .RelPermalink }}">
+      {{- with partial "bundle-image.html" (dict "page" . "key" "cover") }}{{ $img := .Fill "600x400 smart webp" }}<div class="project-cover"><img class="cover" src="{{ $img.RelPermalink }}" alt="" loading="lazy"></div>{{ end }}
       <div class="project-body">
-        <span class="meta">{{ time.Format "January 2006" .date }}{{ with .place }} · {{ . }}{{ end }}</span>
-        <h3>{{ .title }}</h3>
-        {{ with .summary }}<p>{{ . }}</p>{{ end }}
+        <span class="meta">{{ time.Format "January 2006" .Date }}</span>
+        <h3>{{ .Title }}</h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
       </div>
     </a>
     {{- end }}
