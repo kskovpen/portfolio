@@ -1,0 +1,8 @@
+{{- /* One page per place visited more than once (data/place_groups/*.json, written by scripts/place_maps.py),
+       in every language: /travel/places/<place>/. Laid out by travel/single.html (params.place_key). */ -}}
+{{- $.EnableAllLanguages }}
+{{- $l := $.Site.Language.Lang }}
+{{- range $.Site.Data.place_groups }}
+  {{- $.AddPage (dict "path" (printf "places/%s" .key) "kind" "page" "title" (index .names $l | default (index .names "en"))
+        "params" (dict "place_key" .key)) }}
+{{- end }}

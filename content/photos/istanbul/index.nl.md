@@ -40,6 +40,6 @@ Een dag tussen de grote bezienswaardigheden: de ondergrondse Basilica Cisterne, 
 
 Verse vis, een wandeling langs het water bij Sarayburnu en de stad die oplicht.
 
-## Laatste ochtend
+## Lokale vondsten
 
 Vers brood, heel goede koffie en de katten, die in Istanbul overal zijn.

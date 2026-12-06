@@ -4,13 +4,20 @@
   {{- /* trips as a wall of album tiles, like the photo albums page: albums filed under Travel, newest first */}}
   {{- $albums := slice }}
   {{- with site.GetPage "/photos" }}{{ range .Pages.ByDate.Reverse }}{{ if in (.Params.sections | default slice) "travel" }}{{ $albums = $albums | append . }}{{ end }}{{ end }}{{ end }}
+  {{- /* a place visited more than once shows as one stacked tile leading to its place page */}}
+  {{- $placeOf := dict }}{{ range site.Data.place_groups }}{{ $k := .key }}{{ range .albums }}{{ $placeOf = merge $placeOf (dict . $k) }}{{ end }}{{ end }}
   {{- with $albums }}
   <div class="album-wall">
-    {{- range . }}{{ partial "album-card.html" . }}{{ end }}
+    {{- $shown := dict }}
+    {{- range . }}{{ $slug := path.Base .File.Dir }}
+      {{- with index $placeOf $slug }}{{ if not (index $shown .) }}{{ $shown = merge $shown (dict . true) }}
+        {{- with site.GetPage (printf "/travel/places/%s" .) }}{{ partial "place-card.html" . }}{{ end }}
+      {{- end }}{{ else }}{{ partial "album-card.html" . }}{{ end }}
+    {{- end }}
   </div>
   {{- end }}
   {{- /* travel pages without an album (content/travel/), if any */}}
-  {{- with .RegularPagesRecursive }}
+  {{- with where .RegularPagesRecursive "Params.place_key" "==" nil }}
   <div class="cards-grid">
     {{- range .ByDate.Reverse }}
     <a class="project-card" href="{{ .RelPermalink }}">

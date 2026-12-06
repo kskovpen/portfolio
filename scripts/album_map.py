@@ -70,6 +70,8 @@ def main():
             p["mx"], p["my"] = round((x - left) / W * 100, 1), round((y - top) / H * 100, 1)
     (bundle / "photos.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
     print(f"album_map: {slug}: map at zoom {z}, {len(pts)} of {len(items)} photos placed")
+    import place_maps                     # places visited more than once: combined maps
+    place_maps.main()
 
 
 if __name__ == "__main__":

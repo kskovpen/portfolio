@@ -40,6 +40,6 @@ Une journée parmi les grands monuments : la citerne Basilique, Sainte-Sophie et
 
 Du poisson frais, une promenade le long de l'eau à Sarayburnu et la ville qui s'illumine.
 
-## Dernier matin
+## Trouvailles locales
 
 Du pain frais, un très bon café et les chats, qui sont partout à Istanbul.

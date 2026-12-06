@@ -178,6 +178,7 @@ browse_all = "Voir les {{ . }} photos"
 album_map = "Carte des lieux où les photos ont été prises"
 album_map_note = "Où les photos ont été prises"
 highlights = "Temps forts"
+trips_n = "{{ . }} voyages"
 
 [runs]
 one = "{{ .Count }} sortie"

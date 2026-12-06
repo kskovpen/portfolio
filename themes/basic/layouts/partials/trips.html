@@ -3,7 +3,7 @@
        Each trip is a dict: title, date, url, img (cover, may be ""), place, summary, lat, lon (0 when unknown). */ -}}
 {{- $out := slice }}
 {{- with site.GetPage "/travel" }}
-  {{- range .RegularPagesRecursive }}
+  {{- range where .RegularPagesRecursive "Params.place_key" "==" nil }}
     {{- $img := "" }}{{ with partial "bundle-image.html" (dict "page" . "key" "cover") }}{{ $img = (.Fill "600x400 smart webp").RelPermalink }}{{ end }}
     {{- $pl := .Params.places | default slice }}{{ $first := index $pl 0 | default dict }}
     {{- $names := slice }}{{ range first 3 $pl }}{{ $names = $names | append .name }}{{ end }}

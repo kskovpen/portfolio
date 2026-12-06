@@ -40,6 +40,6 @@ A day among the great sights: the underground Basilica Cistern, Hagia Sophia and
 
 Fresh fish, a walk along the water at Sarayburnu, and the city lighting up.
 
-## Last morning
+## Local findings
 
 Fresh bread, very good coffee, and the cats that are everywhere in Istanbul.

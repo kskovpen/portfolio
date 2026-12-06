@@ -178,6 +178,7 @@ browse_all = "Bekijk alle {{ . }} foto's"
 album_map = "Kaart van waar de foto's zijn genomen"
 album_map_note = "Waar de foto's zijn genomen"
 highlights = "Hoogtepunten"
+trips_n = "{{ . }} reizen"
 
 [runs]
 one = "{{ .Count }} loop"

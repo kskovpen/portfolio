@@ -1,0 +1,4 @@
+{{- /* The trip albums of a place page, newest first. In: the place page. */ -}}
+{{- $out := slice }}
+{{- with index site.Data.place_groups .Params.place_key }}{{ range .albums }}{{ with site.GetPage (printf "/photos/%s" .) }}{{ $out = $out | append . }}{{ end }}{{ end }}{{ end }}
+{{- return $out }}

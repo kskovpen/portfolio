@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- if .Params.place_key }}{{ partial "place-page.html" . }}{{ else }}
 <article class="project-page">
   {{ partial "page-head.html" . }}
   <p class="meta">{{ time.Format "January 2006" .Date }}{{ with .Params.places }} · {{ range $i, $p := . }}{{ if $i }}, {{ end }}{{ $p.name }}{{ end }}{{ end }}</p>
@@ -7,4 +8,5 @@
   {{ with .Resources.GetMatch "map.jpg" }}{{ partial "travel-map.html" (dict "src" .RelPermalink "alt" (printf "Map of %s" $.Title)) }}{{ end }}
   {{ partial "gallery.html" . }}
 </article>
+{{- end }}
 {{ end }}

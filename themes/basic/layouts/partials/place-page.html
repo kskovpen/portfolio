@@ -1,0 +1,35 @@
+{{- /* A place visited more than once: combined map (dots coloured by trip) and the list of visits. */ -}}
+{{- $p := . }}{{ $as := partial "place-albums.html" $p }}{{ $d := index site.Data.place_groups $p.Params.place_key }}{{ $l := site.Language.Lang }}
+{{ partial "page-head.html" $p }}
+<p class="meta album-meta">{{ T "trips_n" (len $as) }}{{ with $as }} · {{ (index (last 1 .) 0).Date.Format "2006" }}–{{ (index . 0).Date.Format "2006" }}{{ end }}</p>
+<div class="album-story place-story">
+  {{- $col := dict }}{{ range $k, $a := $as }}{{ $col = merge $col (dict (path.Base $a.File.Dir) $k) }}{{ end }}
+  {{- with resources.Get (printf "maps/places/%s.jpg" $p.Params.place_key) }}{{ $m := .Resize "1600x webp q76" }}
+  <figure class="album-map place-map">
+    <div class="album-map-frame">
+      <img src="{{ $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ T "album_map" }}" loading="lazy">
+      {{- range $pt := $d.points }}{{ with site.GetPage (printf "/photos/%s" $pt.album) }}
+      <a class="map-dot trip-{{ index $col $pt.album }}" href="{{ .RelPermalink }}" style="left: {{ $pt.mx }}%; top: {{ $pt.my }}%" aria-label="{{ .Title }}, {{ time.Format "January 2006" .Date }}"><span></span></a>
+      {{- end }}{{ end }}
+    </div>
+    <figcaption>{{ T "album_map_note" }} · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></figcaption>
+  </figure>
+  {{- end }}
+  <ol class="place-trips">
+    {{- range $k, $a := $as }}{{ $ph := partial "album-photos.html" $a }}
+    {{- $cover := index (where $ph "name" ($a.Params.cover | default "")) 0 | default (index $ph 0) }}
+    <li class="trip-{{ $k }}">
+      <a href="{{ $a.RelPermalink }}">
+        {{- with $cover }}{{ $s := partial "photo-src.html" (dict "kind" "albums" "slug" (path.Base $a.File.Dir) "name" .name) }}<img src="{{ $s.small }}" alt="" loading="lazy">{{ end }}
+        <span class="place-trip-text">
+          <span class="meta"><i class="trip-swatch"></i>{{ time.Format "January 2006" $a.Date }} · {{ T "photos_n" (len $ph) }}</span>
+          <b>{{ $a.Title }}</b>
+          {{- $txt := plainify (index (split (string $a.Content) "<h2") 0) | htmlUnescape | strings.TrimSpace }}
+          {{- with findRE `^[\s\S]*?[.!?](?:\s|$)` $txt 1 }}<span class="place-trip-sum">{{ strings.TrimSpace (index . 0) }}</span>{{ end }}
+          {{- with $a.Params.highlights }}<span class="place-trip-hl">{{ range . }}{{ with index site.Data.trip_icons .icon }}<svg viewBox="0 0 120 80" aria-hidden="true">{{ range .d }}<path d="{{ . }}"/>{{ end }}</svg>{{ end }}{{ end }}</span>{{ end }}
+        </span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</div>

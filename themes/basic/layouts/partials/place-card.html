@@ -1,0 +1,14 @@
+{{- /* A place visited more than once, as a stacked tile: covers of its trips, name, number of trips, years. */ -}}
+{{- $p := . }}{{ $as := partial "place-albums.html" $p }}
+{{- $years := slice }}{{ range $as }}{{ $years = $years | append (.Date.Format "2006") }}{{ end }}{{ $years = $years | uniq | sort }}
+<a class="album-card place-card" href="{{ $p.RelPermalink }}">
+  {{- range $k, $a := first 3 $as }}{{ $ph := partial "album-photos.html" $a }}
+  {{- with index (where $ph "name" ($a.Params.cover | default "")) 0 | default (index $ph 0) }}
+  {{- $s := partial "photo-src.html" (dict "kind" "albums" "slug" (path.Base $a.File.Dir) "name" .name) }}
+  <img class="pc-{{ $k }}" src="{{ $s.small }}" alt="" loading="lazy" decoding="async">
+  {{- end }}{{ end }}
+  <span class="album-card-text">
+    <b>{{ $p.Title }}</b>
+    <small>{{ T "trips_n" (len $as) }} · {{ index $years 0 }}{{ if gt (len $years) 1 }}–{{ index (last 1 $years) 0 }}{{ end }}</small>
+  </span>
+</a>

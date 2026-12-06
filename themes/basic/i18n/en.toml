@@ -178,6 +178,7 @@ browse_all = "Browse all {{ . }} photos"
 album_map = "Map of where the photos were taken"
 album_map_note = "Where the photos were taken"
 highlights = "Highlights"
+trips_n = "{{ . }} trips"
 
 [runs]
 one = "{{ .Count }} run"
