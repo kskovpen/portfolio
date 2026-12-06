@@ -10,8 +10,6 @@
 - {date: 2017-02-28, artist: "Alpines", with: "Tusks", venue: "Le Botanique", city: "Brussels", country: "Belgium"}
 - {date: 2017-02-11, artist: "Tegan and Sara", with: "Ria Mae", venue: "Élysée Montmartre", city: "Paris", country: "France"}
 - {date: 2017-02-02, artist: "Green Day", with: "The Interrupters", venue: "Forest National", city: "Brussels", country: "Belgium"}
-- {date: 2016-11-13, artist: "Panic! At the Disco", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
-- {date: 2016-11-05, artist: "Jamie T", venue: "Le Botanique", city: "Brussels", country: "Belgium"}
 - {date: 2016-10-18, artist: "White Lies", with: "Ramona Flowers", venue: "Ancienne Belgique", city: "Brussels", country: "Belgium"}
 - {date: 2016-04-11, artist: "Noel Gallagher's High Flying Birds", venue: "X-TRA", city: "Zürich", country: "Switzerland"}
 - {date: 2015-12-16, artist: "Husbands", with: "Debout sur le Zinc, We Are Match", venue: "La Laiterie", city: "Strasbourg", country: "France"}
