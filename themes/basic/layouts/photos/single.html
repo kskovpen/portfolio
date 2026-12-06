@@ -8,10 +8,17 @@
     {{- end }}
   </p>
   {{- /* each photo once, with its address and caption in this language */}}
+  {{- /* travel albums also say when and with what each photo was taken: "7 November 2026 · iPhone 18 Pro · 24 mm · f/1.5 · 1/50 s · ISO 500" */}}
+  {{- $travel := in (.Params.sections | default slice) "travel" }}
   {{- $all := slice }}
   {{- range $i, $p := $ph }}
     {{- $cap := $p.caption | default "" }}{{ with $p.captions }}{{ with index . $l }}{{ $cap = . }}{{ end }}{{ end }}
-    {{- $all = $all | append (dict "i" $i "p" $p "s" (partial "photo-src.html" (dict "kind" "albums" "slug" $slug "name" $p.name)) "cap" $cap "ch" (int ($p.chapter | default 0))) }}
+    {{- $info := slice }}
+    {{- if $travel }}
+      {{- with $p.taken }}{{ $info = $info | append (time.Format "2 January 2006" (time.AsTime .)) }}{{ end }}
+      {{- with $p.camera }}{{ $info = $info | append . }}{{ end }}{{ with $p.settings }}{{ $info = $info | append . }}{{ end }}
+    {{- end }}
+    {{- $all = $all | append (dict "i" $i "p" $p "s" (partial "photo-src.html" (dict "kind" "albums" "slug" $slug "name" $p.name)) "cap" $cap "info" (delimit $info " · ") "ch" (int ($p.chapter | default 0))) }}
   {{- end }}
   {{- $parts := split (string .Content) "<h2" }}
   <div class="album-story" data-album-set>

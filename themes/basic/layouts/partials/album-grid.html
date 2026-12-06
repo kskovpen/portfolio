@@ -1,7 +1,7 @@
 {{- /* A justified grid of album photos; in: list of (dict "i" "p" "s" "cap") from photos/single.html. */ -}}
 <div class="album-grid" data-album>
   {{- range . }}{{ $r := div (float .p.w) .p.h }}
-  <a href="{{ .s.big }}" data-caption="{{ .cap }}" data-i="{{ .i }}" style="--r: {{ $r }}">
+  <a href="{{ .s.big }}" data-caption="{{ .cap }}"{{ with .info }} data-info="{{ . }}"{{ end }} data-i="{{ .i }}" style="--r: {{ $r }}">
     <img src="{{ .s.small }}" width="{{ .p.w }}" height="{{ .p.h }}" alt="{{ .cap }}" loading="{{ cond (lt .i 8) "eager" "lazy" }}" decoding="async">
   </a>
   {{- end }}

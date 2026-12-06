@@ -916,6 +916,7 @@ footer {
 .lightbox figure { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0 24px; min-width: 0; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
 .lightbox figcaption { color: #ddd; margin-top: 12px; font-size: 15px; text-align: center; max-width: 70ch; min-height: 1.4em; }
+.lightbox .lb-info { display: block; margin-top: 4px; font-size: 12.5px; color: #9a9a9a; letter-spacing: 0.01em; }
 .lightbox button { background: none; border: 0; color: #fff; font-size: 44px; line-height: 1; cursor: pointer; opacity: 0.75; height: 100%; }
 .lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
 .lb-close { position: absolute; top: 10px; right: 16px; height: auto !important; font-size: 36px !important; z-index: 1; }
