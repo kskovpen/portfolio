@@ -174,6 +174,9 @@ gig_with = "met {{ . }}"
 festival = "Festival"
 concerts_credit = "Lijst bijgehouden op"
 artist_photos = "Foto's: artiesten via"
+browse_all = "Bekijk alle {{ . }} foto's"
+album_map = "Kaart van waar de foto's zijn genomen"
+album_map_note = "Waar de foto's zijn genomen"
 
 [runs]
 one = "{{ .Count }} loop"

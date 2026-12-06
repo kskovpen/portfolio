@@ -1,20 +1,63 @@
 {{ define "main" }}
   {{ partial "page-head.html" . }}
-  {{- $ph := partial "album-photos.html" . }}{{ $slug := path.Base .File.Dir }}
+  {{- $ph := partial "album-photos.html" . }}{{ $slug := path.Base .File.Dir }}{{ $l := site.Language.Lang }}
   <p class="meta album-meta">
     {{ time.Format ":date_long" .Date }}{{ with .Params.place }} · {{ . }}{{ end }} · {{ T "photos_n" (len $ph) }}
     {{- with .Params.sections }}{{ $secs := . }} ·
       {{- range site.Menus.main }}{{ if in $secs .Identifier }} <a class="tag" href="{{ .URL }}">{{ .Name }}</a>{{ end }}{{ end }}
     {{- end }}
   </p>
-  {{ .Content }}
-  <div class="album-grid" data-album>
-    {{- range $i, $p := $ph }}{{ $s := partial "photo-src.html" (dict "kind" "albums" "slug" $slug "name" $p.name) }}
-    {{- $r := div (float $p.w) $p.h }}
-    <a href="{{ $s.big }}" data-caption="{{ $p.caption }}" style="--r: {{ $r }}">
-      <img src="{{ $s.small }}" width="{{ $p.w }}" height="{{ $p.h }}" alt="{{ $p.caption }}" loading="{{ cond (lt $i 8) "eager" "lazy" }}" decoding="async">
-    </a>
+  {{- /* each photo once, with its address and caption in this language */}}
+  {{- $all := slice }}
+  {{- range $i, $p := $ph }}
+    {{- $cap := $p.caption | default "" }}{{ with $p.captions }}{{ with index . $l }}{{ $cap = . }}{{ end }}{{ end }}
+    {{- $all = $all | append (dict "i" $i "p" $p "s" (partial "photo-src.html" (dict "kind" "albums" "slug" $slug "name" $p.name)) "cap" $cap "ch" (int ($p.chapter | default 0))) }}
+  {{- end }}
+  {{- $parts := split (string .Content) "<h2" }}
+  <div class="album-story" data-album-set>
+    {{ index $parts 0 | safeHTML }}
+
+    {{- $map := .Resources.Get "map.jpg" }}
+    {{- $placed := where $all "p.mx" "!=" nil }}
+    {{- if or $map (gt (len $all) 1) }}
+    <div class="album-tools">
+      {{- if and $map $placed }}{{ $m := $map.Resize "1600x webp q76" }}
+      <figure class="album-map">
+        <div class="album-map-frame">
+          <img src="{{ $m.RelPermalink }}" width="{{ $m.Width }}" height="{{ $m.Height }}" alt="{{ T "album_map" }}" loading="lazy">
+          {{- $seen := dict }}
+          {{- range $placed }}{{ $k := printf "%v-%v-%d" .p.mx .p.my .ch }}{{ if not (index $seen $k) }}{{ $seen = merge $seen (dict $k true) }}
+          {{- $n := len (where (where $placed "p.mx" .p.mx) "p.my" .p.my) }}
+          <button type="button" class="map-dot" data-open-photo="{{ .i }}" style="left: {{ .p.mx }}%; top: {{ .p.my }}%" aria-label="{{ .cap }}">
+            <span>{{ with .ch }}{{ . }}{{ end }}</span>
+            <span class="map-tip"><img src="{{ .s.small }}" alt="" loading="lazy">{{ with .cap }}<em>{{ . }}</em>{{ end }}{{ if gt $n 1 }}<small>{{ T "photos_n" $n }}</small>{{ end }}</span>
+          </button>
+          {{- end }}{{ end }}
+        </div>
+        <figcaption>{{ T "album_map_note" }} · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></figcaption>
+      </figure>
+      {{- end }}
+      <div class="album-side">
+        {{- if gt (len $parts) 1 }}
+        <ol class="album-chapters">
+          {{- range $c, $part := after 1 $parts }}{{ with findRESubmatch `^[^>]*id="([^"]+)"[^>]*>([\s\S]*?)</h2>` $part 1 }}
+          <li><a href="#{{ index (index . 0) 1 }}"><span class="ch-num">{{ add $c 1 }}</span>{{ index (index . 0) 2 | plainify }}</a></li>
+          {{- end }}{{ end }}
+        </ol>
+        {{- end }}
+      <button type="button" class="album-browse" data-open-photo="0">{{ T "browse_all" (len $all) }} <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
     {{- end }}
+
+    {{- range $c, $part := after 1 $parts }}{{ $ch := add $c 1 }}
+    <section class="album-chapter">
+      {{ printf "<h2%s" $part | replaceRE `(<h2[^>]*>)` (printf "${1}<span class=\"ch-num\">%d</span>" $ch) | safeHTML }}
+      {{ partial "album-grid.html" (where $all "ch" $ch) }}
+    </section>
+    {{- end }}
+    {{- $rest := $all }}{{ if gt (len $parts) 1 }}{{ $rest = where $all "ch" "not in" (seq (sub (len $parts) 1)) }}{{ end }}
+    {{- with $rest }}{{ partial "album-grid.html" . }}{{ end }}
   </div>
   {{- with .Parent }}<p class="album-back"><a href="{{ .RelPermalink }}">← {{ .Title }}</a></p>{{ end }}
 {{ end }}

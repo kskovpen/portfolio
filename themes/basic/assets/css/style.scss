@@ -1331,3 +1331,38 @@ h2[id] { scroll-margin-top: 80px; }
 .gig-place { font-size: 12px; color: var(--ink-2); line-height: 1.3; margin-top: auto; padding-top: 4px; }
 .gig-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--hue); }
 .gig-fest { border-top-style: dashed; }
+
+/* Story albums: chapters, a map of where the photos were taken, "browse all" */
+.album-story { --pin: var(--h-travel); }
+.album-tools { margin: 28px 0 8px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.album-tools > .album-browse:only-child { justify-self: start; }
+.album-chapters { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.album-chapters li { border-bottom: 1px solid var(--line); }
+.album-chapters a { display: flex; align-items: center; gap: 12px; padding: 11px 0; color: var(--ink); font-weight: 600; text-decoration: none; }
+.album-chapters a:hover { color: var(--pin); }
+.album-side .album-browse { margin-top: 20px; }
+@media (max-width: 760px) { .album-tools { grid-template-columns: 1fr; gap: 20px; } }
+.album-map { margin: 0; }
+.album-map-frame { position: relative; }
+.album-map-frame > img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+:root[data-theme="dark"] .album-map-frame > img { filter: invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .album-map-frame > img { filter: invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9); } }
+.album-map figcaption { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
+.map-dot { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; line-height: 1; border: 2px solid #fff; border-radius: 50%;
+  background: var(--pin); color: #fff; font: 700 11px/1 var(--font, inherit); cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.map-dot:hover, .map-dot:focus-visible { z-index: 3; transform: translate(-50%, -50%) scale(1.15); }
+.map-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 168px; padding: 6px; border-radius: 8px;
+  background: var(--bg); color: var(--ink); box-shadow: 0 6px 22px rgba(0, 0, 0, .3); text-align: left; font-weight: 400; pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity .2s; }
+.map-tip img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; }
+.map-tip em { display: block; margin-top: 5px; font-style: normal; font-size: 12px; line-height: 1.3; }
+.map-tip small { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+.map-dot:hover .map-tip, .map-dot:focus-visible .map-tip { opacity: 1; visibility: visible; }
+.album-browse { margin-top: 14px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink);
+  font: inherit; font-weight: 600; cursor: pointer; }
+.album-browse:hover { border-color: var(--pin); color: var(--pin); }
+.album-chapter { margin-top: 44px; scroll-margin-top: 80px; }
+.album-chapter h2 { scroll-margin-top: 80px; }
+.album-chapter h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.ch-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--pin); color: #fff; font-size: 13px; font-weight: 700; flex: none; }
+.album-chapter .album-grid { margin-top: 14px; }
