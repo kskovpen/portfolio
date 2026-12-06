@@ -73,5 +73,6 @@
     {{- $rest := $all }}{{ if gt (len $parts) 1 }}{{ $rest = where $all "ch" "not in" (seq (sub (len $parts) 1)) }}{{ end }}
     {{- with $rest }}{{ partial "album-grid.html" . }}{{ end }}
   </div>
-  {{- with .Parent }}<p class="album-back"><a href="{{ .RelPermalink }}">← {{ .Title }}</a></p>{{ end }}
+  {{- $up := .Parent }}{{ if in (.Params.sections | default slice) "travel" }}{{ with site.GetPage "/travel" }}{{ $up = . }}{{ end }}{{ end }}
+  {{- with $up }}<p class="album-back"><a href="{{ .RelPermalink }}">← {{ .Title }}</a></p>{{ end }}
 {{ end }}

@@ -2,9 +2,14 @@
   <div class="nav-links">
   {{- $current := . }}
   {{- range site.Menus.main }}
-    {{- if and .Params.needsPages (or (not .Page) (not .Page.RegularPagesRecursive)) }}{{ continue }}{{ end }}
+    {{- if .Params.hidden }}{{ continue }}{{ end }}
+    {{- /* Travel shows once there is a trip: a travel page or a photo album filed under Travel */}}
+    {{- if eq .Identifier "travel" }}{{ if not (partial "trips.html" .) }}{{ continue }}{{ end }}
+    {{- else if and .Params.needsPages (or (not .Page) (not .Page.RegularPagesRecursive)) }}{{ continue }}{{ end }}
     {{- $active := false }}
     {{- with .Page }}{{ $active = or (eq . $current) ($current.IsDescendant .) }}{{ end }}
+    {{- /* a trip album counts as part of Travel */}}
+    {{- if and (eq .Identifier "travel") (eq $current.Section "photos") (in ($current.Params.sections | default slice) "travel") }}{{ $active = true }}{{ end }}
     <a href="{{ .URL }}" class="nav{{ if $active }} active{{ end }}" data-s="{{ .Identifier }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
   {{- end }}
   </div>

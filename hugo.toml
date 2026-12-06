@@ -114,6 +114,7 @@ capitalizeListTitles = false
 
     [languages.en.menus.main.params]
       needsPages = true
+      hidden = true          # albums are reached from Travel; /photos/ still works
 
   [[languages.en.menus.main]]
     identifier = 'blog'
@@ -188,6 +189,7 @@ capitalizeListTitles = false
 
     [languages.fr.menus.main.params]
       needsPages = true
+      hidden = true          # albums are reached from Travel; /photos/ still works
 
   [[languages.fr.menus.main]]
     identifier = 'blog'
@@ -262,6 +264,7 @@ capitalizeListTitles = false
 
     [languages.nl.menus.main.params]
       needsPages = true
+      hidden = true          # albums are reached from Travel; /photos/ still works
 
   [[languages.nl.menus.main]]
     identifier = 'blog'
@@ -336,6 +339,7 @@ capitalizeListTitles = false
 
     [languages.ru.menus.main.params]
       needsPages = true
+      hidden = true          # albums are reached from Travel; /photos/ still works
 
   [[languages.ru.menus.main]]
     identifier = 'blog'
