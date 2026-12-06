@@ -1,7 +1,7 @@
 +++
 title = "Istanbul"
 date = 2026-11-06T12:00:00+01:00
-draft = true
+draft = false
 place = "Istanbul, Turquie"
 sections = ["travel"]
 cover = "img-2247.jpg"

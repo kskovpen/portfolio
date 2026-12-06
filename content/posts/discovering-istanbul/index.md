@@ -1,7 +1,7 @@
 +++
 title = "Discovering Istanbul"
 date = 2026-12-06T08:00:00+01:00
-draft = true
+draft = false
 tags = ["travel", "Istanbul", "Turkey"]
 sections = ["travel"]
 cover = "bosphorus-sunset.jpg"
