@@ -8,6 +8,14 @@ cover = "img-2247.jpg"
 lat = 41.006
 lon = 28.976
 geo_place = "Istanbul, Turkey"
+highlights = [
+  { icon = "tower", title = "Tour de Galata", chapter = 1 },
+  { icon = "books", title = "Istanbul Modern", chapter = 2 },
+  { icon = "boat", title = "Coucher de soleil sur le Bosphore", chapter = 3 },
+  { icon = "columns", title = "Citerne Basilique", chapter = 4 },
+  { icon = "dome", title = "Sainte-Sophie", chapter = 4 },
+  { icon = "coffee-cat", title = "Café avec les chats", chapter = 6 },
+]
 +++
 
 Quatre jours à Istanbul en novembre : nous logions à Galata, sommes descendus vers la mer, avons regardé le soleil se coucher depuis un bateau sur le Bosphore et passé une journée dans la vieille ville.

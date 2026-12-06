@@ -17,6 +17,20 @@
   <div class="album-story" data-album-set>
     {{ index $parts 0 | safeHTML }}
 
+    {{- /* highlights band: line drawings (data/trip_icons.yaml), each leading to its chapter */}}
+    {{- with .Params.highlights }}{{ $ids := slice }}
+    {{- range after 1 $parts }}{{ $id := "" }}{{ with findRESubmatch `^[^>]*id="([^"]+)"` . 1 }}{{ $id = index (index . 0) 1 }}{{ end }}{{ $ids = $ids | append $id }}{{ end }}
+    <nav class="trip-highlights" aria-label="{{ T "highlights" }}" style="--n: {{ len . }}">
+      {{- range $k, $h := . }}{{ with index site.Data.trip_icons $h.icon }}
+      {{- $href := "" }}{{ with $h.chapter }}{{ if le . (len $ids) }}{{ $href = printf "#%s" (index $ids (sub . 1)) }}{{ end }}{{ end }}
+      <a class="trip-hl"{{ with $href }} href="{{ . }}"{{ end }} style="--i: {{ $k }}">
+        <svg viewBox="0 0 120 80" aria-hidden="true">{{ range .d }}<path pathLength="1" d="{{ . }}"/>{{ end }}</svg>
+        <span>{{ $h.title }}</span>
+      </a>
+      {{- end }}{{ end }}
+    </nav>
+    {{- end }}
+
     {{- $map := .Resources.Get "map.jpg" }}
     {{- $placed := where $all "p.mx" "!=" nil }}
     {{- if or $map (gt (len $all) 1) }}

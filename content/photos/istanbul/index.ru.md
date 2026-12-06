@@ -8,6 +8,14 @@ cover = "img-2247.jpg"
 lat = 41.006
 lon = 28.976
 geo_place = "Istanbul, Turkey"
+highlights = [
+  { icon = "tower", title = "Галатская башня", chapter = 1 },
+  { icon = "books", title = "Istanbul Modern", chapter = 2 },
+  { icon = "boat", title = "Закат на Босфоре", chapter = 3 },
+  { icon = "columns", title = "Цистерна Базилика", chapter = 4 },
+  { icon = "dome", title = "Святая София", chapter = 4 },
+  { icon = "coffee-cat", title = "Кофе с котами", chapter = 6 },
+]
 +++
 
 Четыре дня в Стамбуле в ноябре: мы жили в Галате, спускались к морю, смотрели на закат с лодки на Босфоре и провели день в старом городе.

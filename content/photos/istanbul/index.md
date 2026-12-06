@@ -8,6 +8,14 @@ cover = "img-2247.jpg"
 lat = 41.006
 lon = 28.976
 geo_place = "Istanbul, Turkey"
+highlights = [
+  { icon = "tower", title = "Galata Tower", chapter = 1 },
+  { icon = "books", title = "Istanbul Modern", chapter = 2 },
+  { icon = "boat", title = "Sunset on the Bosphorus", chapter = 3 },
+  { icon = "columns", title = "Basilica Cistern", chapter = 4 },
+  { icon = "dome", title = "Hagia Sophia", chapter = 4 },
+  { icon = "coffee-cat", title = "Coffee with cats", chapter = 6 },
+]
 +++
 
 Four days in Istanbul in November: we stayed in Galata, walked down to the sea, watched the sun set from a boat on the Bosphorus and spent a day in the old city.
