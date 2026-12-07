@@ -61,9 +61,13 @@ def main():
             info.setdefault(t["artist"]["id"], t["artist"])
         top_artists = [artist(info[i]) for i, _ in score.most_common(20)]
         top_albums_raw = get(f"/user/{user}/charts/albums?limit=20")["data"]
-        # Most played albums: Deezer's own album chart (listens over the whole album, most first),
-        # without singles, so one song played on repeat doesn't count as an album
-        played_albums = [album(a) for a in top_albums_raw if a.get("record_type") != "single"]
+        # Most played albums: Deezer's own album chart (listens over the whole album, most first), keeping
+        # only albums really listened to as albums. Left out: singles, and albums with exactly one song in my
+        # 100 most played tracks (that one song on repeat is what put them in the chart). Albums with none
+        # there stay: their plays are spread over many songs.
+        per_album = Counter(t["album"]["id"] for t in chart)
+        played_albums = [album(a) for a in top_albums_raw
+                         if a.get("record_type") != "single" and per_album[a["id"]] != 1]
         fav_albums_raw = sorted(get(f"/user/{user}/albums?limit=200")["data"],
                                 key=lambda a: a.get("time_add", 0), reverse=True)
         fav_artists = get(f"/user/{user}/artists?limit=1")
