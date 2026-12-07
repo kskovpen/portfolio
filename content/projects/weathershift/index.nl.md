@@ -3,7 +3,7 @@ title = 'WeatherShift'
 category = 'apps'
 year = 2026
 summary = 'Een kleine app die laat zien hoeveel het weer van dag tot dag verandert.'
-links = [{ name = 'Privacy', url = '/privacy/weathershift/' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
+links = [{ name = 'Privacy', url = '/privacy/weathershift/' }, { name = 'Microsoft Store', url = 'https://apps.microsoft.com/detail/9NS69BN2BPBS' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
 weight = 4
 gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screenshot-4.jpg']
 +++
@@ -20,5 +20,5 @@ Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Ee
 
 - **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) voor Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) voor Fedora/openSUSE (64-bit)
 - **iPhone, iPad en Mac**: App Store, binnenkort
-- **Windows**: Microsoft Store, binnenkort
+- **Windows**: [Microsoft Store](https://apps.microsoft.com/detail/9NS69BN2BPBS) (Windows 10/11)
 - **Android**: Google Play, binnenkort

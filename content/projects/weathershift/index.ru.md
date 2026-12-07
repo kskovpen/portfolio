@@ -3,7 +3,7 @@ title = 'WeatherShift'
 category = 'apps'
 year = 2026
 summary = 'Небольшое приложение, которое показывает, как сильно меняется погода изо дня в день.'
-links = [{ name = 'Конфиденциальность', url = '/privacy/weathershift/' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
+links = [{ name = 'Конфиденциальность', url = '/privacy/weathershift/' }, { name = 'Microsoft Store', url = 'https://apps.microsoft.com/detail/9NS69BN2BPBS' }, { name = 'Linux .deb', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb' }, { name = 'Linux .rpm', url = 'https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm' }]
 weight = 4
 gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screenshot-4.jpg']
 +++
@@ -20,5 +20,5 @@ gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screensh
 
 - **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) для Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) для Fedora/openSUSE (64-бит)
 - **iPhone, iPad и Mac**: App Store, скоро
-- **Windows**: Microsoft Store, скоро
+- **Windows**: [Microsoft Store](https://apps.microsoft.com/detail/9NS69BN2BPBS) (Windows 10/11)
 - **Android**: Google Play, скоро
