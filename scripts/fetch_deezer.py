@@ -60,16 +60,10 @@ def main():
             score[t["artist"]["id"]] += len(chart) - i
             info.setdefault(t["artist"]["id"], t["artist"])
         top_artists = [artist(info[i]) for i, _ in score.most_common(20)]
-        # Most played albums: ordered by their best-placed track in the most played list, so the
-        # album of my #1 track comes first (a single counts as fully as a long album)
-        ainfo = {}
-        for t in chart:
-            ainfo.setdefault(t["album"]["id"], (t["album"], t["artist"]["name"]))
-        played_albums = [{"id": i, "title": ainfo[i][0]["title"], "artist": ainfo[i][1],
-                          "link": f"https://www.deezer.com/album/{i}",
-                          "cover": ainfo[i][0].get("cover_big") or ainfo[i][0].get("cover_medium") or ""}
-                         for i in list(ainfo)[:20]]
         top_albums_raw = get(f"/user/{user}/charts/albums?limit=20")["data"]
+        # Most played albums: Deezer's own album chart (listens over the whole album, most first),
+        # without singles, so one song played on repeat doesn't count as an album
+        played_albums = [album(a) for a in top_albums_raw if a.get("record_type") != "single"]
         fav_albums_raw = sorted(get(f"/user/{user}/albums?limit=200")["data"],
                                 key=lambda a: a.get("time_add", 0), reverse=True)
         fav_artists = get(f"/user/{user}/artists?limit=1")
