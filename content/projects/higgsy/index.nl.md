@@ -11,6 +11,4 @@ Higgsy werd oorspronkelijk gemaakt voor de tiende verjaardag van de ontdekking v
 
 Je leidt een experiment bij een deeltjesversneller. Zet de detector stukje bij beetje aan, leer de deeltjes kennen als personages (het snelle elektron, het foton van licht, het zwaargewicht muon, de vurige jet en het spookachtige neutrino) en herken ze aan de sporen die ze achterlaten. Weeg daarna de brokstukken van elke botsing en zie een bult groeien op je grafiek: zo werd het higgsboson gevonden. Zoek dan naar wat nog niemand heeft gevonden: donkere materie, superpartners, extra dimensies en leptoquarks.
 
-Korte levels, tikken en vegen, geen formules. Gratis, zonder advertenties en zonder gegevensverzameling. In het Engels, Frans, Nederlands, Duits, Spaans, Italiaans, Portugees en Russisch.
-
-De Android-versie wordt getest op Google Play. Wil je meedoen? [Word lid van de testersgroep](https://groups.google.com/g/higgsy-testers).
+Korte levels, tikken en vegen, geen formules. Gratis, zonder advertenties en zonder gegevensverzameling.
