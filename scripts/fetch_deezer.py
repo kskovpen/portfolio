@@ -61,13 +61,20 @@ def main():
             info.setdefault(t["artist"]["id"], t["artist"])
         top_artists = [artist(info[i]) for i, _ in score.most_common(20)]
         top_albums_raw = get(f"/user/{user}/charts/albums?limit=20")["data"]
-        # Most played albums: Deezer's own album chart (listens over the whole album, most first), keeping
-        # only albums really listened to as albums. Left out: singles, and albums with exactly one song in my
-        # 100 most played tracks (that one song on repeat is what put them in the chart). Albums with none
-        # there stay: their plays are spread over many songs.
-        per_album = Counter(t["album"]["id"] for t in chart)
-        played_albums = [album(a) for a in top_albums_raw
-                         if a.get("record_type") != "single" and per_album[a["id"]] != 1]
+        # Most played albums, decided from the songs: each of my 100 most played songs gives its album points
+        # by how much I played it (#1 gives 100, #100 gives 1; Deezer gives the order, not play counts).
+        # An album's score adds up its songs, so it rises with both the number of its songs I play and how
+        # much I play them. An album needs at least 2 different songs, so one song on repeat never makes it.
+        pts, songs, ainfo = Counter(), Counter(), {}
+        for i, t in enumerate(chart):
+            pts[t["album"]["id"]] += len(chart) - i
+            songs[t["album"]["id"]] += 1
+            ainfo.setdefault(t["album"]["id"], (t["album"], t["artist"]["name"]))
+        ranked = sorted((i for i in pts if songs[i] >= 2), key=lambda i: (-pts[i], -songs[i]))
+        played_albums = [{"id": i, "title": ainfo[i][0]["title"], "artist": ainfo[i][1], "songs": songs[i],
+                          "link": f"https://www.deezer.com/album/{i}",
+                          "cover": ainfo[i][0].get("cover_big") or ainfo[i][0].get("cover_medium") or ""}
+                         for i in ranked[:20]]
         fav_albums_raw = sorted(get(f"/user/{user}/albums?limit=200")["data"],
                                 key=lambda a: a.get("time_add", 0), reverse=True)
         fav_artists = get(f"/user/{user}/artists?limit=1")
