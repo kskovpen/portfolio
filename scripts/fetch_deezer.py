@@ -75,6 +75,13 @@ def main():
                           "link": f"https://www.deezer.com/album/{i}",
                           "cover": ainfo[i][0].get("cover_big") or ainfo[i][0].get("cover_medium") or ""}
                          for i in ranked[:20]]
+        # Then albums from Deezer's own album chart that have none of their songs in my top 100: they are
+        # there because I play many of their songs, i.e. I listen to them as albums
+        for a in top_albums_raw:
+            if len(played_albums) >= 20:
+                break
+            if a.get("record_type") != "single" and not songs[a["id"]]:
+                played_albums.append({k: v for k, v in album(a).items() if k != "added"})
         fav_albums_raw = sorted(get(f"/user/{user}/albums?limit=200")["data"],
                                 key=lambda a: a.get("time_add", 0), reverse=True)
         fav_artists = get(f"/user/{user}/artists?limit=1")
