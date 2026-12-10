@@ -3,7 +3,7 @@ title = 'ParticleScope'
 category = 'apps'
 year = 2026
 summary = "Découvrez comment fonctionnent les détecteurs de particules, de la feuille d’or de Rutherford au géant Super-Kamiokande, simulés avec la vraie physique."
-links = [{ name = 'Jouer dans le navigateur', url = '/particlescope/' }, { name = 'Confidentialité', url = '/privacy/particlescope/' }]
+links = [{ name = 'Jouer dans le navigateur', url = '/particlescope/' }, { name = 'App Store', url = 'https://apps.apple.com/app/id6843773661' }, { name = 'Confidentialité', url = '/privacy/particlescope/' }]
 weight = 3
 +++
 
@@ -11,4 +11,4 @@ ParticleScope montre les particules comme les physiciens les observent depuis un
 
 Chaque scène est simulée avec les mêmes logiciels que ceux des physiciens du CERN (Geant4 et Garfield++) et comparée aux mesures d’origine, de l’expérience de la feuille d’or de Rutherford, qui a révélé le noyau atomique, au détecteur de neutrinos géant Super-Kamiokande, au Japon. Douze expériences, chacune avec une courte histoire et un guide pour les enseignants.
 
-Gratuit, sans publicité et sans collecte de données. Les versions App Store et Google Play arrivent.
+Gratuit, sans publicité et sans collecte de données. La version Google Play arrive bientôt.
