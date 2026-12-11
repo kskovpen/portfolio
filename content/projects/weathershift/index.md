@@ -20,6 +20,6 @@ Days further ahead are paler, because their forecast can still change. A ring wa
 
 - **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) for Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) for Fedora/openSUSE (64-bit)
 - **iPhone and iPad**: [App Store](https://apps.apple.com/app/id6843346666)
-- **Mac**: App Store, coming soon
+- **Mac**: [Mac App Store](https://apps.apple.com/app/id6843346666) (macOS 13 or later)
 - **Windows**: [Microsoft Store](https://apps.microsoft.com/detail/9NS69BN2BPBS) (Windows 10/11)
 - **Android**: Google Play, coming soon

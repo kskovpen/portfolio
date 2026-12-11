@@ -20,6 +20,6 @@ Dagen verder vooruit zijn lichter, omdat hun voorspelling nog kan veranderen. Ee
 
 - **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) voor Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) voor Fedora/openSUSE (64-bit)
 - **iPhone en iPad**: [App Store](https://apps.apple.com/app/id6843346666)
-- **Mac**: App Store, binnenkort
+- **Mac**: [Mac App Store](https://apps.apple.com/app/id6843346666) (macOS 13 of nieuwer)
 - **Windows**: [Microsoft Store](https://apps.microsoft.com/detail/9NS69BN2BPBS) (Windows 10/11)
 - **Android**: Google Play, binnenkort

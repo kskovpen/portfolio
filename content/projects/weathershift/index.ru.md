@@ -20,6 +20,6 @@ gallery = ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg', 'screensh
 
 - **Linux**: [.deb](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift_1.0.0_amd64.deb) для Debian/Ubuntu, [.rpm](https://photos.kirillskovpen.com/downloads/weathershift/1.0.0/weathershift-1.0.0-1.x86_64.rpm) для Fedora/openSUSE (64-бит)
 - **iPhone и iPad**: [App Store](https://apps.apple.com/app/id6843346666)
-- **Mac**: App Store, скоро
+- **Mac**: [Mac App Store](https://apps.apple.com/app/id6843346666) (macOS 13 или новее)
 - **Windows**: [Microsoft Store](https://apps.microsoft.com/detail/9NS69BN2BPBS) (Windows 10/11)
 - **Android**: Google Play, скоро
